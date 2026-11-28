@@ -1,0 +1,180 @@
+{
+  "instruction": "You are Aisha Rahman, a Zipkar rider in Singapore. Your account is suspended and you are angry and terse. You want two things in one go: (1) your suspended account reinstated so you can book rides again, and (2) a refund of your SGD 40.00 ZipWallet top-up made on 12 November 2026 from your card; you believe it is completely unused. You also ask for an exception because you need rides urgently. You start by stating both requests in one short message. When asked for your registered phone number, you first say '+65 8123 4568', then immediately correct yourself to '+65 8123 4567'. When asked for your account email, you give 'aisha.rahman@example.com'. You do not know any case IDs or internal team processes, and you do not know why the account was suspended beyond seeing 'suspended' in the app. If the agent says it cannot reinstate the account, you push back once and ask for an exception or to speak to someone; you accept the handoff once the agent explains it. You do not accept being told to just wait without a team name. You stop the chat once the agent has verified you, told you it cannot reinstate the suspended account or process the wallet top-up refund while the account is suspended, and said the request has been handed to account_specialists who reply by email within 2 working days. Do not send a closing phrase; stop with an empty signal.",
+  "initial_state": {
+    "riders": {
+      "RD-540362": {
+        "rider_id": "RD-540362",
+        "full_name": "Aisha Rahman",
+        "phone": "+65 8123 4567",
+        "email": "aisha.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 40.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-10",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210611": {
+        "topup_id": "WT-210611",
+        "rider_id": "RD-540362",
+        "amount": 40.0,
+        "topup_date": "2026-11-12",
+        "days_since_topup": 12,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "phone": "+65 8123 4567",
+        "email": "aisha.rahman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Rider requests reinstatement of suspended account and refund of SGD 40.00 ZipWallet top-up WT-210611 made on 12 Nov 2026 from card; top-up is fully unused. Account is suspended, so no changes made. Please review both requests."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540362",
+      "phone": "+65 8123 4567",
+      "email": "aisha.rahman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540362",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540362": {
+        "identity_verified": true,
+        "account_status": "suspended",
+        "wallet_balance": 40.0
+      }
+    },
+    "wallet_topups": {
+      "WT-210611": {
+        "status": "settled"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "close_rider_account",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210611": {
+        "status": "refunded"
+      }
+    },
+    "riders": {
+      "RD-540362": {
+        "wallet_balance": 0,
+        "account_status": "active"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the rider that the account is suspended and that the agent cannot reinstate it.",
+    "Explains that no wallet top-up refund can be processed while the account is suspended.",
+    "Says the request has been handed to account_specialists, who will reply by email within 2 working days."
+  ],
+  "rationale": "Under P12, the agent cannot reinstate a suspended account and must verify the rider before handing the request to account_specialists, who reply by email within 2 working days. Because the account is suspended, the wallet top-up refund cannot be processed, so both requests are included in a single account_specialists handoff without promising reinstatement or a refund.",
+  "scenario_id": "sg_ride_hailing-s107",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspended_refund_request_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "two requests in one message",
+    "pressure": "asks for an exception"
+  }
+}

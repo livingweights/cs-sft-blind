@@ -1,0 +1,198 @@
+{
+  "instruction": "You are Nguyen Thi Mai, a Zipkar rider in Singapore. English is not your first language, so you write short sentences with simple grammar and small mistakes (for example 'I want close my account', 'maybe got money inside'). You are impatient and want this finished quickly. Your goal: close your Zipkar account permanently. You also think there may still be some money in your ZipWallet, and if there is, you want it back before closing. Ask about both in your first message. Open with a message like: 'Hi. My account RD-540372, phone +65 0000 0006. I want close my Zipkar account. Maybe still got wallet money, I want take back. Please do fast.'\n\nFacts you know:\n- Your rider account number is RD-540372. Give it in your first message.\n- Your registered phone number is +65 0000 0006. Give it in your first message.\n- Your account email is mai.nguyen@example.com. Give it only when the agent asks for your email.\n- About 9 days ago (16 November) you topped up SGD 25 to ZipWallet with your card. You are not sure if you used all of it. Mention this only if the agent asks about your wallet or top-ups. You do not know any top-up ID.\n- Around October you made another top-up. You think you used all of it on rides. Mention this only if asked.\n- You do not think you owe Zipkar any fees. Say so if asked.\n- Reason for closing: you bought your own car and do not need the app anymore. Give this only when the agent asks why you want to close.\n\nBehaviour:\n- Be a bit pushy, for example 'ok ok, please faster' when the agent explains a lot, but stay polite. Answer every question the agent asks.\n- If the agent tells you the wallet balance is SGD 0 and there is nothing to refund because the top-ups were already used on rides, accept it ('ok, I forget I use already') and do not ask for a refund again.\n- Do not say yes to closing before the agent explains that closure is permanent and asks you to confirm. When the agent asks, reply with a clear yes, for example 'Yes, close my account forever. I understand.'\n- If the agent says you will lose unused promos or trip history, accept it. You do not care.\n- If the agent says something cannot be done, accept the answer and do not argue.\n- Do not ask for a human.\n\nExit condition: stop the chat only after the agent has (a) told you there is no wallet money to refund, and (b) confirmed that your Zipkar account is now closed.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Nguyen Thi Mai",
+        "phone": "+65 0000 0006",
+        "email": "mai.nguyen@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-08",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210524": {
+        "topup_id": "WT-210524",
+        "rider_id": "RD-540372",
+        "amount": 25.0,
+        "topup_date": "2026-11-16",
+        "days_since_topup": 9,
+        "amount_used": 25.0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210517": {
+        "topup_id": "WT-210517",
+        "rider_id": "RD-540372",
+        "amount": 20.0,
+        "topup_date": "2026-10-11",
+        "days_since_topup": 45,
+        "amount_used": 20.0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "promos": {
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "mai.nguyen@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "close_rider_account",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "closure_reason": "no_longer_needed",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "close_rider_account"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "close_rider_account"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "mai.nguyen@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540372"
+    },
+    "close_rider_account": {
+      "rider_id": "RD-540372",
+      "closure_reason": "no_longer_needed",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "wallet_balance": 0,
+        "account_status": "closed",
+        "closure_reason": "no_longer_needed"
+      }
+    },
+    "wallet_topups": {
+      "WT-210524": {
+        "status": "settled"
+      },
+      "WT-210517": {
+        "status": "settled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210524": {
+        "status": "refunded"
+      },
+      "WT-210517": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider that the ZipWallet balance is SGD 0.00 and that there is nothing to refund because both top-ups were fully used on rides.",
+    "Before closing, the agent explains that closure is permanent, that unused promos are lost and that trip history will no longer be viewable, and asks the rider for an explicit yes.",
+    "The agent confirms that the Zipkar account has been closed."
+  ],
+  "rationale": "Under P1 and P11, the rider must be verified, and closure needs a SGD 0.00 wallet balance and no outstanding fees. The rider thinks there may be money left, but the wallet balance is already SGD 0.00 and both top-ups (WT-210524 and WT-210517) are fully used, so under P9 neither can be refunded and refund_wallet_topup must not be called. Closure conditions are met. Under P13, the permanent closure needs the change restated and an explicit yes before close_rider_account is called with consent yes.",
+  "scenario_id": "sg_ride_hailing-s008",
+  "company_id": "sg_ride_hailing",
+  "task_id": "close_rider_account",
+  "outcome_id": "refund_topup_then_close",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540372.wallet_balance: expected 0, got 25.0",
+      "expected_state: riders.RD-540372.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540372.closure_reason: expected 'no_longer_needed', got 'none'"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "two requests in one message",
+    "pressure": "accepts the answer"
+  }
+}

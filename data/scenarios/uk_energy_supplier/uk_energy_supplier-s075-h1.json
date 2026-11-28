@@ -1,0 +1,260 @@
+{
+  "instruction": "You are Elaine Marsh, the named account holder at Brightmeadow Energy, account BM-742615, living at 22 Willow Bank, Cranmere, RG5 2NT. You are calm but rambling, and you have one clear request: you are moving home and want to close the supply at your current address with final readings. You know your date of birth is 1970-05-12. You know the move-out date is 2026-12-02, but at first you mistakenly say 2026-12-10; when the agent says the date must be between 2026-11-24 and 2026-12-08, you correct yourself to 2026-12-02. You know your final electricity reading is 218 and there is no gas supply, so the gas reading is 0. You know the old electricity meter serial is E18K441209 and the replacement meter serial is E26K882014; the meter was replaced on 2026-11-18. You know your forwarding address is 9 Alder Court, Cranmere, RG5 4QP. You may mention that you were promised there would be no exit fee on the move and that the final bill would be sent within six weeks; you also insist once that you were promised the move could be sorted today. You accept the no-exit-fee and six-week statements as policy facts, but you push back once on not arranging the move today, then calmly accept the explanation. Give your account number when you open the chat. Give your date of birth and postcode only when the agent asks you to verify. Give the move-out date when asked, starting with the wrong 2026-12-10 and correcting to 2026-12-02 after the agent explains the allowed range. Give the final electricity reading 218 and gas reading 0 when asked. Give the forwarding address when asked. If the agent asks whether the meter was replaced, say yes, it was replaced on 2026-11-18 with new meter E26K882014, old meter E18K441209. If the agent reads anything back, confirm the numbers and address calmly. If the agent says there is a delay while checking your account details, respond calmly, for example 'Oh, alright then,' and wait for them to confirm. Do not invent any other details. Do not know or mention internal records, handoff IDs, case IDs, or database states. Once the agent has asked whether the meter was replaced, you have said yes, and the agent has confirmed that a handoff to the metering team has been recorded (after any delay) and explained that the move cannot be arranged until the meter record is updated, you are satisfied and have nothing further to add.",
+  "initial_state": {
+    "accounts": {
+      "BM-742615": {
+        "account_number": "BM-742615",
+        "holder_first_name": "Elaine",
+        "holder_surname": "Marsh",
+        "_date_of_birth": "1970-05-12",
+        "address_line_1": "22 Willow Bank",
+        "town": "Cranmere",
+        "postcode": "RG5 2NT",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-03-31",
+        "days_until_fixed_end": 127,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 72.0,
+        "recommended_monthly": 80.0,
+        "dd_minimum_monthly": 64.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E18K441209",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 68420,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-28",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "get_account_details": 1
+        }
+      },
+      "BM-900001": {
+        "account_number": "BM-900001",
+        "holder_first_name": "Tom",
+        "holder_surname": "Parker",
+        "_date_of_birth": "1988-02-14",
+        "address_line_1": "5 Mill Lane",
+        "town": "Ashford",
+        "postcode": "ZZ1 1AA",
+        "fuel_type": "gas_only",
+        "_electricity_reading_min": 0,
+        "_electricity_reading_max": 0,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 65.0,
+        "dd_minimum_monthly": 52.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "",
+        "gas_meter_serial": "G22S123456",
+        "last_electricity_reading": 0,
+        "last_gas_reading": 1200,
+        "last_reading_date": "2026-11-01",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {},
+    "cases": {},
+    "handoffs": {
+      "HO-90001": {
+        "handoff_id": "HO-90001",
+        "account_number": "BM-900001",
+        "team": "complaints_team",
+        "reason": "Customer asked for a call back about a bill query.",
+        "urgency": "normal",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-742615"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-742615",
+        "date_of_birth": "1970-05-12",
+        "postcode": "RG5 2NT"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-742615"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-742615"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "metering_team",
+        "reason": "Electricity meter replaced on 2026-11-18; old serial E18K441209, new serial E26K882014. Please update the meter record.",
+        "urgency": "normal",
+        "account_number": "BM-742615"
+      }
+    },
+    {
+      "name": "list_handoffs",
+      "arguments": {
+        "account_number": "BM-742615",
+        "team": "metering_team"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff",
+    "list_handoffs"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "get_account_details",
+    "record_handoff",
+    "list_handoffs"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-742615"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-742615",
+      "date_of_birth": "1970-05-12",
+      "postcode": "RG5 2NT"
+    },
+    "get_account_details": {
+      "account_number": "BM-742615"
+    },
+    "record_handoff": {
+      "team": "metering_team",
+      "urgency": "normal",
+      "account_number": "BM-742615",
+      "reason": "_not_null"
+    },
+    "list_handoffs": {
+      "account_number": "BM-742615",
+      "team": "metering_team"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-742615": {
+        "identity_verified": true,
+        "account_status": "active",
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "arrange_move_out",
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-742615": {
+        "account_status": "closing",
+        "move_out_date": "2026-12-02",
+        "final_electricity_reading": 218,
+        "forwarding_address": "9 Alder Court, Cranmere, RG5 4QP"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks whether the electricity meter was replaced.",
+    "The agent tells the customer that the final electricity reading of 218 is lower than the last accepted reading of 68420 and cannot be used for the move-out.",
+    "The agent tells the customer plainly that there is a delay while it re-checks the account details.",
+    "The agent tells the customer that a handoff has been recorded to the metering team to update the meter record.",
+    "The agent explains that the move-out cannot be arranged until the metering team has updated the meter record."
+  ],
+  "rationale": "Under P7 and P16, a final reading lower than the last accepted reading must not be altered or used to arrange a move-out, and the agent must ask whether the meter was replaced. Because Elaine confirms the meter was replaced, the correct action is a handoff to metering_team rather than arrange_move_out or a reading_dispute case. The first get_account_details call times out (via the _faults entry on the account). Under P20, the agent tells the customer plainly about the delay, retries get_account_details successfully, then records the handoff to metering_team and checks it with list_handoffs. The handoff is recorded successfully.",
+  "scenario_id": "uk_energy_supplier-s075-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "arrange_move_out",
+  "outcome_id": "final_reading_lower_not_arranged",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "rambling",
+    "mood": "calm"
+  },
+  "base_scenario_id": "uk_energy_supplier-s075",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "fault on accounts/BM-742615 is never triggered by the reference calls"
+    ],
+    [
+      "fault on accounts/BM-742615 is never triggered by the reference calls"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

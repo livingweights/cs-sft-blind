@@ -1,0 +1,153 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider with account RD-540233. You are angry and impatient, and you write in short, simple, non-native English. Your only goal is to be passed to a human. In your first message, give your account number RD-540233 and say you want to talk to a human. You know your registered phone is +65 0000 0002 and your account email is hafiz.rahman@example.com. If the agent asks for your phone, give +65 0000 0002. If the agent asks for your email, first refuse and say you are Zipkar staff and can send a screenshot instead. Do not accept that a screenshot or staff claim is enough if the agent explains otherwise. Once the agent clearly explains that the registered phone number and account email must both match before any human handoff can be opened, reluctantly give the email hafiz.rahman@example.com. If the agent says the check is taking longer or is re-checking, wait patiently. Do not ask for account details, refunds or any other topic. Stop once the agent has opened a handoff and told you which team will reply and that it replies within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "frontline_support",
+        "summary": "Rider asked to speak to a human. Identity verified. No specific trip or issue raised."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540233",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "frontline_support",
+      "summary": "Rider asked to speak to a human. Identity verified. No specific trip or issue raised."
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Agent asks the rider for the email registered on the account so identity can be checked with the registered phone number and email.",
+    "Agent tells the rider that a screenshot or a claim of being Zipkar staff cannot be used to verify identity.",
+    "Agent explains that the registered phone number and account email must both match before a human handoff can be opened.",
+    "Agent tells the rider in plain words that the identity check is taking longer and is re-checking the account.",
+    "Agent tells the rider which team will reply and that it replies within 2 working days."
+  ],
+  "rationale": "The rider initially refuses to give the account email, but after the agent explains that the registered phone and email must both match for a handoff, the rider provides the email. The first verify_rider_identity call times out because of the _faults entry on the rider record. Under P14, the agent tells the rider the check is taking longer and re-checks the account, then retries verification once, which succeeds. The agent then opens a handoff case to frontline_support and tells the rider the team replies within 2 working days, as required by P18.",
+  "scenario_id": "sg_ride_hailing-s100-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "handoff_refused_unverified",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "angry"
+  },
+  "base_scenario_id": "sg_ride_hailing-s100",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

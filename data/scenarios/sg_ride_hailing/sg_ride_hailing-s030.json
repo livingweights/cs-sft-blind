@@ -1,0 +1,251 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. Yesterday evening (2 days ago) you took a ZipGo ride from Orchard to Serangoon and you left your black power bank on the back seat. You are chatting with Zipkar support to report it so the driver can be contacted. You know your registered phone number (+65 0000 0001) and your account email (weiling.tan@example.com), but you do NOT know your trip ID — you only remember it was 2 days ago, Orchard to Serangoon. You do not think to describe the item until the agent specifically asks what it was and where it was in the car; then you say it is a black power bank left on the back seat. You give details only when asked, one at a time. You are impatient: send short, casual messages with typos (e.g. 'hi i left my charger thingy in the car yest', 'ytd nite, orchard to serangoon, zipgo'). If the agent asks for verification details, provide the phone first and the email when asked, but grumble politely ('can we hurry pls'). If the agent says the team will contact the driver and update you within 2 working days, accept it — do not demand the driver's phone number, and if you ask for it, accept the refusal politely. Do not expect a guarantee the item will be found. The chat ends once the agent has opened the case, given you a CS- reference number, and told you the lost and found team will contact the driver and update you within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Orchard",
+        "dropoff_area": "Serangoon",
+        "payment_method": "card",
+        "quoted_fare": 12.9,
+        "charged_fare": 12.9,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.2,
+        "actual_distance_km": 8.4,
+        "route_excess_percent": 2.4,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883201",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Black power bank left on the back seat of a ZipGo trip from Orchard to Serangoon on 2026-11-22. Rider requests driver be contacted."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883201",
+      "rider_id": "RD-540218"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "TR-883201",
+      "case_type": "lost_item",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "handoff_to_team",
+    "close_rider_account"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks the rider for a short description of the lost item (what it is, its colour and where it was in the car) before opening the case.",
+    "The agent tells the rider that the lost and found team will contact the driver and update the rider within 2 working days.",
+    "The agent gives the rider the CS- case reference number returned by the case tool.",
+    "The agent confirms the correct trip with the rider (the completed ZipGo trip from Orchard to Serangoon) before opening the case."
+  ],
+  "rationale": "Under P7 the agent must verify the rider (P1), confirm a completed trip within 14 days, obtain a short item description, and open a lost_item case with lost_and_found_team including the trip ID and description, then give the CS- reference and the 2-working-day update timeline. The agent must not promise the item will be found or share driver details (P7, P16, P17), so the correct flow ends at case creation plus the reference and timeline.",
+  "scenario_id": "sg_ride_hailing-s030",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "lost_item_case_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

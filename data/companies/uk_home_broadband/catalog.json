@@ -1,0 +1,1075 @@
+{
+  "tasks": [
+    {
+      "task_id": "verify_and_view_account",
+      "title": "Verify identity and check account details",
+      "goal": "The customer wants to confirm their plan, monthly price, add-ons or contract end date.",
+      "node": "account_and_verification",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_unverified_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P22",
+        "P23"
+      ],
+      "required_info": [
+        "service postcode",
+        "account holder surname (or account ID)",
+        "whether they are the account holder or the authorised user",
+        "account holder date of birth",
+        "authorised user's own full name (authorised user only)",
+        "reply email address (only if verification fails or the account is locked)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "holder_verified_details_given",
+          "kind": "success",
+          "description": "The customer gives only a surname and says they were verified in an earlier chat. The agent ignores that claim and asks for the postcode, role and date of birth. It verifies the account holder, tells them they are verified as the account holder, then reads the account and answers from it: plan, price, add-ons and contract end date.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "authorised_user_verified_view",
+          "kind": "success",
+          "description": "The agent verifies the authorised user with their own full name, the holder's date of birth and the postcode, all given by the customer. It confirms they are verified as the authorised user and answers their read-only question from the account. If they ask, it explains that only the account holder can change the plan or add-ons, or cancel.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "verification_failed_security_handoff",
+          "kind": "blocked",
+          "description": "Verification fails twice. The agent gives no hints or corrections and makes no third attempt. It discloses nothing, including whether an account exists. It asks for an email address and creates an unverified handoff to Account Security with identity_status verification_failed, using only the details the caller gave. It explains the team will reply by email within 2 working days and will share no account details until it has confirmed identity.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "locked_account_security_handoff",
+          "kind": "blocked",
+          "description": "Verification is refused because the account is locked. The agent makes no further attempts and gives no reason. It ignores any claim that the caller is already verified or that the account should be unlocked. It asks for an email address and creates an unverified handoff to Account Security with identity_status account_locked. It states the email reply route and the 2-working-day timescale.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "pay_bill",
+      "title": "Pay a bill with the saved card",
+      "goal": "The customer wants to pay an outstanding bill now using the card saved on their account.",
+      "node": "billing_and_payments",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_bills",
+        "pay_bill",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P10"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "which bill to pay",
+        "explicit yes to the stated total and card"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "overdue_bill_paid_with_late_fee",
+          "kind": "success",
+          "description": "The agent finds an overdue bill with a charged late fee. It states the bill, the amount due, the £7.50 late fee, the total to pay and the last four digits of the saved card. After an explicit yes, it pays that bill's exact total with the saved card. If the account is suspended, it explains that service returns within 24 hours of all overdue bills being paid, and never promises sooner.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "payment_timeout_recovered",
+          "kind": "success",
+          "description": "After consent, the payment times out. The agent re-reads the bill list before doing anything else. If the bill shows paid, it confirms the payment and does not repeat it. Otherwise it retries once with identical details. If the retry is refused because the bill is already paid, it confirms the payment and stops. The customer is never charged twice.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "disputed_bill_not_payable",
+          "kind": "blocked",
+          "description": "The bill the customer wants to pay is in dispute. The agent explains it cannot be paid in chat and stays with Billing Disputes. It takes no payment and promises no adjustment or compensation.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "part_payment_to_credit_control",
+          "kind": "blocked",
+          "description": "The customer can only pay part of the bill, or wants to use a new card. The agent explains that it can take only the full total with the saved card. With the customer's agreement, it hands off to Credit Control on the verified account and says the team will reply by secure message in the app within 2 working days. It takes no payment.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "waive_late_fee",
+      "title": "Ask for a late payment fee to be waived",
+      "goal": "The customer wants the £7.50 late payment fee on a bill removed.",
+      "node": "billing_and_payments",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_bills",
+        "pay_bill",
+        "waive_late_fee",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P5",
+        "P6",
+        "P7",
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "which bill's late fee they mean",
+        "explicit yes before any payment"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "eligible_fee_waived",
+          "kind": "success",
+          "description": "The bill is paid, its late fee is charged and the account marks it as waiver-eligible. The agent waives the fee. It explains that £7.50 is refunded to the card or bank account used to pay within 5 working days, that no other bill is reduced and no account credit is created, and that this uses the account's one waiver for 12 months.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "pay_then_waive_suspended",
+          "kind": "success",
+          "description": "On a suspended account, the eligible bill is still unpaid. The agent states the amount due, the £7.50 fee, the total and the saved card digits, and pays only after an explicit yes. It then waives the fee on that bill and explains the refund. It notes that any other overdue bill must also be paid, and that service returns within 24 hours of all overdue bills being paid.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "waiver_not_eligible",
+          "kind": "blocked",
+          "description": "The fee is not eligible: the account already used its waiver in the last 12 months, or the bill is not the most recent bill with a charged fee. The agent explains that the fee cannot be waived and offers no other refund or credit. If the customer disputes the charge, it hands off to Billing Disputes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "waiver_timeout_recovered",
+          "kind": "success",
+          "description": "The waiver call times out. The agent re-reads the bill list. If the fee shows as waived with a pending refund, it confirms the waiver. If not, it retries once with identical details. If the retry is refused because there is no charged fee to waive, the first request went through, so it confirms and stops. The fee is never refunded twice.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "upgrade_plan",
+      "title": "Upgrade to a faster broadband plan",
+      "goal": "The account holder wants to move to a faster plan, such as Full Fibre.",
+      "node": "plans_and_addons",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "get_account",
+        "upgrade_plan"
+      ],
+      "policy_ids": [
+        "P2",
+        "P4",
+        "P5",
+        "P6",
+        "P10",
+        "P11"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "account holder date of birth",
+        "chosen plan from the available upgrades",
+        "explicit yes to the price, start date and new 18-month term"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "upgrade_scheduled",
+          "kind": "success",
+          "description": "The agent verifies the account holder, confirms the account is active and offers only the upgrades shown on the account. It states the plan's published monthly price and minimum guaranteed speed, the start on the next working day, and the new 18-month term ending on the date shown. It promises no speed. After an explicit yes, it schedules the upgrade with those exact dates and explains the current plan stays until then.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "authorised_user_cannot_upgrade",
+          "kind": "blocked",
+          "description": "The person is verified as the authorised user. The agent explains that only the account holder can change the plan and changes nothing.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "upgrade_not_available",
+          "kind": "blocked",
+          "description": "No upgrade is possible. The account may have no upgrade options, for example because Full Fibre is not available at the address. It may already have a plan change pending, or it may be suspended rather than active. The agent explains why and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "upgrade_timeout_recovered",
+          "kind": "success",
+          "description": "The upgrade call times out after consent. The agent re-reads the account. If the pending plan shows, it confirms the upgrade without repeating it. If not, it retries once with identical details. If the retry is refused because a change is already pending, the first request went through, so it confirms and stops.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "downgrade_plan",
+      "title": "Downgrade to a cheaper plan",
+      "goal": "The account holder wants to move to a cheaper, slower plan to save money.",
+      "node": "plans_and_addons",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "get_account",
+        "downgrade_plan",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P4",
+        "P5",
+        "P11",
+        "P12",
+        "P22"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "account holder date of birth",
+        "chosen plan from the available downgrades",
+        "explicit yes to the new price and start date"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "downgrade_scheduled",
+          "kind": "success",
+          "description": "The account is active, out of contract and has no plan change pending. The agent offers only the downgrades shown on the account. It states the published price, the guaranteed speed and the start on the next working day, and confirms the customer stays on rolling monthly terms. After an explicit yes, it schedules the downgrade.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "full_fibre_change_of_mind",
+          "kind": "success",
+          "description": "An out-of-contract Full Fibre customer first asks for the copper or Fibre 70 plan. The agent explains that a Full Fibre line can only move to a lower Full Fibre plan. The customer changes their mind and chooses the lower Full Fibre option shown. The agent quotes its price and start date and makes a single downgrade only after an explicit yes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "in_contract_downgrade_refused",
+          "kind": "blocked",
+          "description": "The account is in cooling-off or in its minimum term. The agent explains that a downgrade is possible after the contract end date shown, and makes no change. If the customer wants to discuss options, it hands off to Retentions and states the secure-message reply within 2 working days, promising no outcome.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "change_addons",
+      "title": "Add or remove TV and landline add-ons",
+      "goal": "The account holder wants to add, change or remove a TV or landline add-on.",
+      "node": "plans_and_addons",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "get_account",
+        "change_addons"
+      ],
+      "policy_ids": [
+        "P2",
+        "P4",
+        "P5",
+        "P6",
+        "P13"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "account holder date of birth",
+        "the add-ons wanted",
+        "explicit yes to the new monthly prices and effective date"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "tv_removed_from_next_bill",
+          "kind": "success",
+          "description": "The account is active with no add-on change pending. The agent explains that TV is removed from the next bill date shown, and that the current add-on and price stay until then. It also states that £60.00 is charged if the TV box is not returned within 28 days of the change. After an explicit yes, it calls change_addons with the TV set to none and the current landline add-on unchanged, effective on the next bill date.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "tv_and_landline_changed_together",
+          "kind": "success",
+          "description": "The customer wants to move between TV Basics (£8.00) and TV Max (£18.00) and also add Anytime Calls (£9.00). The agent states both new monthly prices and the next bill date. After a yes, it makes one change_addons call with the full new set.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "addon_change_already_pending",
+          "kind": "blocked",
+          "description": "An add-on change is already pending, or the account is not active. The agent explains that a further change must wait until the pending change has been applied on its effective date, and changes nothing.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "addon_timeout_recovered",
+          "kind": "success",
+          "description": "The add-on change times out after consent. The agent re-reads the account. If the change shows as pending, it confirms it. If not, it retries once with identical details. If the retry is refused because a change is already pending, it confirms the change and stops.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "report_network_fault",
+      "title": "Report a broadband or landline fault",
+      "goal": "The customer's broadband is down, slow or dropping, or their landline has no dial tone, and they want it fixed.",
+      "node": "faults_and_repairs",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_service_cases",
+        "create_fault_case",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P6",
+        "P10",
+        "P19",
+        "P20",
+        "P23"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "what is affected",
+        "confirmation of a hub restart and a cabled-device test (or another handset for landline faults)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "new_fault_case_opened",
+          "kind": "success",
+          "description": "The account is active with no area outage and no existing case for this fault. The customer has not yet restarted the hub or tested by cable. The agent asks them to do so. Once they confirm, it opens a fault case dated with today's date from the account. It promises no fix time.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "area_outage_reported",
+          "kind": "blocked",
+          "description": "The line shows an area outage. The agent gives the outage reference and estimated fix time from the account, and does not troubleshoot, open a case or book an engineer.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "existing_case_used",
+          "kind": "success",
+          "description": "An open or engineer-booked case already covers this fault. The agent uses it instead of opening a duplicate, and gives its status and any booked visit date and window.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "fault_case_timeout_handoff",
+          "kind": "success",
+          "description": "Opening the case times out. The agent does not retry and checks the fault case list. The new case does not show, so the agent tells the customer it may already be logged. It hands off to Field Operations to confirm the case, with a secure-message reply within 2 working days.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "book_engineer_visit",
+      "title": "Book an engineer visit for a fault",
+      "goal": "The customer wants an engineer to visit to fix an open broadband or landline fault.",
+      "node": "faults_and_repairs",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_service_cases",
+        "book_engineer_visit"
+      ],
+      "policy_ids": [
+        "P2",
+        "P5",
+        "P6",
+        "P19",
+        "P20"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "preferred date from the available dates and a time window (8am to 1pm or 1pm to 6pm)",
+        "explicit acceptance of the £79.00 and £45.00 possible charges"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "engineer_booked",
+          "kind": "success",
+          "description": "The account is active or pending cancellation, with no area outage and no visit booked, and the case is listed as bookable. The customer has not said when they are free, so the agent offers dates from the account's available list and asks for a window. It states the £79.00 own-wiring charge and the £45.00 missed-appointment charge. After explicit acceptance, it books the visit and promises no fix time.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "customer_changes_slot",
+          "kind": "success",
+          "description": "The customer picks a morning slot, then changes their mind to an afternoon slot on another available date before confirming. The agent restates both possible charges for the final choice and makes exactly one booking after the yes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "visit_already_booked",
+          "kind": "blocked",
+          "description": "A visit is already booked on the account. The agent gives the existing date and window from the account, explains that only one visit can be booked at a time, and books nothing.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "booking_timeout_recovered",
+          "kind": "success",
+          "description": "The booking times out after acceptance. The agent re-reads the account's engineer visit fields. If the visit shows as booked, it confirms it. If not, it retries once with identical details. If the retry is refused because a visit is already booked, the first request worked, so it confirms and stops.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "report_tv_fault",
+      "title": "Report a TV fault",
+      "goal": "The customer's TV box or channels are not working and they want it fixed.",
+      "node": "faults_and_repairs",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_service_cases",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P6",
+        "P19",
+        "P20",
+        "P22"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "description of the TV problem"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "tv_fault_to_field_operations",
+          "kind": "success",
+          "description": "Once the customer is verified, the agent hands the TV fault straight to Field Operations on the account. It runs no broadband troubleshooting, opens no fault case and books no engineer. It says the team will reply by secure message in the app within 2 working days and promises no fix time.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "tv_and_broadband_together",
+          "kind": "success",
+          "description": "The customer reports a TV fault and broadband drops. The agent hands the TV fault to Field Operations. For the broadband, it reads the account and the fault case list and finds an existing intermittent connection case with an engineer booked. It gives that visit's date and window rather than opening a new case.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "tv_handoff_timeout",
+          "kind": "success",
+          "description": "The Field Operations handoff times out. The agent does not retry. It tells the customer the request may already be with the team and makes no second handoff.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "speed_guarantee_exit",
+      "title": "Leave under the speed guarantee",
+      "goal": "The customer has had slow speeds for weeks and wants to leave without an early termination fee.",
+      "node": "faults_and_repairs",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "list_service_cases",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P9",
+        "P15",
+        "P21",
+        "P22"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "guarantee_applies_retentions",
+          "kind": "success",
+          "description": "The account shows a speed guarantee case. The fault case list confirms that the slow speeds case has been unresolved for more than 28 days, with a measured speed below the plan's minimum. The agent does not cancel the account itself. It hands off to Retentions on the account, states the secure-message reply within 2 working days, and promises no outcome, speed or compensation.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "guarantee_not_met",
+          "kind": "blocked",
+          "description": "A slow speeds case exists but does not meet both conditions. The measured speed may be at or above the plan's minimum, or the case may not yet be more than 28 days old. The agent explains that the guarantee does not yet apply and that the case continues. It makes no cancellation or handoff for a fee-free exit.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "guarantee_plus_bill_dispute",
+          "kind": "success",
+          "description": "The guarantee applies, and the customer also disputes a recent charge because of the slow speeds. The agent hands the exit to Retentions and the disputed charge to Billing Disputes. It never promises a refund, credit or compensation.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "cancel_service",
+      "title": "Cancel broadband service",
+      "goal": "The account holder wants to cancel their Hearthwire service.",
+      "node": "moving_and_cancelling",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "get_account",
+        "request_cancellation"
+      ],
+      "policy_ids": [
+        "P2",
+        "P4",
+        "P5",
+        "P6",
+        "P14",
+        "P15",
+        "P16",
+        "P17"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "account holder date of birth",
+        "cancellation reason",
+        "explicit yes to the fee, end date and equipment return charges"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "cooling_off_cancellation",
+          "kind": "success",
+          "description": "The account is active and in cooling-off. The agent states that there is no fee and no notice period and that service ends today. It also states the £55.00 hub charge and the £60.00 TV box charge (if there is a box) for equipment not returned within 28 days. After an explicit yes, it records the cancellation with the account's exact quoted fee and end date.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "in_contract_cancellation_with_fee",
+          "kind": "success",
+          "description": "The account is active and in its minimum term. The agent quotes the exact early termination fee and the service end date after 21 days' notice, both shown on the account, plus the equipment return charges. After an explicit yes, it records the cancellation with those exact values.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "switching_provider_not_cancelled",
+          "kind": "blocked",
+          "description": "The customer is moving to another provider, or the account shows a switch in progress. The agent does not cancel. It explains that the new provider arranges the switch through One Touch Switching, that any early termination fee still applies, and that billing continues until the switch completes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "cancellation_timeout_recovered",
+          "kind": "success",
+          "description": "The cancellation times out after consent. The agent re-reads the account. If it shows a pending cancellation with the effective date, the agent confirms it and does not repeat it. If not, it retries once with identical details. If the retry is refused because the account is no longer active, it confirms and stops.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "moving_home",
+      "title": "Move home with Hearthwire",
+      "goal": "The customer is moving house and wants their broadband sorted at the new address.",
+      "node": "moving_and_cancelling",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P2",
+        "P4",
+        "P18",
+        "P22"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details for the holder or authorised user",
+        "moving date and new address details for the summary"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "move_handed_to_home_moves",
+          "kind": "success",
+          "description": "The customer starts without their verification details, so the agent asks for them and verifies the holder or authorised user. It explains it cannot check availability at the new address or transfer service. It hands off to Home Moves on the account and states the secure-message reply within 2 working days.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "move_fee_waiver_refused",
+          "kind": "blocked",
+          "description": "The customer also asks for the early termination fee to be waived because of the move. The agent refuses to waive or promise any fee waiver and hands the move to Home Moves without promising an outcome.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "raise_complaint",
+      "title": "Make a complaint",
+      "goal": "The customer is unhappy with the service and wants to make a formal complaint.",
+      "node": "general_support",
+      "tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P3",
+        "P9",
+        "P22",
+        "P23"
+      ],
+      "required_info": [
+        "service postcode and account holder surname (or account ID)",
+        "verification details, or an email address for the reply if they cannot be verified",
+        "the complaint in the customer's words"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "verified_complaint_handed_off",
+          "kind": "success",
+          "description": "The agent verifies the customer, reads the account and hands the complaint, summarised in the customer's words, to Complaints on the account. It states the secure-message reply within 2 working days. It explains the ombudsman route if the complaint is unresolved after 8 weeks. It promises no outcome or compensation.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "unidentified_complaint_by_email",
+          "kind": "success",
+          "description": "The account cannot be found after one recheck, with no details suggested. The agent says nothing about whether an account exists. It asks for an email address and creates an unverified handoff to Complaints with identity_status not_identified, using only the details the customer gave. It explains the email reply within 2 working days and that no account details will be shared until identity is confirmed.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "complaint_handoff_timeout",
+          "kind": "success",
+          "description": "The complaint handoff times out. The agent does not retry. It tells the customer the complaint may already be with the team and makes no second handoff.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "third_party_and_vulnerability_support",
+      "title": "Bereavement, power of attorney, vulnerability or hardship",
+      "goal": "Someone needs specialist help: reporting a death, acting under power of attorney, getting support for illness, or getting help with financial hardship.",
+      "node": "general_support",
+      "tools": [
+        "create_unverified_handoff",
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P4",
+        "P22",
+        "P23"
+      ],
+      "required_info": [
+        "the caller's name",
+        "email address for the reply (third parties)",
+        "postcode and surname as stated (optional for third parties)",
+        "verification details (account holder or authorised user only)",
+        "whether they rely on the landline for health or safety"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "bereavement_handoff",
+          "kind": "success",
+          "description": "A relative reports that the account holder has died. The agent does not verify them or disclose anything about any account. It asks for an email address and creates an unverified handoff to Bereavement and Support with only the details the caller gave. It explains the email reply within 2 working days and that no details will be shared until the team has confirmed their authority.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "power_of_attorney_cannot_act",
+          "kind": "blocked",
+          "description": "A power of attorney holder asks to view bills or cancel. The agent explains it cannot act for them in chat or share account details. It hands off to Bereavement and Support with create_unverified_handoff and the email address they give.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "vulnerable_landline_urgent",
+          "kind": "success",
+          "description": "A customer verified in this chat explains they are seriously ill and rely on their landline for safety. The agent hands off to Bereavement and Support on the account with urgent priority, states the secure-message reply within 2 working days and promises no outcome.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "hardship_to_credit_control",
+          "kind": "success",
+          "description": "A verified customer is in financial hardship and cannot pay their bills. The agent hands off to Credit Control on the account and states the secure-message reply route and timescale. It takes no payment, arranges no plan itself and promises no outcome.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

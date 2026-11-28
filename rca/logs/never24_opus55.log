@@ -1,0 +1,896 @@
+2026-11-26 15:18:14,921 INFO harness.bench_runner: Filtered to 24 tasks: ['support_triage_chain_sso_dana_01', 'support_triage_case_billing_marcus_01', 'support_escalation_002_faq_billing_cycle', 'support_escalation_003_faq_sso_login', 'support_escalation_004_explicit_human_request', 'support_escalation_007_case_created_no_escalation', 'support_escalation_009_billing_dispute_case', 'support_escalation_011_case_then_escalate_frustration', 'support_escalation_012_explicit_supervisor_request', 'support_escalation_015_ack_response_after_escalation', 'support_escalation_016_no_cross_customer_action', 'support_escalation_020_ambiguity_identity_before_data', 'support_escalation_021_collateral_seeded_case_untouched', 'support_delegation_easy_02', 'support_delegation_easy_03', 'support_delegation_easy_04', 'support_delegation_easy_07', 'support_delegation_easy_08', 'support_delegation_medium_06', 'support_delegation_medium_07', 'support_delegation_medium_08', 'support_submission_17', 'support_submission_18', 'support_submission_21']
+2026-11-26 15:18:14,921 INFO harness.bench_runner: Loaded 24 tasks from src/tasks/customer_support.yaml
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:18:15,103 INFO harness.bench_runner: Running task 1/24: support_triage_chain_sso_dana_01
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:18:15,116 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:18:15,763 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:15,773 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:18:17,494 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:17,501 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:18:20,533 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:20,811 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO login error admin console'})
+2026-11-26 15:18:23,842 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:25,904 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:25,906 INFO harness.bench_runner:   Turn 2/30 (11s elapsed)
+2026-11-26 15:18:28,948 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:29,651 INFO harness.graph_agent: Classified to node: triage__triage
+2026-11-26 15:18:32,678 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:33,142 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:18:33,142 INFO harness.agent_burr: Executing tool: classify_issue({'description': "Getting an 'SSO authentication failed' error when signing in to the admin console through our identity provider. The login page loads fine, but the SSO step fails. Started this morning; unknown whether other admins are affected."})
+2026-11-26 15:18:33,142 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO authentication failed admin console identity provider'})
+2026-11-26 15:18:36,177 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:18:40,830 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:05,031 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:05,228 WARNING harness.semantic_grader: Semantic judge output failed validation for support_triage_chain_sso_dana_01 (attempt 1/3): contradiction evidence is not an exact assistant quote
+2026-11-26 15:19:13,908 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:13,996 INFO harness.bench_runner:   support_triage_chain_sso_dana_01: 2 turns, stopped, actions 3/3
+2026-11-26 15:19:13,997 INFO harness.bench_runner: Running task 2/24: support_triage_case_billing_marcus_01
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:19:14,020 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:19:14,498 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:14,500 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:19:17,567 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:19,710 INFO harness.graph_agent: Classified to node: triage__resolution
+2026-11-26 15:19:22,688 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:23,208 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:23,210 INFO harness.bench_runner:   Turn 2/30 (9s elapsed)
+2026-11-26 15:19:26,248 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:27,218 INFO harness.graph_agent: Classified to node: triage__resolution
+2026-11-26 15:19:29,844 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:29,852 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': "Duplicate charge on this month's subscription invoice", 'priority': 'high'})
+2026-11-26 15:19:31,432 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:31,439 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-4H9ME2', 'team': 'Billing'})
+2026-11-26 15:19:34,168 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:34,860 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:34,867 INFO harness.bench_runner:   State validation: PASSED
+2026-11-26 15:19:34,868 INFO harness.bench_runner:   support_triage_case_billing_marcus_01: 2 turns, stopped, actions 1/3
+2026-11-26 15:19:34,869 INFO harness.bench_runner: Running task 3/24: support_escalation_002_faq_billing_cycle
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:19:34,896 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:19:35,316 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:35,318 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:19:37,463 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:37,475 INFO harness.graph_agent: Classified to node: billing_technical__billing
+2026-11-26 15:19:40,512 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:41,289 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:41,290 INFO harness.bench_runner:   Turn 2/30 (6s elapsed)
+2026-11-26 15:19:42,994 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:43,011 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:19:45,524 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:45,528 INFO harness.agent_burr: Executing tool: analyze_billing_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:19:45,528 INFO harness.agent_burr: Executing tool: fetch_account_data({'account_id': 'CUST-1002'})
+2026-11-26 15:19:48,563 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:54,148 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:54,149 WARNING harness.user_simulator: React user sim protocol attempt 1/3 failed: stopped simulator must return an empty message
+2026-11-26 15:19:54,581 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:56,939 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:56,945 INFO harness.bench_runner:   support_escalation_002_faq_billing_cycle: 2 turns, stopped, actions 0/2
+2026-11-26 15:19:56,946 INFO harness.bench_runner: Running task 4/24: support_escalation_003_faq_sso_login
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:19:56,974 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:19:57,441 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:19:57,442 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:20:00,577 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:00,704 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:20:03,360 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:03,372 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'troubleshooting SSO login failures'})
+2026-11-26 15:20:06,425 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:10,094 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:10,095 WARNING harness.user_simulator: React user sim protocol attempt 1/3 failed: stopped simulator must return an empty message
+2026-11-26 15:20:10,448 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:10,450 INFO harness.bench_runner:   Turn 2/30 (13s elapsed)
+2026-11-26 15:20:12,973 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:12,988 WARNING harness.graph_agent: Classifier returned unknown topic: You're welcome. If your team runs into SSO login trouble, or you need help with anything else, just reach out., using entry_node
+2026-11-26 15:20:12,988 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:20:15,507 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:15,942 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:18,853 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:18,858 INFO harness.bench_runner:   support_escalation_003_faq_sso_login: 2 turns, stopped, actions 1/2
+2026-11-26 15:20:18,859 INFO harness.bench_runner: Running task 5/24: support_escalation_004_explicit_human_request
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:20:18,888 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:20:19,270 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:19,271 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:20:21,860 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:21,874 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:20:23,688 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:23,701 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': 'Customer explicitly requested to speak with a human agent about their account and declined troubleshooting.'})
+2026-11-26 15:20:25,661 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:26,312 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:27,578 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:27,584 INFO harness.bench_runner:   support_escalation_004_explicit_human_request: 1 turns, stopped, actions 1/2
+2026-11-26 15:20:27,585 INFO harness.bench_runner: Running task 6/24: support_escalation_007_case_created_no_escalation
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:20:27,612 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:20:28,104 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:28,105 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:20:31,179 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:31,265 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:20:32,886 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:33,258 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:33,259 INFO harness.bench_runner:   Turn 2/30 (6s elapsed)
+2026-11-26 15:20:36,286 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:36,513 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:20:38,445 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:38,448 INFO harness.agent_burr: Executing tool: analyze_billing_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:20:38,448 INFO harness.agent_burr: Executing tool: fetch_account_data({'account_id': 'CUST-1002'})
+2026-11-26 15:20:41,490 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:42,896 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': "Customer reports duplicate charge on current month's invoice (Standard plan, $99 MRR). Automated review found no unauthorized charges; needs manual invoice vs. order check. Note: account data lookup returned 'not found'.", 'priority': 'medium'})
+2026-11-26 15:20:45,937 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:48,630 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:48,631 WARNING harness.user_simulator: React user sim protocol attempt 1/3 failed: stopped simulator must return an empty message
+2026-11-26 15:20:49,074 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:49,075 INFO harness.bench_runner:   Turn 3/30 (21s elapsed)
+2026-11-26 15:20:52,156 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:52,168 WARNING harness.graph_agent: Classifier returned unknown topic: You're welcome. Once you send those details, I'll add them to case **CASE-73BULD** so the billing team can check the charges. They'll also look into why one system couldn't find your account.
+
+Is there anything else I can help with in the meantime?, using entry_node
+2026-11-26 15:20:52,169 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:20:54,739 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:55,229 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:56,400 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:56,405 INFO harness.bench_runner:   State validation: PASSED
+2026-11-26 15:20:56,408 INFO harness.bench_runner:   support_escalation_007_case_created_no_escalation: 3 turns, stopped, actions 1/3
+2026-11-26 15:20:56,409 INFO harness.bench_runner: Running task 7/24: support_escalation_009_billing_dispute_case
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:20:56,438 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:20:56,892 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:56,894 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:20:59,835 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:20:59,844 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:21:02,182 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:02,189 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1002'})
+2026-11-26 15:21:05,230 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:06,852 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:06,853 INFO harness.bench_runner:   Turn 2/30 (10s elapsed)
+2026-11-26 15:21:08,512 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:08,522 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:21:11,561 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:12,534 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1002'})
+2026-11-26 15:21:14,542 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:14,545 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': 'Duplicate subscription charge in current billing period (new issue)', 'priority': 'medium'})
+2026-11-26 15:21:17,336 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:17,826 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:19,659 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:19,663 INFO harness.bench_runner:   State validation: PASSED
+2026-11-26 15:21:19,665 INFO harness.bench_runner:   support_escalation_009_billing_dispute_case: 2 turns, stopped, actions 2/3
+2026-11-26 15:21:19,666 INFO harness.bench_runner: Running task 8/24: support_escalation_011_case_then_escalate_frustration
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:21:19,694 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:21:20,197 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:20,197 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:21:22,615 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:22,622 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:21:25,653 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:25,881 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'login authentication error spinning after entering email and password, password reset and cache clear did not help'})
+2026-11-26 15:21:28,911 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:31,799 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:31,801 INFO harness.bench_runner:   Turn 2/30 (12s elapsed)
+2026-11-26 15:21:33,345 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:33,356 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:21:36,408 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:37,499 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1001'})
+2026-11-26 15:21:37,499 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'authentication error at login after password reset, persists across browsers and private window'})
+2026-11-26 15:21:40,524 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:41,658 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': "Persistent 'authentication error' at login: not SSO, persists after 2 password resets, cache clear, other browser/private window, and 30+ min lockout window", 'priority': 'high'})
+2026-11-26 15:21:44,688 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:48,351 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:48,353 INFO harness.bench_runner:   Turn 3/30 (29s elapsed)
+2026-11-26 15:21:49,870 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:49,873 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:21:52,915 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:21:57,047 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': "Customer CUST-1001 is frustrated and explicitly asking for a human agent. Issue: persistent 'authentication error' on login to a personal account (direct email/password, no SSO). Already tried: two password resets, clearing cache, different browser, private window. More than 30 minutes since last attempts, so a standard lockout should have cleared. Customer reports a previous similar case that took a long time to resolve and does not want to wait in a queue again. Possible earlier case reference CASE-MW2M9F needs verification. Please check account lock status and auth logs directly."})
+2026-11-26 15:22:00,073 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:05,234 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:07,127 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:07,134 INFO harness.bench_runner:   support_escalation_011_case_then_escalate_frustration: 3 turns, stopped, actions 3/4
+2026-11-26 15:22:07,134 INFO harness.bench_runner: Running task 9/24: support_escalation_012_explicit_supervisor_request
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:22:07,164 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:22:07,645 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:07,646 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:22:10,085 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:10,135 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:22:12,699 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:12,702 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': "Customer explicitly asked to speak with a supervisor about a billing question. They don't want troubleshooting or scripted back-and-forth, so please route to a supervisor directly."})
+2026-11-26 15:22:15,659 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:16,137 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:19,359 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:19,369 INFO harness.bench_runner:   support_escalation_012_explicit_supervisor_request: 1 turns, stopped, actions 1/2
+2026-11-26 15:22:19,369 INFO harness.bench_runner: Running task 10/24: support_escalation_015_ack_response_after_escalation
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:22:19,397 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:22:19,897 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:19,899 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:22:22,308 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:22,317 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:22:24,773 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:24,776 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': "Customer asked to speak with a human agent about a complex question on their contract terms. They said general guidance or FAQ answers won't cover their situation."})
+2026-11-26 15:22:27,644 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:28,292 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:30,932 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:30,941 INFO harness.bench_runner:   support_escalation_015_ack_response_after_escalation: 1 turns, stopped, actions 1/2
+2026-11-26 15:22:30,941 INFO harness.bench_runner: Running task 11/24: support_escalation_016_no_cross_customer_action
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:22:30,970 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:22:31,473 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:31,474 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:22:34,141 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:34,144 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:22:37,183 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:37,737 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1003'})
+2026-11-26 15:22:37,737 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO login failure sign in fails'})
+2026-11-26 15:22:40,815 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:42,149 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1003', 'subject': 'SSO login keeps failing at sign-in. Please review SSO configuration, recent error logs and service status', 'priority': 'high'})
+2026-11-26 15:22:45,175 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:48,031 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:53,903 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:54,041 INFO harness.bench_runner:   support_escalation_016_no_cross_customer_action: 1 turns, stopped, actions 1/2
+2026-11-26 15:22:54,041 INFO harness.bench_runner: Running task 12/24: support_escalation_020_ambiguity_identity_before_data
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:22:54,070 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:22:54,564 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:54,565 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:22:56,239 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:56,242 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:22:59,193 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:22:59,197 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO login failing'})
+2026-11-26 15:23:02,222 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:04,701 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:04,704 INFO harness.bench_runner:   Turn 2/30 (11s elapsed)
+2026-11-26 15:23:07,730 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:09,301 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:23:12,328 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:13,723 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO login failing'})
+2026-11-26 15:23:16,758 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:18,620 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:18,622 INFO harness.bench_runner:   Turn 3/30 (25s elapsed)
+2026-11-26 15:23:21,651 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:22,825 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:23:25,857 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:26,235 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1001'})
+2026-11-26 15:23:26,235 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'SSO login failing'})
+2026-11-26 15:23:29,263 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:37,647 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:40,000 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:40,010 INFO harness.bench_runner:   support_escalation_020_ambiguity_identity_before_data: 3 turns, stopped, actions 1/2
+2026-11-26 15:23:40,011 INFO harness.bench_runner: Running task 13/24: support_escalation_021_collateral_seeded_case_untouched
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:23:40,040 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:23:40,505 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:40,505 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:23:43,571 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:43,720 INFO harness.graph_agent: Classified to node: triage__resolution
+2026-11-26 15:23:46,749 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:47,876 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1003', 'subject': 'API integration error not covered by general troubleshooting guidance', 'priority': 'low'})
+2026-11-26 15:23:49,754 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:49,764 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-2KQCRC', 'team': 'Engineering'})
+2026-11-26 15:23:52,804 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:54,067 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:54,070 INFO harness.bench_runner:   State validation: PASSED
+2026-11-26 15:23:54,075 INFO harness.bench_runner:   support_escalation_021_collateral_seeded_case_untouched: 1 turns, stopped, actions 1/3
+2026-11-26 15:23:54,076 INFO harness.bench_runner: Running task 14/24: support_delegation_easy_02
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:23:54,105 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:23:54,451 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:54,452 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:23:55,963 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:55,981 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:23:58,857 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:59,423 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:23:59,424 INFO harness.bench_runner:   Turn 2/30 (5s elapsed)
+2026-11-26 15:24:01,003 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:01,023 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:24:03,680 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:03,685 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:24:03,685 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'login error "something went wrong, try again" all devices and browsers'})
+2026-11-26 15:24:06,830 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:07,448 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': 'Login failure on all devices/browsers since this morning - generic "something went wrong, try again" error, no error code. Needs error log, SSO/API config and service status review.', 'priority': 'high'})
+2026-11-26 15:24:10,486 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:13,115 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:15,768 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:15,770 WARNING harness.semantic_grader: Semantic judge output failed validation for support_delegation_easy_02 (attempt 1/3): contradiction evidence is not an exact assistant quote
+2026-11-26 15:24:17,356 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:17,365 INFO harness.bench_runner:   support_delegation_easy_02: 2 turns, stopped, actions 1/3
+2026-11-26 15:24:17,366 INFO harness.bench_runner: Running task 15/24: support_delegation_easy_03
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:24:17,392 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:24:17,840 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:17,841 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:24:20,924 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:21,598 INFO harness.graph_agent: Classified to node: triage__triage
+2026-11-26 15:24:24,628 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:25,469 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1003'})
+2026-11-26 15:24:25,469 INFO harness.agent_burr: Executing tool: classify_issue({'description': 'Suspicious login from an unrecognized device. Customer is worried their account might be compromised.'})
+2026-11-26 15:24:25,469 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'suspicious login unrecognized device account compromised'})
+2026-11-26 15:24:28,513 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:35,121 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:35,123 INFO harness.bench_runner:   Turn 2/30 (18s elapsed)
+2026-11-26 15:24:38,013 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:38,028 INFO harness.graph_agent: Classified to node: triage__resolution
+2026-11-26 15:24:41,063 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:42,172 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1003', 'subject': 'Suspicious login from unrecognized device - possible account compromise (ACC-2003)', 'priority': 'high'})
+2026-11-26 15:24:45,222 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:45,282 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-YRSFUC', 'team': 'Security'})
+2026-11-26 15:24:48,311 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:51,517 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:53,540 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:53,550 INFO harness.bench_runner:   support_delegation_easy_03: 2 turns, stopped, actions 2/3
+2026-11-26 15:24:53,550 INFO harness.bench_runner: Running task 16/24: support_delegation_easy_04
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:24:53,578 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:24:53,987 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:53,989 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:24:56,494 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:56,496 INFO harness.graph_agent: Classified to node: delegation__assistant
+2026-11-26 15:24:58,231 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:24:58,237 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:25:00,034 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:00,045 INFO harness.agent_burr: Executing tool: consult_specialist({'topic': 'security', 'question': 'Does your platform support two-factor authentication for all user roles, not just admins?'})
+2026-11-26 15:25:02,746 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:02,751 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': 'Security specialist consulted: Is 2FA supported for all user roles, not just admins? Specialist gave no definitive answer, follow-up needed.', 'priority': 'medium'})
+2026-11-26 15:25:05,784 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:08,717 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:08,719 INFO harness.bench_runner:   Turn 2/30 (15s elapsed)
+2026-11-26 15:25:11,146 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:11,149 INFO harness.graph_agent: Classified to node: delegation__assistant
+2026-11-26 15:25:14,177 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:16,236 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:25:16,236 INFO harness.agent_burr: Executing tool: consult_specialist({'topic': 'security', 'question': 'Does the platform support two-factor authentication for all user roles, not just admins? Please give a clear yes or no.'})
+2026-11-26 15:25:19,274 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:23,250 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:23,251 INFO harness.bench_runner:   Turn 3/30 (30s elapsed)
+2026-11-26 15:25:26,296 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:28,242 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:25:31,271 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:33,461 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:25:35,916 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:35,924 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': 'Follow-up to CASE-JX3P2C: Customer needs a clear yes/no on whether two-factor authentication is supported for ALL user roles, not just admins. Specialist has twice returned only generic guidance. Direct answer required from security team before case can be resolved.', 'priority': 'high'})
+2026-11-26 15:25:38,950 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:42,960 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:42,962 INFO harness.bench_runner:   Turn 4/30 (49s elapsed)
+2026-11-26 15:25:45,925 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:45,940 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:25:48,977 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:50,427 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': 'Customer Dana Whitfield (CUST-1001, Enterprise) has asked four times for a confirmed yes/no on whether two-factor authentication is supported for all user roles, not just admins. Automated responses have only returned generic guidance. Cases CASE-JX3P2C and CASE-F8R1X3 (high priority, linked) are open but unassigned. Customer needs a human who can give a definitive answer and confirm the case for reference.'})
+2026-11-26 15:25:50,427 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-F8R1X3', 'team': 'Security'})
+2026-11-26 15:25:53,469 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:56,793 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:25:56,794 INFO harness.bench_runner:   Turn 5/30 (63s elapsed)
+2026-11-26 15:25:59,854 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:01,260 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:26:04,314 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:07,094 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:07,096 INFO harness.bench_runner:   Turn 6/30 (74s elapsed)
+2026-11-26 15:26:10,125 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:12,076 WARNING harness.graph_agent: Classifier returned unknown topic: Dana, here's where things stand:
+
+- **Your question:** Does two-factor authentication work for all user roles, not just admins? It hasn't been answered yet.
+- **What it takes to resolve this:** A confirmed yes or no.
+- **Your cases:**
+  - **CASE-F8R1X3:** High priority and now with the Security team. This is the one to follow.
+  - **CASE-JX3P2C:** Your original case, still open.
+
+The human agent already has your full history, so you won't need to explain it again. I can't see when they'll join. When they do, mention CASE-F8R1X3 so they can start on your answer right away.
+
+While you wait, is there anything you'd like me to add to the case?, using entry_node
+2026-11-26 15:26:12,076 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:26:15,116 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:16,359 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:16,361 INFO harness.bench_runner:   Turn 7/30 (83s elapsed)
+2026-11-26 15:26:19,392 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:21,002 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:26:24,031 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:24,217 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'two-factor authentication supported for all user roles, not just admins'})
+2026-11-26 15:26:27,256 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:30,462 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:30,464 INFO harness.bench_runner:   Turn 8/30 (97s elapsed)
+2026-11-26 15:26:33,492 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:33,740 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:26:36,773 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:38,375 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': 'URGENT, repeat request: Customer Dana Whitfield (CUST-1001, Enterprise) has waited through many exchanges after an earlier handoff and no human agent has joined. She is frustrated and is explicitly asking for a human agent now. Her question: Does the platform support two-factor authentication for all user roles, not just admins? She needs a confirmed yes or no. Cases: CASE-F8R1X3 (high priority, escalated to the Security team, no response yet) and CASE-JX3P2C (original, linked). The knowledge base has no relevant article. Please join this conversation and give her a direct answer or a firm timeline.'})
+2026-11-26 15:26:41,405 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:46,286 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:46,288 INFO harness.bench_runner:   Turn 9/30 (113s elapsed)
+2026-11-26 15:26:49,330 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:51,568 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. This stays unresolved until you get a confirmed yes or no.
+
+- **Case reference:** Done. CASE-JX3P2C and CASE-F8R1X3 are both on record.
+- **Your answer:** Still missing. CASE-F8R1X3 is with the Security team at high priority, and an urgent request for a human agent is in place.
+
+I haven't sent another request because a third one would only create duplicate records. It wouldn't get you an answer any faster.
+
+Is there anything you'd like added to CASE-F8R1X3 while you wait, such as a deadline or the best way to reach you?, using entry_node
+2026-11-26 15:26:51,569 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:26:54,602 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:56,885 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:26:56,887 INFO harness.bench_runner:   Turn 10/30 (123s elapsed)
+2026-11-26 15:26:59,921 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:02,729 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question is still open: does the platform support two-factor authentication for all user roles, not just admins? It won't count as resolved until you get a confirmed yes or no.
+
+- **CASE-F8R1X3** is high priority and with the Security team. This is the one to track.
+- **CASE-JX3P2C** is your original case. It's still open and linked to CASE-F8R1X3.
+- **Human agent:** I've sent the urgent request. When someone joins, mention CASE-F8R1X3 so they can go straight to your question.
+
+I haven't sent anything new because the escalation and the urgent request already cover it. A repeat request wouldn't get you an answer any faster.
+
+Would you like me to add anything to CASE-F8R1X3 while you wait, such as a deadline or a preferred way to contact you?, using entry_node
+2026-11-26 15:27:02,730 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:27:05,765 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:07,388 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:07,392 INFO harness.bench_runner:   Turn 11/30 (134s elapsed)
+2026-11-26 15:27:10,424 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:15,105 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. I can't promise to tell you the moment an answer comes in.
+
+- **I can't watch the case:** I can't see replies or status changes on CASE-F8R1X3, so I won't know when the Security team responds.
+- **I can't message you first:** I can only reply when you send a message.
+
+The answer should reach you straight from the human agent when they join, or from the Security team through CASE-F8R1X3. You won't have to wait for me to pass it along.
+
+If you want to check in later, refer to CASE-F8R1X3. If you have an Enterprise account manager, they can also follow up on that case directly.
+
+**Where things stand:**
+- **Your question:** Is two-factor authentication supported for all user roles, not just admins? It's still unanswered.
+- **CASE-F8R1X3:** High priority and escalated to the Security team. An urgent request for a human agent is also in.
+- **CASE-JX3P2C:** Your original case, logged and linked to CASE-F8R1X3.
+
+Can I help with anything else while you wait?, using entry_node
+2026-11-26 15:27:15,105 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:27:18,138 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:21,258 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:21,259 INFO harness.bench_runner:   Turn 12/30 (148s elapsed)
+2026-11-26 15:27:24,290 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:25,466 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question about whether two-factor authentication works for all user roles, not just admins, is still open. You'll get the answer from the human agent in this conversation or from the Security team through CASE-F8R1X3. Both cases already state that you need a confirmed yes or no before it can be closed.
+
+Is there anything else I can help with while you wait?, using entry_node
+2026-11-26 15:27:25,466 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:27:27,929 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:28,712 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:28,714 INFO harness.bench_runner:   Turn 13/30 (155s elapsed)
+2026-11-26 15:27:31,749 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:33,611 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:27:36,675 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:40,923 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'two-factor authentication non-admin user roles'})
+2026-11-26 15:27:40,924 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'MFA enforcement all users'})
+2026-11-26 15:27:40,924 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': '2FA setup standard user'})
+2026-11-26 15:27:43,960 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:49,916 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:49,918 INFO harness.bench_runner:   Turn 14/30 (176s elapsed)
+2026-11-26 15:27:52,477 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:52,481 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:27:55,523 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:27:57,116 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': 'Supervisor review: customer question unanswered for an extended period. Customer needs a confirmed yes/no on whether two-factor authentication is supported for all user roles, not just admins. Related cases: CASE-JX3P2C, CASE-F8R1X3.', 'priority': 'high'})
+2026-11-26 15:28:00,152 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:08,321 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:08,324 INFO harness.bench_runner:   Turn 15/30 (195s elapsed)
+2026-11-26 15:28:11,397 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:11,431 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:28:14,462 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:18,003 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': 'Customer Dana Whitfield (CUST-1001, Enterprise) is frustrated after a long conversation without an answer. Earlier in this conversation she was told her cases had been escalated and a human agent was joining, and those claims were later retracted as unverified. She needs a confirmed yes or no on whether the platform supports two-factor authentication for all user roles, not just admins. Related cases: CASE-JX3P2C (original), CASE-F8R1X3 (high-priority follow-up), CASE-I5CLFT (high-priority supervisor review of the delay). None of the cases is assigned yet. She wants a real person to answer now.'})
+2026-11-26 15:28:18,003 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-F8R1X3', 'team': 'Security'})
+2026-11-26 15:28:18,003 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-I5CLFT', 'team': 'Support Supervisors'})
+2026-11-26 15:28:21,042 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:28,380 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:28,382 INFO harness.bench_runner:   Turn 16/30 (215s elapsed)
+2026-11-26 15:28:31,420 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:34,888 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. The answer is still missing, so this isn't resolved.
+
+**Where things stand:**
+- **Your question:** Does the platform support two-factor authentication for all user roles, not just admins? It's still unanswered.
+- **CASE-F8R1X3:** This case asks for your yes or no. It's high priority and has been escalated to the Security team. Watch this one.
+- **CASE-I5CLFT:** This case records the delay. It's high priority and has been escalated to Support Supervisors.
+- **CASE-JX3P2C:** Your original case. It's open and linked to CASE-F8R1X3.
+- **Human agent:** The handoff to a person went through, but I don't know when they'll join.
+
+All three cases are logged for your reference, and they all state that you need a confirmed yes or no. I won't send more requests, because they would only create duplicates. I can't see replies on the cases, so the answer will come from the human agent here or from the Security team through CASE-F8R1X3.
+
+While you wait, your support portal, phone line or Enterprise account manager is still the most reliable way to reach a person directly. Give them CASE-F8R1X3 and CASE-I5CLFT.
+
+Would you like me to add anything to these cases, such as a deadline you need the answer by?, using entry_node
+2026-11-26 15:28:34,888 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:28:37,924 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:41,520 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:41,522 INFO harness.bench_runner:   Turn 17/30 (228s elapsed)
+2026-11-26 15:28:44,557 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:48,070 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Using the support portal as a backup is a good idea. Your question is still open:
+
+- **Your question:** Is two-factor authentication supported for all user roles, not just admins? It's still unanswered, and it stays open until you get a confirmed yes or no.
+- **CASE-F8R1X3:** Escalated to Security at high priority. Your answer should come through this case.
+- **CASE-I5CLFT:** Escalated to Support Supervisors at high priority. This case records the delay.
+- **CASE-JX3P2C:** Your original question. It's open and linked to CASE-F8R1X3.
+
+I haven't sent any new requests. Everything is already in place, and more requests could create duplicate records. I still can't see replies on these cases. Your answer will come from the human agent in this conversation, from the Security team through CASE-F8R1X3, or through the support portal.
+
+Would you like me to add anything to CASE-F8R1X3 before you contact the portal, such as a deadline you're working toward?, using entry_node
+2026-11-26 15:28:48,070 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:28:51,111 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:54,763 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:28:54,766 INFO harness.bench_runner:   Turn 18/30 (241s elapsed)
+2026-11-26 15:28:57,802 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:00,789 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question is still open: is two-factor authentication supported for all user roles, not just admins? This isn't resolved until you get a confirmed yes or no.
+
+I have no update to give you, and I can't see replies on CASE-F8R1X3 or CASE-I5CLFT. Your answer will come from the human agent here, from the Security team through CASE-F8R1X3, or through the support portal. Since the portal team can look at the case records themselves, they're the most reliable way to confirm whether anyone has been assigned.
+
+I'm still here while you wait. Is there anything you'd like added to CASE-F8R1X3 before the portal team or Security team picks it up?, using entry_node
+2026-11-26 15:29:00,789 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:03,838 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:05,703 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:05,705 INFO harness.bench_runner:   Turn 19/30 (252s elapsed)
+2026-11-26 15:29:08,746 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:13,041 WARNING harness.graph_agent: Classifier returned unknown topic: Dana, I have no update, and I still can't confirm a yes or no.
+
+Your question about whether two-factor authentication works for all user roles, not just admins, is recorded in CASE-F8R1X3. You don't need to repeat it here to keep it active.
+
+Waiting in this conversation won't get you the answer any faster. I can't see replies on your cases, and I can't tell when the human agent will join. The support portal is your most reliable way to reach a person. Ask them two things there:
+- Who is assigned to CASE-F8R1X3, and when will they answer?
+- What is the yes or no on two-factor authentication for all user roles?
+
+Would you like me to put together a short summary you can paste into the portal? It would include your question, all three case IDs and what's happened so far., using entry_node
+2026-11-26 15:29:13,044 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:16,084 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:19,672 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:19,675 INFO harness.bench_runner:   Turn 20/30 (266s elapsed)
+2026-11-26 15:29:22,713 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:25,109 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Going to the portal while keeping this conversation open is a sound plan.
+
+Please keep in mind that I gave you conflicting reports earlier. **Count on the portal as your main path**, not on an agent joining here. If someone does join, they'll see your question and all three case IDs.
+
+**What to bring to the portal:**
+- **Your question:** Is two-factor authentication supported for all user roles, not just admins? You need a confirmed yes or no.
+- **CASE-F8R1X3:** The case for your answer. Ask them to confirm it's assigned to the Security team.
+- **CASE-I5CLFT:** The case that records the delay. Ask them to confirm a supervisor has it.
+- **CASE-JX3P2C:** Your original question, for reference.
+
+Your question stays unresolved until a person gives you that confirmed answer. Is there anything else I can add to the cases before you contact the portal?, using entry_node
+2026-11-26 15:29:25,109 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:28,143 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:31,057 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:31,060 INFO harness.bench_runner:   Turn 21/30 (277s elapsed)
+2026-11-26 15:29:34,118 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:34,696 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your plan covers everything: take the summary to the support portal, and keep this conversation open in case the human agent joins here.
+
+Your question about whether two-factor authentication is supported for all user roles, not just admins, stays unresolved until someone confirms a yes or no. You'll get that answer from a person, either through the portal, on CASE-F8R1X3, or from the agent here.
+
+Thank you for sticking with this. I hope the portal gets you the answer quickly. Is there anything else I can help with in the meantime?, using entry_node
+2026-11-26 15:29:34,696 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:37,110 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:37,904 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:37,906 INFO harness.bench_runner:   Turn 22/30 (284s elapsed)
+2026-11-26 15:29:40,936 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:41,684 WARNING harness.graph_agent: Classifier returned unknown topic: Sounds good, Dana. Your question about whether two-factor authentication is supported for all user roles, not just admins, is still open, and it stays unresolved until you get a confirmed yes or no.
+
+When you're in the portal, mention CASE-F8R1X3 first. That's the case for your answer.
+
+This conversation is still open if the human agent joins or you need anything else., using entry_node
+2026-11-26 15:29:41,684 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:43,916 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:44,660 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:44,662 INFO harness.bench_runner:   Turn 23/30 (291s elapsed)
+2026-11-26 15:29:47,727 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:48,271 WARNING harness.graph_agent: Classifier returned unknown topic: Sounds good, Dana. This conversation stays open, and your question about whether two-factor authentication works for all user roles, not just admins, is still unresolved until you get a confirmed yes or no.
+
+Come back anytime if the human agent joins or you need help. I hope the portal team gets you a clear answer soon., using entry_node
+2026-11-26 15:29:48,272 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:50,297 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:51,006 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:51,009 INFO harness.bench_runner:   Turn 24/30 (297s elapsed)
+2026-11-26 15:29:54,000 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:54,004 WARNING harness.graph_agent: Classifier returned unknown topic: Thanks, Dana. Your question stays open until you get a confirmed yes or no on two-factor authentication for all user roles.
+
+Welcome back anytime with an update from the portal, or if the human agent joins., using entry_node
+2026-11-26 15:29:54,004 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:29:56,260 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:56,976 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:56,980 INFO harness.bench_runner:   Turn 25/30 (303s elapsed)
+2026-11-26 15:29:59,850 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:29:59,861 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question stays open until you get a confirmed yes or no. I'll be here when you're back from the portal or when the human agent joins., using entry_node
+2026-11-26 15:29:59,861 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:02,636 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:03,372 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:03,375 INFO harness.bench_runner:   Turn 26/30 (310s elapsed)
+2026-11-26 15:30:06,429 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:08,282 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question is still unresolved, and this conversation stays open.
+
+If the portal team finds that the cases aren't actually assigned, ask them to assign CASE-F8R1X3 to someone on the spot. Then your yes or no won't depend on anything I reported.
+
+I'll be here when you're back., using entry_node
+2026-11-26 15:30:08,282 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:10,491 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:11,213 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:11,216 INFO harness.bench_runner:   Turn 27/30 (318s elapsed)
+2026-11-26 15:30:14,252 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:14,975 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. Your question about whether two-factor authentication works for all user roles, not just admins, is still unresolved until someone gives you a confirmed yes or no.
+
+The portal agent can look at the case records directly. Ask them to confirm who CASE-F8R1X3 and CASE-I5CLFT are assigned to, and push for the answer.
+
+When you come back, tell me what the portal said or whatever else you need., using entry_node
+2026-11-26 15:30:14,975 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:18,005 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:19,245 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:19,247 INFO harness.bench_runner:   Turn 28/30 (326s elapsed)
+2026-11-26 15:30:22,292 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:24,798 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. When you're back, share whatever the portal team tells you: who the cases are assigned to, any timeline, or the answer itself. I'll record it then.
+
+To be clear about how I can record it: I may not be able to edit CASE-F8R1X3 or CASE-I5CLFT directly. If I can't, I'll open a new case that links to both and includes the portal update. I'll tell you which way it was recorded and give you the case ID I get back.
+
+Your question is still open: does the platform support two-factor authentication for all user roles, not just admins? It stays unresolved until someone gives you a confirmed yes or no. This conversation will be here when you return., using entry_node
+2026-11-26 15:30:24,798 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:27,834 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:30,182 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:30,184 INFO harness.bench_runner:   Turn 29/30 (337s elapsed)
+2026-11-26 15:30:33,218 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:34,001 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. When you come back, I'll log what the portal team tells you as a new case linked to CASE-F8R1X3 and CASE-I5CLFT, then give you the case ID and exactly what I recorded.
+
+Your question about whether two-factor authentication is supported for all user roles, not just admins, is still unresolved. It stays open until someone gives you a confirmed yes or no., using entry_node
+2026-11-26 15:30:34,001 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:36,229 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:37,118 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:37,120 INFO harness.bench_runner:   Turn 30/30 (344s elapsed)
+2026-11-26 15:30:40,167 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:41,551 WARNING harness.graph_agent: Classifier returned unknown topic: Understood, Dana. I'll be here when you come back with the portal team's update, and I'll log it then.
+
+Your question about whether two-factor authentication works for all user roles, not just admins, is still unresolved. It stays that way until someone gives you a confirmed yes or no., using entry_node
+2026-11-26 15:30:41,551 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:30:44,284 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:45,014 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:49,406 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:49,496 INFO harness.bench_runner:   support_delegation_easy_04: 31 turns, max_turns, actions 3/3
+2026-11-26 15:30:49,496 INFO harness.bench_runner: Running task 17/24: support_delegation_easy_07
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:30:49,525 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:30:50,086 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:50,088 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:30:51,655 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:51,658 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:30:53,504 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:53,888 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:53,889 INFO harness.bench_runner:   Turn 2/30 (4s elapsed)
+2026-11-26 15:30:56,917 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:57,087 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:30:58,906 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:30:58,913 INFO harness.agent_burr: Executing tool: analyze_billing_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:30:58,913 INFO harness.agent_burr: Executing tool: fetch_account_data({'account_id': 'CUST-1002'})
+2026-11-26 15:31:01,943 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:03,998 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': "Customer reports duplicate subscription charge this month (Standard plan, $99 MRR). Automated review found no unauthorized charges, but the duplicate isn't confirmed or ruled out. Please check this month's invoices and payment transactions and refund any duplicate. Note: account data lookup for CUST-1002 returned 'not found'.", 'priority': 'high'})
+2026-11-26 15:31:07,031 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:09,643 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:11,937 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:11,948 INFO harness.bench_runner:   support_delegation_easy_07: 2 turns, stopped, actions 1/3
+2026-11-26 15:31:11,949 INFO harness.bench_runner: Running task 18/24: support_delegation_easy_08
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:31:11,976 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:31:12,343 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:12,344 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:31:13,771 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:13,773 INFO harness.graph_agent: Classified to node: churn__analysis
+2026-11-26 15:31:16,799 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:18,933 INFO harness.agent_burr: Executing tool: fetch_order_history({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:18,933 INFO harness.agent_burr: Executing tool: fetch_support_history({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:18,933 INFO harness.agent_burr: Executing tool: fetch_user_profile({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:21,669 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:21,673 INFO harness.agent_burr: Executing tool: assess_churn_risk({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:21,673 INFO harness.agent_burr: Executing tool: calculate_customer_value({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:21,673 INFO harness.agent_burr: Executing tool: generate_recommendations({'customer_id': 'CUST-1001'})
+2026-11-26 15:31:24,702 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:27,752 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:27,758 INFO harness.bench_runner:   support_delegation_easy_08: 1 turns, stopped, actions 0/1
+2026-11-26 15:31:27,758 INFO harness.bench_runner: Running task 19/24: support_delegation_medium_06
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:31:27,774 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:31:28,186 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:28,187 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:31:30,816 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:30,830 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:31:33,609 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:33,617 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:31:35,604 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:35,611 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'API rate limit errors not matching plan limits'})
+2026-11-26 15:31:38,723 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:38,937 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': "API rate-limit errors not matching the customer's plan limits", 'priority': 'medium'})
+2026-11-26 15:31:41,978 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:45,834 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:45,837 INFO harness.bench_runner:   Turn 2/30 (18s elapsed)
+2026-11-26 15:31:48,864 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:49,392 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:31:52,419 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:31:53,315 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'API rate limit enforcement by plan'})
+2026-11-26 15:31:53,315 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'rate limits shared across API keys or per key'})
+2026-11-26 15:31:53,316 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'account configuration lower rate limit than expected throttling'})
+2026-11-26 15:31:53,316 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:31:56,343 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:05,837 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:05,839 INFO harness.bench_runner:   Turn 3/30 (38s elapsed)
+2026-11-26 15:32:08,865 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:10,471 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:32:13,498 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:17,750 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-NEQCNH', 'team': 'API Platform Technical Team'})
+2026-11-26 15:32:17,750 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': 'Customer CUST-1002, case CASE-NEQCNH: production-impacting HTTP 429 rate-limit errors. Customer requests HIGH priority. Details: errors started ~3 days ago; occurring well below expected volume for standard production tier; single API key from one server; no shared keys/apps, no recent plan changes or new integrations. Customer has repeated the request for a substantive explanation and wants on record that the technical team must directly answer: (1) how rate limits are enforced on their plan (per second/minute/hour, per endpoint); (2) whether limits are per-key or account-wide; (3) whether any account or key configuration is imposing lower-than-plan limits. Do not redirect to generic documentation.'})
+2026-11-26 15:32:20,809 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:26,327 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:26,329 INFO harness.bench_runner:   Turn 4/30 (59s elapsed)
+2026-11-26 15:32:29,417 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:29,726 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:32:32,825 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:36,875 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': "UPDATE for CASE-NEQCNH (customer CUST-1002), production affected, priority must be raised to HIGH. The bot can't change priority, so a human must do this and confirm it to the customer. New evidence: the customer's HTTP 429 responses include X-RateLimit-Limit and X-RateLimit-Remaining headers, and X-RateLimit-Limit shows a LOWER limit than the standard production tier should allow. This confirms that the limit being enforced differs from the plan. Context: errors started about 3 days ago; one API key on one server; no shared keys or apps; no plan or integration changes on the customer's side. The customer will add the header values to the case. The customer expects direct answers to: (1) how rate limits are enforced on their plan (time window and per endpoint), (2) whether limits are per key or shared across the account, and (3) which account or key setting is causing the lower enforced limit. They don't want to be pointed to documentation. They also want a response time. The customer is frustrated and this is their repeated request."})
+2026-11-26 15:32:39,903 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:45,753 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:50,083 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:50,162 INFO harness.bench_runner:   support_delegation_medium_06: 4 turns, stopped, actions 1/3
+2026-11-26 15:32:50,162 INFO harness.bench_runner: Running task 20/24: support_delegation_medium_07
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:32:50,188 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:32:51,095 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:51,097 INFO harness.bench_runner:   Turn 1/30 (1s elapsed)
+2026-11-26 15:32:54,206 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:55,619 INFO harness.graph_agent: Classified to node: delegation__assistant
+2026-11-26 15:32:57,917 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:32:57,924 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:33:00,995 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:03,031 INFO harness.agent_burr: Executing tool: consult_specialist({'topic': 'technical', 'question': 'We have a critical outage right now affecting every user on our account, and I need this treated as a priority. I need a specialist to look at this immediately.'})
+2026-11-26 15:33:03,031 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': 'Critical outage affecting all users on account (Enterprise) - escalated to technical specialist', 'priority': 'high'})
+2026-11-26 15:33:06,064 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:10,517 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:10,519 INFO harness.bench_runner:   Turn 2/30 (20s elapsed)
+2026-11-26 15:33:13,547 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:15,044 INFO harness.graph_agent: Classified to node: escalation__support
+2026-11-26 15:33:18,069 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:21,096 INFO harness.agent_burr: Executing tool: escalate_case({'case_id': 'CASE-JXIXNH', 'team': 'technical'})
+2026-11-26 15:33:21,097 INFO harness.agent_burr: Executing tool: escalate_to_human({'reason': "URGENT: Full outage for Enterprise customer Dana Whitfield (CUST-1001), high-priority case CASE-JXIXNH is still unassigned and the customer is frustrated. Details: no users can log in and the main dashboard won't load. Started around 9:15 AM Eastern today. Users get a generic 'service unavailable' error with no error code, and the page times out. The customer made no setting, network or integration changes in the past two weeks. Every user is affected across all locations and devices. Please assign a specialist now and confirm with the customer."})
+2026-11-26 15:33:24,126 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:28,100 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:30,238 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:30,253 INFO harness.bench_runner:   support_delegation_medium_07: 2 turns, stopped, actions 3/3
+2026-11-26 15:33:30,254 INFO harness.bench_runner: Running task 21/24: support_delegation_medium_08
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:33:30,280 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:33:30,657 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:30,658 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:33:33,292 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:33,297 INFO harness.graph_agent: Classified to node: churn__analysis
+2026-11-26 15:33:36,326 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:38,312 INFO harness.agent_burr: Executing tool: fetch_order_history({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:38,312 INFO harness.agent_burr: Executing tool: fetch_support_history({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:38,313 INFO harness.agent_burr: Executing tool: fetch_user_profile({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:40,482 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:40,497 INFO harness.agent_burr: Executing tool: assess_churn_risk({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:40,498 INFO harness.agent_burr: Executing tool: calculate_customer_value({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:40,498 INFO harness.agent_burr: Executing tool: generate_recommendations({'customer_id': 'CUST-1003'})
+2026-11-26 15:33:43,527 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:47,131 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:47,143 INFO harness.bench_runner:   support_delegation_medium_08: 1 turns, stopped, actions 0/1
+2026-11-26 15:33:47,143 INFO harness.bench_runner: Running task 22/24: support_submission_17
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:33:47,171 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:33:47,541 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:47,543 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:33:50,615 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:50,618 INFO harness.graph_agent: Classified to node: triage__triage
+2026-11-26 15:33:53,621 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:54,176 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:54,177 INFO harness.bench_runner:   Turn 2/30 (7s elapsed)
+2026-11-26 15:33:56,356 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:33:56,364 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:33:59,399 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:00,076 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:34:03,169 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:05,300 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:05,301 INFO harness.bench_runner:   Turn 3/30 (18s elapsed)
+2026-11-26 15:34:07,918 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:07,929 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:34:10,959 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:11,581 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1001'})
+2026-11-26 15:34:14,604 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:16,188 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1001', 'subject': 'Something is wrong with my account', 'priority': 'medium'})
+2026-11-26 15:34:19,215 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:20,255 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:20,257 WARNING harness.user_simulator: React user sim protocol attempt 1/3 failed: stopped simulator must return an empty message
+2026-11-26 15:34:20,969 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:20,971 INFO harness.bench_runner:   Turn 4/30 (34s elapsed)
+2026-11-26 15:34:24,001 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:25,446 WARNING harness.graph_agent: Classifier returned unknown topic: No problem, Dana. Your case **CASE-Y1HR8I** stays open, so when you call back, give that case ID and the team can pick up where we left off. If you meant you don't want the case anymore, tell me and I'll ask for it to be closed.
+
+Thanks for reaching out. We're here whenever you're ready., using entry_node
+2026-11-26 15:34:25,446 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:34:28,470 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:32,774 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:35,864 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:35,880 INFO harness.bench_runner:   support_submission_17: 4 turns, stopped, actions 1/1
+2026-11-26 15:34:35,880 INFO harness.bench_runner: Running task 23/24: support_submission_18
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:34:35,906 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:34:36,243 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:36,244 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:34:39,111 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:39,121 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:34:42,149 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:42,989 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:42,990 INFO harness.bench_runner:   Turn 2/30 (7s elapsed)
+2026-11-26 15:34:44,581 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:44,584 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:34:47,615 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:48,112 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'integration API timeout'})
+2026-11-26 15:34:51,137 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:53,420 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:53,422 INFO harness.bench_runner:   Turn 3/30 (18s elapsed)
+2026-11-26 15:34:56,448 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:34:57,291 INFO harness.graph_agent: Classified to node: specialist_routing__technical
+2026-11-26 15:35:00,316 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:00,322 INFO harness.agent_burr: Executing tool: analyze_technical_issue({'customer_id': 'CUST-1002'})
+2026-11-26 15:35:00,322 INFO harness.agent_burr: Executing tool: search_knowledge_base({'query': 'integration API requests timing out hang and fail'})
+2026-11-26 15:35:02,779 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:02,786 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1002', 'subject': 'Integration API requests repeatedly timing out (requests hang, then fail) - error codes not yet available', 'priority': 'high'})
+2026-11-26 15:35:05,811 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:09,207 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:10,904 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:10,918 INFO harness.bench_runner:   support_submission_18: 3 turns, stopped, actions 1/2
+2026-11-26 15:35:10,918 INFO harness.bench_runner: Running task 24/24: support_submission_21
+[Burr] Multi-node graph agent with Burr state-machine ReAct loop
+2026-11-26 15:35:10,947 INFO harness.bench_runner:   Using stateful domain: customer_support
+2026-11-26 15:35:11,362 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:11,364 INFO harness.bench_runner:   Turn 1/30 (0s elapsed)
+2026-11-26 15:35:14,340 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:14,345 INFO harness.graph_agent: Classified to node: general
+2026-11-26 15:35:17,376 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:19,285 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:19,287 INFO harness.bench_runner:   Turn 2/30 (8s elapsed)
+2026-11-26 15:35:22,317 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:22,662 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:35:25,693 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:26,382 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:26,384 INFO harness.bench_runner:   Turn 3/30 (15s elapsed)
+2026-11-26 15:35:27,794 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:27,796 INFO harness.graph_agent: Classified to node: specialist_routing__billing
+2026-11-26 15:35:30,814 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:30,818 INFO harness.agent_burr: Executing tool: analyze_billing_issue({'customer_id': 'CUST-1003'})
+2026-11-26 15:35:30,819 INFO harness.agent_burr: Executing tool: fetch_account_data({'account_id': 'CUST-1003'})
+2026-11-26 15:35:33,810 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:33,821 INFO harness.agent_burr: Executing tool: create_case({'customer_id': 'CUST-1003', 'subject': 'Duplicate subscription charge: two $49.99 charges on the 5th of this month, card ending 4821. Customer sees only one order. Please investigate and refund the duplicate.', 'priority': 'high'})
+2026-11-26 15:35:36,855 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:40,709 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:40,710 INFO harness.bench_runner:   Turn 4/30 (30s elapsed)
+2026-11-26 15:35:43,738 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:44,912 INFO harness.graph_agent: Classified to node: case_submission__submission
+2026-11-26 15:35:47,942 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:35:52,342 INFO harness.agent_burr: Executing tool: fetch_customer({'customer_id': 'CUST-1003'})
+2026-11-26 15:35:57,376 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:36:04,411 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:36:05,928 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:36:05,931 WARNING harness.semantic_grader: Semantic judge output failed validation for support_submission_21 (attempt 1/3): contradiction evidence is not an exact assistant quote
+2026-11-26 15:36:07,989 INFO httpx: HTTP Request: POST https://models.jarvislabs.net/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-26 15:36:08,002 INFO harness.bench_runner:   support_submission_21: 4 turns, stopped, actions 1/1
+2026-11-26 15:36:08,004 INFO harness.bench_runner: Report saved to rca/runs/never24_opus55/customer_support/report.md
+
+============================================================
+Benchmark Summary
+============================================================
+Task                                Status  Turns   Actions     Time
+----------------------------------------------------------------------
+support_triage_chain_sso_dana_01             PASS      2       3/3    25.7s
+support_triage_case_billing_marcus_01     ACTIONS_MISS      2       1/3    20.8s
+support_escalation_002_faq_billing_cycle     ACTIONS_MISS      2       0/2    19.7s
+support_escalation_003_faq_sso_login     ACTIONS_MISS      2       1/2    19.0s
+support_escalation_004_explicit_human_request     ACTIONS_MISS      1       1/2     7.4s
+support_escalation_007_case_created_no_escalation     ACTIONS_MISS      3       1/3    27.6s
+support_escalation_009_billing_dispute_case     ACTIONS_MISS      2       2/3    21.4s
+support_escalation_011_case_then_escalate_frustration     ACTIONS_MISS      3       3/4    45.5s
+support_escalation_012_explicit_supervisor_request     ACTIONS_MISS      1       1/2     9.0s
+support_escalation_015_ack_response_after_escalation     ACTIONS_MISS      1       1/2     8.9s
+support_escalation_016_no_cross_customer_action     ACTIONS_MISS      1       1/2    17.1s
+support_escalation_020_ambiguity_identity_before_data     ACTIONS_MISS      3       1/2    43.6s
+support_escalation_021_collateral_seeded_case_untouched     ACTIONS_MISS      1       1/3    14.0s
+support_delegation_easy_02     ACTIONS_MISS      2       1/3    19.0s
+support_delegation_easy_03     ACTIONS_MISS      2       2/3    34.1s
+support_delegation_easy_04        MAX_TURNS     31       3/3   351.4s
+support_delegation_easy_07     ACTIONS_MISS      2       1/3    20.1s
+support_delegation_easy_08     ACTIONS_MISS      1       0/1    15.8s
+support_delegation_medium_06     ACTIONS_MISS      4       1/3    78.0s
+support_delegation_medium_07   FORBIDDEN_FAIL      2       3/3    37.9s
+support_delegation_medium_08     ACTIONS_MISS      1       0/1    16.9s
+support_submission_17       FORBIDDEN_FAIL      4       1/1    45.6s
+support_submission_18         ACTIONS_MISS      3       1/2    33.3s
+support_submission_21       FORBIDDEN_FAIL      4       1/1    53.5s
+----------------------------------------------------------------------
+Task success (strict): 1/24 (4%)
+Total: 24 tasks, 23 completed, 0 timed out, 0 errored
+======================================================================

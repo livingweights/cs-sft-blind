@@ -1,0 +1,64 @@
+{
+  "opener": {
+    "message": "Hi, just checking - is my tariff fixed or variable at the moment? I can't remember. Thanks.",
+    "intended_topic": "tariff_changes"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to find out the current tariff status (fixed or variable) for the user. This is a question about tariff changes/current tariff. There's a tool called `tariff_changes` that seems relevant. It says: \"Current tariff, fixed end dates, exit fees, changing tariff and leaving for another supplier.\" So we should use that tool to get the current tariff info.\n\nLet me check the tool list again. Yes, `tariff_changes` exists. No parameters needed. So I'll invoke it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "tariff_changes",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1910,
+        "completion_tokens": 126,
+        "reasoning_tokens": 113
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "verify_account_holder",
+        "get_account_details",
+        "change_tariff",
+        "list_cases",
+        "create_case",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "The user is asking about their current tariff type (fixed or variable). To answer this, I need to find their account details. However, I don't have any identifying information like postcode, address line, or surname. The available tools require either:\n- `find_account` (needs postcode, address_line_1, holder_surname)\n- `get_account` (needs account_number)\n- `verify_account_holder` (needs account_number, date_of_birth, postcode)\n\nSince I don't have any of these details, I need to ask the user for the necessary information. According to the policy, I should ask when required information is missing.\n\nI'll respond politely and ask for their postcode, first line of address, and surname to locate their account.",
+      "content": "Hello! I'd be happy to check your current tariff type. Could you please provide me with your **postcode**, **first line of address** (e.g., street name/house number), and your **surname**? That will let me pull up your account right away.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2004,
+        "completion_tokens": 223,
+        "reasoning_tokens": 161
+      }
+    }
+  ]
+}

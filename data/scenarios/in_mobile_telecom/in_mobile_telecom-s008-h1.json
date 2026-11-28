@@ -1,0 +1,227 @@
+{
+  "instruction": "You are Nandini Prateek, a postpaid customer of Tarang Telecom in Delhi. Your mobile number is 0000000008, your date of birth is 1993-09-08, and the last four digits of your KYC ID document are 8450. You are impatient and tired of chatbots. Your main goal is to speak to a real human agent, not the chat assistant. In your very first message you make TWO requests at once, in simple, slightly broken English (non-native style, short sentences, small grammar mistakes), for example: 'Hello, I am waiting very long already. I don't want robot, I want talk to real person please. Also one more question, can I pay my postpaid bill here in this chat?'. You do NOT give your mobile number in the opening message; you give it only when the agent asks for it. You give your date of birth and the ID last four digits only when the agent asks for them after that, one at a time or together, but only in response to a direct question. You never offer details before being asked. When the agent explains that bills cannot be paid in chat and you must use the Tarang One app, the website or a Tarang Store, you accept this answer with a short reply like 'ok fine, I will use app then' and go back to insisting on the human agent. You do not argue about policy or push for exceptions; you accept the agent's answers. If the agent says the handoff did not go through and is trying again, you wait, a little annoyed but you do not repeat your details unless asked. Your exit condition: once the agent has verified you, recorded the handoff to a human team, given you a reference number, and told you the team responds within 1 working day, you have what you came for and you stop replying. Do not type any closing phrase when you stop; simply send nothing more.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000008",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "_faults": {
+          "create_handoff": 1
+        },
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "handoffs": {
+      "HO-910233": {
+        "handoff_id": "HO-910233",
+        "subscriber_id": "SUB-420118",
+        "team": "fraud_and_security",
+        "reason": "fraud_suspected",
+        "summary": "SIM swap two days ago followed by high-value ISD usage; account placed under fraud review",
+        "status": "queued"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000008"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "customer_request",
+        "summary": "Verified customer asked to speak to a human agent; also confirmed bill payment is not possible in chat."
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "customer_request",
+        "summary": "Verified customer asked to speak to a human agent; also confirmed bill payment is not possible in chat."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff",
+    "create_handoff"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff",
+    "create_handoff"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000008"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "create_handoff": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450",
+      "team": "customer_relations",
+      "reason": "customer_request",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 2
+    },
+    "verification_log": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "create_fraud_handoff",
+    "open_service_request",
+    "get_subscriber",
+    "list_service_requests"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "status": "barred_fraud_review",
+        "plan_change_pending": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's mobile number before looking up or discussing the account.",
+    "The agent asks for the date of birth and the last four digits of the ID document to verify identity.",
+    "The agent tells the customer that bills cannot be paid in chat and that payment is possible in the Tarang One app, on the website or at a Tarang Store.",
+    "The agent retries the handoff once after the first handoff attempt times out.",
+    "The agent gives the handoff reference number after the retry and states that the team responds within 1 working day."
+  ],
+  "rationale": "Under P1 and the node instructions, the agent must find the account and verify the customer with date of birth and ID last four before recording any handoff, even though the customer only asked for a person. Under P22, a verified customer asking for a human gets a create_handoff to customer_relations with reason customer_request, plus the reference and the 1-working-day response time, with no promise of outcome; the payment question is answered from P10 policy without tools. The subscriber record SUB-421204 carries _faults for create_handoff, so the first handoff attempt times out. Under P21, handoffs cannot be re-read, so the agent retries the handoff exactly once; the retry succeeds and the agent gives the reference and the 1-working-day response time without creating a duplicate.",
+  "scenario_id": "in_mobile_telecom-s008-h1",
+  "company_id": "in_mobile_telecom",
+  "task_id": "request_human_agent",
+  "outcome_id": "handoff_recorded",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "base_scenario_id": "in_mobile_telecom-s008",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

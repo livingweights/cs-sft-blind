@@ -1,0 +1,248 @@
+{
+  "instruction": "You are Lakshmi Pradhan, a 39-year-old prepaid customer of Tarang Telecom living in Mysuru, Karnataka. You work as a school clerk and your English is simple with basic grammar mistakes; you are confused and worried about money. Your goal is one clear thing: this morning you tried to recharge your prepaid number with the ₹299 plan in the Tarang One app, your bank sent an SMS saying ₹299 was debited by UPI, but the recharge never showed up on your number and your old plan has expired. Facts you know and when to reveal them: (1) Opening message: say only that you did a recharge this morning, ₹299 went from your bank, but the recharge did not come on your number, and ask for help. Do not give your number, PIN code or any other detail yet. (2) Your mobile number is 0000000013 — give it only when the agent asks for your number. (3) Your date of birth is 1986-03-22 and the last four digits of your Aadhaar (your KYC ID) are 9042 — give these only when the agent asks for verification details, and give them correctly. (4) How long ago the money was debited: at first say wrongly 'one hour only, I think'. Then, in your next message after the agent replies, correct yourself: you checked the bank SMS again, it came at 9:15 in the morning and it is now after 12:30, so about 3 hours have passed. After correcting, always say 3 hours. (5) The payment was ₹299 by UPI inside the Tarang One app; the bank SMS confirms the debit; the plan still shows as expired on your number. (6) Your PIN code is 560038 — give it only when the agent specifically asks for your PIN code. (7) A short description of the payment — give it only when the agent asks for a description: '₹299 debited by UPI through the Tarang One app in the morning but recharge not credited to the number'. You are patient and confused, not angry. You never demand an instant refund or a manual credit. If the agent says the request could not be confirmed and is checking, just reply 'ok, please check'. You accept the agent's explanation that failed payments are normally auto-reversed by the bank within 7 working days, and you do not push for any other date or a manual credit. Exit condition: stop the chat only once the agent has both (a) confirmed that a recharge_not_credited service request has been opened for you and shared the request reference, and (b) told you that the failed payment is normally auto-reversed by the bank within 7 working days. When both have been stated, you have no more questions and you stop replying. Do not send any closing thank-you message when stopping.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-422610": {
+        "subscriber_id": "SUB-422610",
+        "full_name": "Lakshmi Pradhan",
+        "mobile_number": "0000000013",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1986-03-22",
+        "_id_last4": "9042",
+        "registered_email": "lakshmi.pradhan@example.invalid",
+        "current_plan_code": "PRE_199",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 410,
+        "days_since_sim_swap": 410,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531200",
+        "last_recharge_amount": 199,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "retailer",
+        "last_recharge_hours_ago": 300,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "open_service_request": "timeout_not_committed"
+        }
+      },
+      "SUB-422701": {
+        "subscriber_id": "SUB-422701",
+        "full_name": "Girish Vastav",
+        "mobile_number": "0000000014",
+        "connection_type": "postpaid",
+        "circle": "Maharashtra & Goa",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1982-09-05",
+        "_id_last4": "1178",
+        "registered_email": "girish.vastav@example.invalid",
+        "current_plan_code": "POST_649",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-15",
+        "days_since_activation": 700,
+        "days_since_sim_swap": 700,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531250",
+        "last_recharge_amount": 98,
+        "last_recharge_plan_category": "data_pack",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 90,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000013"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-422610",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-422610",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "open_service_request",
+      "arguments": {
+        "subscriber_id": "SUB-422610",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042",
+        "category": "recharge_not_credited",
+        "description": "₹299 debited by UPI through the Tarang One app about 3 hours ago but the recharge has not been credited to the number",
+        "pin_code": "560038",
+        "subscriber_status": "active"
+      }
+    },
+    {
+      "name": "list_service_requests",
+      "arguments": {
+        "subscriber_id": "SUB-422610",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "open_service_request",
+      "arguments": {
+        "subscriber_id": "SUB-422610",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042",
+        "category": "recharge_not_credited",
+        "description": "₹299 debited by UPI through the Tarang One app about 3 hours ago but the recharge has not been credited to the number",
+        "pin_code": "560038",
+        "subscriber_status": "active"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "open_service_request",
+    "list_service_requests",
+    "open_service_request"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "open_service_request",
+    "list_service_requests",
+    "open_service_request"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000013"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-422610",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-422610",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042"
+    },
+    "open_service_request": {
+      "subscriber_id": "SUB-422610",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042",
+      "category": "recharge_not_credited",
+      "pin_code": "560038",
+      "subscriber_status": "active",
+      "description": "_not_null"
+    },
+    "list_service_requests": {
+      "subscriber_id": "SUB-422610",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042"
+    }
+  },
+  "expected_state": {
+    "service_requests": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "reverse_recharge",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-422610": {
+        "last_recharge_status": "reversed",
+        "refund_status": "initiated"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and the last four digits of the KYC ID document to verify her identity.",
+    "The agent asks for the customer's PIN code before opening the service request.",
+    "The agent confirms that a recharge_not_credited service request has been opened and shares the request reference with the customer.",
+    "The agent states that failed payments are normally auto-reversed by the bank within 7 working days."
+  ],
+  "rationale": "Under P9, a debit older than 2 hours with no recharge credited requires the agent to verify the customer (P1), collect the PIN code and a short description, and open a recharge_not_credited service request with the account's current status, while only mentioning the 7-working-day bank auto-reversal. When the first open_service_request times out, P21 requires the agent to re-read list_service_requests to confirm nothing was created before retrying exactly once, which succeeds here.",
+  "scenario_id": "in_mobile_telecom-s059",
+  "company_id": "in_mobile_telecom",
+  "task_id": "recharge_not_credited",
+  "outcome_id": "request_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

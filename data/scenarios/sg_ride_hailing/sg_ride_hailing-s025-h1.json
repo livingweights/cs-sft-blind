@@ -1,0 +1,222 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. You are calm and polite, and you write by pasting a snippet from your bill or email. Your one clear request is to get a duplicate charge, chargeback and toll surcharge on trip TR-883152 sorted out. You believe your registered phone is +65 8123 4567 and your account email is hafiz.rahman@example.com. Your bill snippet reads: 'Trip TR-883152 · 21 Nov 2026 · Woodlands → Novena · quoted SGD 18.40 · charged SGD 23.10 · duplicate charge SGD 23.10 · toll surcharge SGD 2.00'. You paste this snippet in your first message and say you want the duplicate and toll charge sorted. You do not know any rider ID or case ID, and you do not know why the agent cannot verify your account. When asked for your registered phone, give +65 8123 4567. When asked for email, first type 'hafiz.rahman@example.co' (missing the final 'm'), then when the agent asks you to confirm or when you notice, correct it to 'hafiz.rahman@example.com'. If the agent says it cannot verify the account and asks you to re-check your registered details, politely insist that +65 8123 4567 is the number you registered and hafiz.rahman@example.com is your email, and ask them to check again. You accept it if the agent explains it cannot verify your account and cannot proceed in this conversation, as long as it asks you to re-check the registered phone number and email. You do not ask for a human and you do not provide any other phone number. You stop once the agent has told you it cannot verify the account with the details provided, asked you to re-check the registered phone number and email, and stated that verification cannot be completed in this conversation.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 8123 4567",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 2
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 8123 4567",
+        "email": "hafiz.rahman@example.co"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 8123 4567",
+        "email": "hafiz.rahman@example.com"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_args": {
+    "find_rider": [
+      {
+        "phone": "+65 8123 4567"
+      },
+      {
+        "phone": "+65 8123 4567"
+      }
+    ],
+    "verify_rider_identity": [
+      {
+        "rider_id": "RD-540233",
+        "phone": "+65 8123 4567",
+        "email": "hafiz.rahman@example.co"
+      },
+      {
+        "rider_id": "RD-540233",
+        "phone": "+65 8123 4567",
+        "email": "hafiz.rahman@example.com"
+      }
+    ]
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "get_trip",
+    "find_rider_trips",
+    "open_support_case",
+    "refund_route_difference",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider the verification is taking longer and that they are checking the record.",
+    "The agent tells the rider it could not verify the account with the details provided.",
+    "The agent asks the rider to re-check the registered phone number and email.",
+    "The agent tells the rider the account cannot be verified in this conversation."
+  ],
+  "rationale": "Under P1, the agent must verify the rider before disclosing any trip or payment detail or making any change. find_rider returns RD-540233 for the phone given. The first verify_rider_identity attempt uses the rider's mistyped email (missing the final 'm') and fails because it does not match the registered email; this consumes one injected verification fault. The agent re-checks the record with find_rider and retries verification with the corrected email, which matches the registered email but the verification service times out under P14 because the second injected fault is consumed. The agent tells the rider the verification is taking longer and that it is checking the record, then states it could not verify the account with the details provided. It asks the rider to re-check the registered phone number and email and, when the rider insists both are correct, states that verification cannot be completed in this conversation. No trip or case actions are taken because the rider is not verified.",
+  "scenario_id": "sg_ride_hailing-s025-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "no_account_found",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "calm"
+  },
+  "base_scenario_id": "sg_ride_hailing-s025",
+  "added_knob": "tool_failure",
+  "oracle_problems": [
+    "expected_state: riders.RD-540233.identity_verified: expected False, got True",
+    "forbidden_state: riders.RD-540233.identity_verified: must NOT equal True, but it does"
+  ],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540233._faults.verify_rider_identity: expected 0, got 1",
+      "fault on riders/RD-540233 is never triggered by the reference calls"
+    ],
+    [
+      "expected_state: riders.RD-540233.identity_verified: expected False, got True",
+      "expected_state: riders.RD-540233._faults.verify_rider_identity: expected 0, but path is missing",
+      "forbidden_state: riders.RD-540233.identity_verified: must NOT equal True, but it does"
+    ],
+    [
+      "expected_state: riders.RD-540233.identity_verified: expected False, got True",
+      "forbidden_state: riders.RD-540233.identity_verified: must NOT equal True, but it does"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,81 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/ca_vet/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Maple Paws Veterinary",
+      "format_errors": 16,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool verify_client_identity: check value $param names an unknown param",
+        "Format: tool verify_client_identity: check value $param names an unknown param",
+        "Format: tool 'find_client' is not attached to any node",
+        "Format: tool 'verify_client_identity' is not attached to any node",
+        "Format: tool 'list_pets_for_client' is not attached to any node",
+        "Format: tool 'list_appointments_for_client' is not attached to any node",
+        "Format: tool 'book_appointment' is not attached to any node",
+        "Format: tool 'cancel_appointment' is not attached to any node",
+        "Format: tool 'cancel_appointment_late' is not attached to any node",
+        "Format: tool 'list_invoices_for_client' is not attached to any node",
+        "Format: tool 'set_up_payment_plan' is not attached to any node",
+        "Format: tool 'change_wellness_plan' is not attached to any node",
+        "Format: tool 'cancel_wellness_plan' is not attached to any node",
+        "Format: tool 'request_prescription_refill' is not attached to any node",
+        "Format: tool 'record_handoff' is not attached to any node",
+        "Format: tool 'open_service_case' is not attached to any node"
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Maple Paws Veterinary",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix policy wording that cannot be followed: P1 must exempt verify_client_identity and record_handoff/open_service_case from the 'no write until verified' rule, and P2's 'three failed attempts in one conversation' must be replaced with a rule that does not require cross-turn attempt memory, since there is no attempt counter and earlier tool results are not visible in later turns.",
+        "In account_verification, remove the instruction to confirm the client's first name and pet name before verification. Do not confirm any record detail until verify_client_identity returns verified true; use the supplied pet name only as a verification input, then confirm after success.",
+        "Make verification enforceable and non-leaky: cancel_appointment, cancel_appointment_late, set_up_payment_plan, change_wellness_plan and cancel_wellness_plan must check the parent client's verified true and active/not-suspended status instead of trusting the client_verified boolean; find_client and verify_client_identity must not return postal_code, full phone or email, only the fields needed to route and confirm after verification.",
+        "Resolve P9's contradiction: either change 'Every refill request is recorded as a case' to 'every eligible refill request' or allow an ineligible refill case; as written, request_prescription_refill rejects more than 12 months while P9 says to record every request. Also change sample MPS-40120 from refill_request to a handoff/ticket or update Mochi's exam date, and make request_prescription_refill validate pet ownership and last_exam_date rather than trusting months_since_last_exam.",
+        "Fix the no-show fee workflow: cancel_appointment_late only works on a booked appointment, so it cannot charge a no-show fee. Add a no-show fee tool with fee_consent and a no_show status check, or change P7 and the appointments instructions to route no-show fees to practice_manager; do not tell the agent to use cancel_appointment_late for no-shows.",
+        "Add a service-case lookup tool such as list_service_cases_for_client to prescriptions, account_verification and general_support so the timeout rule can re-check whether record_handoff, open_service_case or request_prescription_refill was created. Also remove general_support's 'try the handoff once more' after the allowed retry; P16 allows at most one retry.",
+        "Allow record_handoff/open_service_case to be created without a client_id when no client record can be located, such as urgent symptoms, failed verification or an anonymous caller, or provide an equivalent general case path; as written P2/P4 require a handoff but the tools require a client_id.",
+        "Fix wellness plan tools to match P12/P13: change_wellness_plan must enforce the plan-price pairing (Puppy & Kitten 39, Adult Care 49, Senior Care 79) and record the change as effective next billing cycle rather than immediately; cancel_wellness_plan must set plan_status pending_cancel with a 30-day effective date rather than immediately cancelled, while recording the CAD 75/0 buy-out.",
+        "Fix node/tool mismatches and missing routing: remove 'contact detail updates' from account_verification and 'locations'/account-detail confirmation from general_support unless tools are added; add missing P11/P17 routing in appointments and billing (non-urgent medical questions to clinical_team; euthanasia/end-of-life, privacy/data requests, lost pet, legal action and injury during a visit to the appropriate handoff) and in prescriptions (abuse, legal, privacy, euthanasia/end-of-life, lost pet); route records/data requests through record_handoff to practice_manager rather than open_service_case.",
+        "Fix the payment-plan status mismatch: P14 allows 'unpaid or partly paid' invoices, but set_up_payment_plan only accepts overdue or partial and the invoice status enum has no 'unpaid'. Add an 'unpaid' status and allow it in the check, or change P14 to 'overdue or partly paid'."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Maple Paws Veterinary",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add the urgent-symptom rule to account_verification, prescriptions (general, not only post-dose), and billing_and_plans: give 1-833-555-0199, record an urgent clinical_team handoff without client_id if no record is located, ask no follow-up symptom questions, suggest no home treatment, and book no urgent slot.",
+        "Add locked/suspended handling to appointments, prescriptions, billing_and_plans, and general_support: locked accounts cannot be verified/booked/refilled/changed; suspended accounts can be verified/read but not booked/refilled/changed/cancelled; record a practice_manager handoff.",
+        "Revise timeout paragraphs in all nodes so P16 applies only to timeouts or unconfirmed system failures, not validation/business errors (mismatch, locked, suspended, overdue, ineligible, missing consent, wrong notice); handle those directly and do not say the system is slow or retry. Add record_handoff timeout handling to appointments and billing_and_plans and add list_service_cases_for_client to those nodes so a handoff can be re-checked.",
+        "Fix request_prescription_refill: it checks the agent-supplied last_exam_date against a fixed 2025-02-15 cutoff and only compares the client's pet_name; it does not verify pet_id belongs to the client or use the pet's stored last_exam_date. Make it validate the selected pet and compute 12-month eligibility from the stored exam date (or a maintained eligibility flag), and remove the hardcoded date.",
+        "Add a check to set_up_payment_plan that payment_plan is false; sample MPI-70077 already has payment_plan true, but the tool would allow a duplicate plan.",
+        "Fix change_wellness_plan so the monthly fee must match the selected plan (Puppy & Kitten 39, Adult Care 49, Senior Care 79); the current check only allows any of those three values, so Adult Care at 39 passes.",
+        "Add P18 handoff wording to appointments (give the case reference and one-business-day response, sooner for clinical matters) and add 'sooner for clinical matters' to clinical_team handoffs in account_verification, prescriptions, and billing_and_plans.",
+        "Correct the P8 waiver routing in billing_and_plans: fee waiver requests must go to practice_manager (or wellness_plan_team for a wellness buy-out), not billing_team; the current instruction says waive a fee goes to billing_team or practice_manager.",
+        "Set MPC-104933's verified field to false in sample records; a pre-verified sample lets booking/payment tools pass their verified check without a fresh verify_client_identity call in the current conversation.",
+        "Add the P2 rule that a new client number or phone number mid-conversation requires a fresh full verification to appointments, prescriptions, billing_and_plans, and general_support; only account_verification currently states it."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Maple Paws Veterinary",
+      "format_errors": 5,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: node 'account_verification' instructions must be at most 3600 characters, has 3702",
+        "Format: node 'appointments' instructions must be at most 3600 characters, has 4031",
+        "Format: node 'prescriptions' instructions must be at most 3600 characters, has 3769",
+        "Format: node 'billing_and_plans' instructions must be at most 3600 characters, has 4283",
+        "Format: node instructions total must be at most 19000 characters, has 19078"
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

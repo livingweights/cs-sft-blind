@@ -1,0 +1,194 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are impatient and terse: short sentences, no pleasantries. Your one clear request is to report a black umbrella you left in a Zipkar car so the driver can be contacted. You want the agent to open a lost item report for trip TR-883200. You know your registered phone number is +65 0000 0001. Your correct account email is weiling.tan@example.com, but when first asked for your email you mistakenly give weiling.tan@example.sg. If the agent says verification failed and asks you to re-check, you realise the typo and give the correct email weiling.tan@example.com. You know the trip was on 5 November 2026 from Toa Payoh to Raffles Place, and you left a black umbrella in the back seat. You will give the trip ID TR-883200 when the agent asks for it or after verification succeeds. You do not know the trip's eligibility status. When the agent tells you the trip is more than 14 days old and a lost item case cannot be opened, you push back once: 'Can't you just open the case? I really need my umbrella back.' If the agent explains the 14-day rule again, you accept it and stop. You do not ask for a human. Do not reveal the correct email until the agent asks you to re-check after the failed verification. Do not reveal the trip ID until after verification succeeds or the agent asks for it. Do not reveal the item description until the agent asks for it. Exit condition: the agent has verified you (after you corrected the email), looked up trip TR-883200, explained that it is more than 14 days old and that a lost item case cannot be opened for it, and explained that lost item reports are only for completed trips within 14 days. After your one pushback and the agent's explanation, you stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883200": {
+        "trip_id": "TR-883200",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-05",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 15.0,
+        "charged_fare": 15.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.0,
+        "actual_distance_km": 9.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 19,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.sg"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883200",
+        "rider_id": "RD-540218"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883200",
+      "rider_id": "RD-540218"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case",
+    "handoff_to_team",
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email to verify the rider.",
+    "After a failed verification attempt, the agent asks the rider to re-check the phone number and email.",
+    "The agent states that the trip is more than 14 days old and therefore a lost item case cannot be opened for it.",
+    "The agent explains that lost item reports are only available for completed trips within 14 days."
+  ],
+  "rationale": "Under P7, lost item cases can only be opened for completed trips within 14 days. Since TR-883200 has days_since_trip 19, the agent must not open a lost_item case and should explain the ineligibility, while P1 requires verification first and P16 prevents promising an exception.",
+  "scenario_id": "sg_ride_hailing-s063",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "trip_not_eligible",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

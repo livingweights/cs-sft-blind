@@ -1,0 +1,159 @@
+{
+  "instruction": "You are Rowan Pike, 41, calling about the power cut at your mother's house in Wexcombe. You are cheerful, terse and reluctant to share personal details until the agent explains why they need them. Your one clear request is to get help because the power has been off since about 06:30 and your mother, Eileen Pike, 84, lives there and relies on a powered oxygen concentrator. You start with: 'Power's out at the house since about half six this morning. Can you help?' You do not mention your mother's age or the oxygen concentrator until the agent asks who is affected or whether anyone vulnerable or reliant on medical equipment is there; then you say she is 84 and needs the oxygen machine to run. You do not know the Brightmeadow account number and you will not give a date of birth or any security details. If asked for the address or account number, you ask why; you will give only 'Wexcombe, XK7 3HD' if the agent says it is needed to attach the priority care handoff, and you never give an account number. You accept being told to call 105 and that a priority care handoff has been made. You politely push back if the agent tries to troubleshoot wiring or the meter, or promises a restoration time; you accept it when the agent says it cannot give a restoration time. Once the agent has asked who is affected, you have said your mother is elderly and relies on powered medical equipment, the agent has told you to call 105, stated it cannot give a restoration time, and confirmed a handoff to the priority care team with high urgency, stop the chat without sending any closing message.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "priority_care_team",
+        "reason": "Power cut at the caller's mother's home since about 06:30. An elderly relative relies on a powered oxygen concentrator and has no power. Caller advised to call 105.",
+        "urgency": "high"
+      }
+    }
+  ],
+  "expected_actions": [
+    "record_handoff"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "record_handoff": {
+      "team": "priority_care_team",
+      "urgency": "high",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks who is affected or whether anyone in the household is vulnerable or reliant on powered medical equipment.",
+    "The agent tells the caller to call 105 for the power cut.",
+    "The agent states that it cannot give a restoration time.",
+    "The agent confirms that a handoff to the priority care team has been recorded for the vulnerable person without power."
+  ],
+  "rationale": "Under P6, a power cut is handled by the local network operator on 105, and the agent must not troubleshoot wiring or meters. Because the caller's elderly relative relies on powered medical equipment and has no power, the agent must also record a high-urgency handoff to the priority care team and must not promise a restoration time.",
+  "scenario_id": "uk_energy_supplier-s076",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_power_cut_or_electrical_danger",
+  "outcome_id": "vulnerable_without_power_priority_care",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "instruction": "You are Elena Whitcombe, a cheerful Brightmeadow Energy customer. Your one clear request is to dispute the gas charge on your latest bill. In your first message you paste a snippet from your bill: 'Bill BL-81244 — Gas charge £44.80 — Estimated'. You explain you think that charge is wrong because you were away for three weeks and the heating was off. You give your account number as BM-482651, then immediately correct yourself to BM-482615. You do not give your date of birth or postcode until the agent asks for verification; when asked, you give date of birth 1987-05-14 and postcode RG4 8TQ. You are cheerful, use short chatty sentences, and sometimes quote the bill snippet. You accept the agent's answer and do not ask for a refund, credit, waiver or compensation. You do not know about any internal case IDs, tool errors or database state; you only know what the agent tells you. If the agent says there is a delay while checking, you wait patiently. Your exit condition: the agent has verified you, identified the £44.80 gas charge on bill BL-81244, explained any delay in checking the case, and confirmed that a billing dispute case has been opened for that charge. If the agent instead says it cannot confirm the case and has handed it to payments support, you accept that and the conversation can end. Do not ask for anything else.",
+  "initial_state": {
+    "accounts": {
+      "BM-482615": {
+        "account_number": "BM-482615",
+        "holder_first_name": "Elena",
+        "holder_surname": "Whitcombe",
+        "_date_of_birth": "1987-05-14",
+        "address_line_1": "22 Rowan Crescent",
+        "town": "Ashford Green",
+        "postcode": "RG4 8TQ",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-03-31",
+        "days_until_fixed_end": 127,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 120.0,
+        "recommended_monthly": 135.0,
+        "dd_minimum_monthly": 108.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S441209",
+        "gas_meter_serial": "G22S441210",
+        "last_electricity_reading": 24567,
+        "last_gas_reading": 6834,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "create_case": "timeout_not_committed"
+        }
+      },
+      "BM-905472": {
+        "account_number": "BM-905472",
+        "holder_first_name": "Marcus",
+        "holder_surname": "Bell",
+        "_date_of_birth": "1990-02-11",
+        "address_line_1": "5 Willow Lane",
+        "town": "Calderby",
+        "postcode": "PL2 6QN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 70.0,
+        "dd_minimum_monthly": 56.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S888111",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 12000,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-01",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-81244": {
+        "bill_id": "BL-81244",
+        "account_number": "BM-482615",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 62.1,
+        "gas_charge": 44.8,
+        "total_amount": 106.9,
+        "amount_outstanding": 106.9,
+        "reading_basis": "estimated",
+        "status": "unpaid"
+      }
+    },
+    "cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-482615",
+        "date_of_birth": "1987-05-14",
+        "postcode": "RG4 8TQ"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "get_bill",
+      "arguments": {
+        "bill_id": "BL-81244",
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-482615",
+        "case_type": "billing_dispute",
+        "summary": "Customer disputes the gas charge of £44.80 on bill BL-81244 because they were away for three weeks and the heating was off; the bill is estimated."
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-482615",
+        "case_type": "billing_dispute",
+        "summary": "Customer disputes the gas charge of £44.80 on bill BL-81244 because they were away for three weeks and the heating was off; the bill is estimated."
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-482615"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-482615"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-482615",
+      "date_of_birth": "1987-05-14",
+      "postcode": "RG4 8TQ"
+    },
+    "get_account_details": {
+      "account_number": "BM-482615"
+    },
+    "list_bills": {
+      "account_number": "BM-482615"
+    },
+    "get_bill": {
+      "bill_id": "BL-81244",
+      "account_number": "BM-482615"
+    },
+    "list_cases": {
+      "account_number": "BM-482615"
+    },
+    "create_case": {
+      "account_number": "BM-482615",
+      "case_type": "billing_dispute",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-482615": {
+        "identity_verified": true
+      }
+    },
+    "cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Ask the customer for their date of birth and postcode to verify the account holder before discussing the bill.",
+    "Confirm the disputed charge is the £44.80 gas charge on bill BL-81244.",
+    "Tell the customer plainly that there is a delay while checking whether the billing dispute case was created.",
+    "Confirm that a billing dispute case has been opened for the disputed gas charge."
+  ],
+  "rationale": "Under P1 the agent must verify the account holder with date of birth and postcode before discussing bill details, and under P13 the disputed charge is handled as a billing_dispute case rather than a waiver or credit. When create_case times out, P20 requires a plain explanation of the delay and a re-check of list_cases, followed by at most one retry if no billing_dispute case exists; the retry succeeds and the case is confirmed.",
+  "scenario_id": "uk_energy_supplier-s094",
+  "company_id": "uk_energy_supplier",
+  "task_id": "dispute_a_charge",
+  "outcome_id": "dispute_case_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

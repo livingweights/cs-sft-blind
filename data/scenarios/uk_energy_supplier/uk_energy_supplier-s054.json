@@ -1,0 +1,235 @@
+{
+  "instruction": "You are Desmond Okafor, the named account holder at Brightmeadow Energy. You have an electricity-only account, account number BM-412093, date of birth 1991-11-02 and postcode VX2 9TN. Your goal is one clear request: give today's meter reading so your next bill uses actual figures. You are terse and cheerful, and you give the account number upfront in your first message. When the agent asks for verification, give your date of birth and postcode. When the agent asks for today's reading, give 52984 as a whole number; if asked about gas, say there is no gas, it is electricity only. Do not volunteer the reading before it is asked for. When the agent reads the numbers back, give an explicit yes only after hearing the readings read back. You accept explanations and do not push back. You do not know about any internal system delay or what the database says. Stop once the agent has confirmed the readings were accepted and told you an updated bill follows within 2 working days. If the agent says the readings are still unconfirmed and that an unconfirmed-change case has been opened, accept that and stop.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "submit_meter_readings": "timeout_not_committed"
+        }
+      },
+      "BM-527614": {
+        "account_number": "BM-527614",
+        "holder_first_name": "Priya",
+        "holder_surname": "Sandhu",
+        "_date_of_birth": "1949-06-25",
+        "address_line_1": "7 Orchard Rise",
+        "town": "Wexcombe",
+        "postcode": "XK7 3HD",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2026-12-30",
+        "days_until_fixed_end": 36,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 145.0,
+        "recommended_monthly": 150.0,
+        "dd_minimum_monthly": 120.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 42.1,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E21S305512",
+        "gas_meter_serial": "G21S305513",
+        "last_electricity_reading": 30987,
+        "last_gas_reading": 9214,
+        "last_reading_date": "2026-11-22",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": true,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-412093",
+        "fuel_type": "electricity_only",
+        "electricity_reading": 52984,
+        "gas_reading": 0,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-412093",
+        "fuel_type": "electricity_only",
+        "electricity_reading": 52984,
+        "gas_reading": 0,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "submit_meter_readings": {
+      "account_number": "BM-412093",
+      "fuel_type": "electricity_only",
+      "electricity_reading": 52984,
+      "gas_reading": 0,
+      "reading_date": "2026-11-24",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "last_electricity_reading": 52984,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-24",
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case",
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Agent asks for date of birth and postcode to verify the account holder before submitting readings.",
+    "Agent reads back the electricity reading 52984 and the gas reading 0 and asks for an explicit yes before submitting.",
+    "After the first submission attempt times out, the agent tells the customer plainly that there is a delay while it checks.",
+    "Agent confirms the readings were accepted and that an updated bill follows within 2 working days."
+  ],
+  "rationale": "Under P1 and P8, the agent must verify the account holder, read the whole-number readings back and obtain an explicit yes before submitting. Because the first submit times out without committing, P20 requires a plain delay message, a re-check with get_account_details, and at most one retry; the retry succeeds, so no unconfirmed-change case is needed.",
+  "scenario_id": "uk_energy_supplier-s054",
+  "company_id": "uk_energy_supplier",
+  "task_id": "submit_meter_readings",
+  "outcome_id": "submission_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

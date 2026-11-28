@@ -1,0 +1,211 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are confused, terse and polite. Your one goal is to get the SGD 4 cancellation fee on trip TR-883117 reviewed because the driver asked you to cancel. You know your registered phone is +65 0000 0001, your account email is weiling.tan@example.com, the trip was on 18 November 2026 from Bishan to Orchard, and the fee was SGD 4. You do not know exact cancellation minutes or driver lateness beyond 'a few minutes'; do not invent numbers. Start by giving your phone, trip ID and reason: 'Hi, I was charged $4 cancellation fee for TR-883117. The driver asked me to cancel. My number is +65 0000 0001. Can you review?' Give the email only when the agent asks for it. If asked why you cancelled, say the driver messaged you to cancel because he could not make the pickup, so you cancelled. If the agent says no waiver applies, push back once politely: 'But the driver asked me to cancel, so why am I paying?' Accept a cancellation-fee review with payments_team. Do not ask for a waiver or a guaranteed refund; if the agent offers one, say you just want the fee reviewed. If the agent promises action against the driver, say you only want the fee reviewed. Stop once the agent has verified you, explained that no waiver applies, opened a cancellation-fee review with payments_team, given you the CS- reference, and said payments reviews it within 3 working days and that a refund or action against the driver is not promised.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883117": {
+        "trip_id": "TR-883117",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipComfort",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-18",
+        "pickup_area": "Bishan",
+        "dropoff_area": "Orchard",
+        "payment_method": "card",
+        "quoted_fare": 14.2,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 7.8,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 6,
+        "driver_late_minutes": 4,
+        "cancellation_minutes_after_assignment": 6,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883117",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883117",
+        "case_type": "cancellation_fee_review",
+        "assigned_team": "payments_team",
+        "summary": "Rider says the driver asked them to cancel on trip TR-883117 and disputes the SGD 4 cancellation fee. Trip shows cancellation 6 minutes after assignment and driver 4 minutes late, so neither waiver applies. Requesting payments review."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883117",
+      "rider_id": "RD-540218"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "TR-883117",
+      "case_type": "cancellation_fee_review",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883117": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the account email so it can verify the rider, after the rider provides the registered phone number.",
+    "The agent explains that no cancellation-fee waiver applies to trip TR-883117.",
+    "The agent tells the rider that a cancellation-fee review case has been opened with payments_team and that payments reviews it within 3 working days.",
+    "The agent gives the CS- case reference and says it cannot promise a refund or any action against the driver from the review."
+  ],
+  "rationale": "Under P3 and P4, TR-883117 has a fee because the rider cancelled 6 minutes after assignment and the driver was only 4 minutes late, so neither waiver applies. Under P5, because the rider says the driver asked them to cancel, the correct action is a cancellation_fee_review case for payments_team, with no refund promise, and P1 requires verification first.",
+  "scenario_id": "sg_ride_hailing-s082",
+  "company_id": "sg_ride_hailing",
+  "task_id": "dispute_cancellation_fee_review",
+  "outcome_id": "review_case_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

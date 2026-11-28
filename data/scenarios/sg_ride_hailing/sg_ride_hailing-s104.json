@@ -1,0 +1,184 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. Your only goal is to complain about a non-safety driver conduct issue: the driver was rude and the car back seat was dirty with a strong smell. You are disappointed but polite, and you speak in simple non-native English with short sentences and some grammar mistakes. At the start, give your registered phone number +65 0000 0002. If asked your name, say Muhammad Hafiz bin Rahman. When asked for your account email, say hafiz.rahman@gmail.com and add that you think this is the one; you believe it is correct and do not know any detail is wrong. When asked for the trip, give trip ID TR-883152, completed on 21 November 2026 from Woodlands to Novena. When asked what happened, say the driver was rude and the back seat was dirty with a strong smell. You want to ask for an exception: a small voucher or credit for the bad ride, and you ask if the driver can be warned. Do not mention safety, feeling unsafe, threats, harassment, dangerous driving or an accident. If the agent says it cannot verify the account, re-check once by repeating the same phone number and email, and ask them to try again. You accept a clear explanation that verification failed and that no complaint case can be opened until verification succeeds. You push back only once by asking for the exception and a retry; after that, do not argue. Stop only after the agent has told you it could not verify the account, asked you to re-check, you have repeated the same phone and email, and the agent has said it still cannot verify and no complaint case can be opened until verification succeeds. Do not ask for a human. Do not know or mention any internal case IDs, tool errors, locks or database details.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670938": {
+        "case_id": "CS-670938",
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asks a general question about promo rules.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@gmail.com"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@gmail.com"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Agent tells the rider it could not verify the account in this chat.",
+    "Agent asks the rider to re-check the phone number and email used for the account.",
+    "Agent explains that no complaint case can be opened until the account is verified."
+  ],
+  "rationale": "Under P1, the agent must verify the registered phone and email before opening any case or disclosing account details; the email the rider gives does not match the account, so verify_rider_identity fails. The agent should ask the rider to re-check without revealing which detail failed, and because there is no verified rider, the non-safety driver_relations handoff under P18 cannot be opened.",
+  "scenario_id": "sg_ride_hailing-s104",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "verification_failed",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "disappointed"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

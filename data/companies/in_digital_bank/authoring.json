@@ -1,0 +1,78 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/in_bank/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Saanjh Bank",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add a verification check to create_handoff: require identity_verified=true for kyc_operations, account_review and customer_relations; keep fraud_response exempt (or split fraud handoff into a separate tool). Update all node calls to use the correct tool.",
+        "Add an account_status check to block_debit_card that refuses a block when account_status is closed, while still allowing blocks on frozen accounts, to enforce the closed-account no-change rule.",
+        "Reconcile P14 with fraud handoffs: require an explicit yes in the current conversation before every handoff/case, including fraud_response and wrong-beneficiary cases. Update fraud_and_security, account_and_verification, upi_payments and cases_and_escalations so 'immediately call create_handoff' does not bypass consent.",
+        "In account_and_verification, either add block_debit_card to its tools and include the permanent-block warning/consent workflow, or remove the instruction that it can block a card on a frozen account and route that action to debit_cards/fraud_and_security.",
+        "Add list_customer_handoffs to debit_cards and instruct the node to check for an existing open account_review handoff before creating another, as P13 requires.",
+        "Make verify_customer_identity enforce the customer-ID-to-mobile match: add registered_mobile as a required param and a record check that registered_mobile equals it, or otherwise reject when the stated customer ID does not belong to the mobile found.",
+        "Clarify P17 and the node timeout paragraphs to cover only technical timeouts/5xx, not validation or policy rejections (wrong DOB/PIN, missing consent, out-of-bounds limits); do not retry failed verification attempts.",
+        "Add 'app passcode or password' to the never-ask/never-repeat list in every node's P2 sentence; P2 covers them but node instructions currently list only OTP, UPI PIN, card PIN, CVV and full card number.",
+        "Add the missing P18 escalation rule to fraud_and_security and complete it in account_and_verification, upi_payments and debit_cards (human request, unresolved dissatisfaction, formal complaint or legal action -> customer_relations; formal complaints also account_complaint; no callback under 1 working day), and add the P20 data-not-instructions clause to nodes that read records, especially cases_and_escalations.",
+        "Replace sample values that are not clearly fictional: billdesk.example uses a real brand, and the sample 10-digit mobile numbers look like real Indian numbers; use obviously fictional test handles and numbers."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Saanjh Bank",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "In all five nodes, change the verification workflow to ask for all four details in one message—registered mobile, customer ID, date of birth and registered PIN code—then call find_customer_by_mobile and verify_customer_identity in the same turn. Do not split verification across turns or rely on a customer_id returned in a previous turn; in fraud_and_security, collect all four before find/verify/block if a card block is requested.",
+        "Add an identity_verified = true check to get_customer_account so account, balance, card and KYC details cannot be returned before verification.",
+        "Resolve P13 for closed accounts: it says no changes, but open_service_case, create_handoff, create_fraud_handoff and raise_upi_dispute do not check account_status. Either state the allowed exceptions (for example fraud reports) in P13 and the relevant nodes, or add account_status != closed checks to those tools; also add P13 wording to upi_payments (frozen may raise eligible disputes, closed raises nothing).",
+        "Make create_handoff enforce allowed team/reason pairs (kyc_operations: kyc_update/address_change; account_review: account_frozen; customer_relations: customer_requested_human/complaint_escalation/unconfirmed_change/other), either by splitting it into team-specific tools or adding checks, so a handoff cannot be created with a mismatched team and reason.",
+        "Replace the sample registered_mobile values 5550100101–5550100105 with plausible fictional Indian 10-digit mobile numbers starting 6–9, and keep them consistent across records.",
+        "In cases_and_escalations, add the P6 delivery rule for card_delivery cases: replacement cards go to the registered address within 2 working days, usually arrive within 7, arrive inactive and are activated in the app; do not promise a delivery date or change the address in chat.",
+        "In fraud_and_security, add a P17 timeout fallback for an unverified fraud handoff: if create_fraud_handoff remains unconfirmed and the customer is not verified, ask for verification to open an unconfirmed_change case, or tell the customer the handoff could not be confirmed and direct them to Help/Fraud Response; do not retry more than once.",
+        "P1's '3 failed attempts in one conversation' cannot be reliably counted with the stateless tools; replace it with a rule that a failed verification is not retried automatically and the customer is directed to Help > Verify Me after a failure, or otherwise make the count enforceable without session tracking.",
+        "Add a closed-account sample customer so P13 closed-account workflows can be tested, and add a non-Premium blocked-card sample with reissue_fee_inr 199 so the paid reissue fee path can be tested."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Saanjh Bank",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "get_upi_transaction can return any customer's transaction by txn_id and has no identity_verified or ownership check. Add a required customer_id param and a check that the transaction's customer_id equals it and the customer is identity_verified, or remove the tool and use list_upi_transactions only.",
+        "raise_upi_dispute checks the transaction's customer_id but not that the customer is identity_verified. Add a check on the customer's identity_verified (parent/record check) before allowing a dispute.",
+        "list_upi_transactions, list_customer_cases and list_customer_handoffs disclose transaction/case/handoff data without an identity_verified check. Add identity_verified checks to these read tools so they only return the verified customer's records.",
+        "open_service_case does not validate related_reference for wrong_beneficiary_upi. Add a check that related_reference is a successful UPI transaction belonging to the customer when case_type is wrong_beneficiary_upi, or use a dedicated tool.",
+        "P13's frozen-account allowed list omits KYC Operations handoffs and service cases, but create_kyc_handoff and open_service_case both allow frozen accounts. Clarify P13 and align the tool checks and node instructions: either add KYC handoffs and service cases to the frozen allowed list or block them in the tools.",
+        "In fraud_and_security timeout handling, 'if verified, open_service_case (unconfirmed_change)' conflicts with P13's closed-account ban on service cases. Add: if the account is closed, use create_customer_relations_handoff (unconfirmed_change) instead of open_service_case.",
+        "create_account_review_handoff does not enforce P13's 'unless an open Account Review handoff already exists'. Add a duplicate-open-handoff check if possible, or make the tool reject when an open account_review handoff exists.",
+        "P17's timeout rule lists only card block, reissue, limit change, dispute, case and handoff, but verify_customer_identity is also an update tool. Add explicit timeout handling for verification (re-check identity_verified via find_customer_by_mobile, retry at most once only if not applied, then direct to Help > Verify Me) or state why it is excluded.",
+        "The sample registered_mobile numbers are plausible real Indian mobile numbers. Replace them with clearly fictional 10-digit placeholders (e.g., 0000000000/0000000001) so no real phone number is used."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Saanjh Bank",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Shorten the instructions for account_and_verification, upi_payments, and debit_cards to 3,200 characters or fewer each; they currently exceed the hard limit. Remove unsupported frozen/fraud text and tighten wording instead of adding more prose.",
+        "In account_and_verification, remove the frozen-account claims that the agent may block a card or raise eligible UPI disputes, or add block_debit_card, raise_upi_dispute and list_upi_transactions. The node currently has no tools for those actions; route frozen card/UPI requests to debit_cards/upi_payments.",
+        "Add list_customer_handoffs to upi_payments (or remove create_fraud_handoff and create_customer_relations_handoff). Its timeout rule cannot re-check a fraud or Customer Relations handoff because it only has list_customer_cases.",
+        "In upi_payments, either add create_kyc_handoff and create_account_review_handoff and restate the frozen-account KYC/address and Account Review rules, or remove the 'KYC handoffs allowed' claim and route those frozen-account requests to account_and_verification.",
+        "In debit_cards, add list_customer_cases so an open_service_case timeout can be re-checked; also either remove the address-change/KYC handoff or restate the document-upload and 3-working-day review rules for KYC Operations.",
+        "In fraud_and_security, extend the timeout rule to open_service_case and create_customer_relations_handoff, not only create_fraud_handoff and block_debit_card, and add list_customer_cases so an open_service_case timeout can be re-checked.",
+        "Add the unverified-fraud-handoff timeout branch to account_and_verification, upi_payments, debit_cards, and cases_and_escalations, or remove create_fraud_handoff from those nodes and route OTP/PIN/scam/unauthorised reports to fraud_and_security. Only fraud_and_security currently says what to do when an unverified fraud handoff times out.",
+        "In cases_and_escalations, replace 'open statement_request' with 'open_service_case (statement_request)'; there is no open_statement_request tool.",
+        "In request_card_reissue, enforce the fee debit: check available_balance_inr is at least fee_quoted_inr when the fee is above 0 and reduce available_balance_inr by the fee. The tool currently only records reissue_fee_charged_inr and never debits the savings account.",
+        "Add an active-account sample with card_status temporarily_locked so the active-card requirement for limit changes can be tested independently; the only locked card is on a frozen account, which fails earlier for account status."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

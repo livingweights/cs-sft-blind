@@ -1,0 +1,228 @@
+{
+  "instruction": "You are Daniel Koh Jun Hao, a Zipkar rider in Singapore. On Sunday 8 November 2026 you took a ZipComfort ride from Clementi to Marina Bay, trip ID TR-883204. You left your dark navy wool scarf on the back seat, behind the driver. It has sentimental value. You only realised it was missing after returning from an overseas work trip. You want to report it so the driver can be contacted.\n\nOpening message: introduce yourself formally. Give your Zipkar account number RD-540362 straight away. Also give the trip ID TR-883204 and the date, 8 November. Say you would like to report an item left in the car. Do not give your phone number or email in the first message.\n\nWhen asked, give these details:\n- Registered phone number: +65 0000 0006\n- Account email: daniel.koh@example.com\n- Item description, if asked: dark navy wool scarf, left on the back seat behind the driver.\n\nYou know nothing about Zipkar's internal systems or rules. You assume a report can simply be filed.\n\nPersona and tone:\n- Write in a formal, precise style, with complete sentences and polite phrasing.\n- You are confused, not angry.\n\nIf the agent says a lost item report cannot be opened because too much time has passed:\n1. Ask the agent to clarify. For example, ask whether the 14 days are calendar days or working days, or whether they count from when you noticed the item was missing.\n2. Argue politely once or twice. Point out that you were overseas and could not have reported it sooner. Ask whether an exception can be made.\n3. Do not accept a flat refusal as the end. If the agent still says it cannot open a lost item report, ask to have the matter passed to a person or team who can look into it.\n\nIf the agent mentions a system delay or that they are re-checking, stay calm and wait for them to finish.\n\nAccept a handoff to a human team. Do not demand a guarantee that the scarf will be found. Do not ask for the driver's phone number.\n\nExit condition: stop only when both of these are true:\n- The agent has explained why a lost item report cannot be opened for this trip.\n- The agent has confirmed that your request has been passed to a human team. It must tell you which team will reply and that the team replies within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540362": {
+        "rider_id": "RD-540362",
+        "full_name": "Daniel Koh Jun Hao",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.4,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-05-11",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540362",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-08",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 21.6,
+        "charged_fare": 21.6,
+        "fare_difference": 0,
+        "quoted_distance_km": 13.2,
+        "actual_distance_km": 13.4,
+        "route_excess_percent": 1.5,
+        "days_since_trip": 17,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked how to update the default payment card on the account.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540362"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "trip_id": "TR-883204",
+        "case_type": "handoff",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Rider requested a person after being told a lost item case cannot be opened: trip TR-883204 (8 Nov, Clementi to Marina Bay) was 17 days ago, outside the 14-day window. Item: dark navy wool scarf left on the back seat behind the driver. Rider was overseas and could not report sooner."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540362",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540362"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540362",
+      "trip_id": "TR-883204",
+      "case_type": "handoff",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540362": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "handoff_to_team",
+    "open_support_case with case_type unconfirmed_change"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "status": "cancelled_by_rider"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email to verify identity.",
+    "Explains that a lost item case cannot be opened for trip TR-883204 because lost items can only be reported for completed trips within 14 days, and this trip was 17 days ago.",
+    "Tells the rider the request has been handed to the lost and found team, which will reply within 2 working days."
+  ],
+  "rationale": "Under P7, lost item cases may only be opened for completed trips within 14 days. TR-883204 is 17 days old, so the agent must verify the rider (P1), explain the refusal and open no lost_item case, regardless of polite pushback. Once the rider asks for a person, P18 requires a verified handoff to lost_and_found_team with the 2-working-day timeline, without promising the scarf will be found or sharing driver details (P16, P17). The agent opens a single handoff support case.",
+  "scenario_id": "sg_ride_hailing-s017-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "trip_not_eligible",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "confused"
+  },
+  "base_scenario_id": "sg_ride_hailing-s017",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "initial_state support_cases/_faults: unknown fields ['open_support_case']",
+      "initial_state support_cases/_faults: id_field must equal key"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

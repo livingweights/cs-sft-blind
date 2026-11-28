@@ -1,0 +1,63 @@
+{
+  "opener": {
+    "message": "I missed my final exam for the Banking Awareness crash course because I was unwell. Can it be rescheduled? Score shows 72 but no certificate yet.",
+    "intended_topic": "exams_and_certificates"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_refunds",
+        "batch_and_access",
+        "exams_and_certificates",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this user query. The user says: \"I missed my final exam for the Banking Awareness crash course because I was unwell. Can it be rescheduled? Score shows 72 but no certificate yet.\"\n\nThis involves exam rescheduling. There's a tool `exams_and_certificates` for \"Exam slot rescheduling, certificate eligibility, and exam/content cases.\" So we should use that tool. Also possibly need to check account or billing? But primarily exam rescheduling.\n\nLet's parse: They missed final exam for \"Banking Awareness crash course\". They want to know if it can be rescheduled. Score 72, no certificate yet. We need to see if there's a tool to get exam details or reschedule. The tool `exams_and_certificates` likely takes parameters maybe none? Let's inspect the description: \"Exam slot rescheduling, certificate eligibility, and exam/content cases.\" It doesn't specify parameters. Usually such tools might require some input like exam ID, course name etc. But since no parameters defined, perhaps calling it without arguments will retrieve info or allow rescheduling? However, we must be careful: The tool may need parameters. Since the schema is empty (no properties), we just invoke it with no args.\n\nThus step: Use `exams_and_certificates`.\n\nBut also we might need to verify the user's account? Possibly to ensure they are enrolled. Could use `account_and_verification`, but not strictly necessary for rescheduling? The primary directive: \"You MUST use tools for every query that seeks new information. Do NOT use tools for simple conversational queries.\" This is a query seeking new info about rescheduling exam. So we definitely need to use a tool.\n\nLet's proceed:\n\nCall `exams_and_certificates()`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "exams_and_certificates",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1853,
+        "completion_tokens": 399,
+        "reasoning_tokens": 383
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_learners",
+        "verify_learner",
+        "list_enrolments",
+        "get_enrolment",
+        "search_exam_slots",
+        "search_service_cases",
+        "request_exam_reschedule",
+        "request_certificate",
+        "create_handoff"
+      ],
+      "reasoning": "We need to handle this user's request about rescheduling their final exam for the \"Banking Awareness\" crash course. They mention they missed it due to being unwell, score is 72, and no certificate yet.\n\nFirst, we need to identify the learner. The user hasn't provided learner ID or email. We need to ask for learner ID and registered email to find the record. Also, since it's likely an adult (not under 18), we don't need guardian name unless specified. But we should start by searching learners by email or ID. Since we have no info, we must ask for learner ID and registered email.\n\nBut wait: maybe we can infer from context? No, we cannot assume. So step 1: ask for learner ID and registered email. Possibly also confirm the course/crash course details later.\n\nLet's formulate a response asking for those details. However, the user might expect us to proceed with tools. But without IDs, we can't call search_learners. So we need to prompt.\n\nAlso note: The user mentions \"score shows 72 but no certificate yet.\" This suggests they might have completed some part of the course. We'll need to check enrolment record for completion percent and final score, etc., for certificate eligibility later.\n\nSo immediate action: ask for learner ID and registered email. Optionally, if they give learner ID, we could search by ID directly. But better to ask both.\n\nThus, reply in Indian English, polite, and ask for necessary info.\n\nI will craft the response now.",
+      "content": "Hello! I'd be happy to help you reschedule your final exam for the **Banking Awareness** crash course. To get started, I need to locate your learner record:\n\n1. **Your Learner ID**  \n2. **Your registered email address**\n\nOnce you provide these, I’ll verify your account and check your enrolment details, including the exam slot and current progress (score, completion percentage). After that, I can guide you through the reschedule options—please note that rescheduling is possible only if the slot is at least 48 hours away and the booking is still active.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1860,
+        "completion_tokens": 446,
+        "reasoning_tokens": 321
+      }
+    }
+  ]
+}

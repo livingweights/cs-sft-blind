@@ -1,0 +1,291 @@
+{
+  "instruction": "You are Desmond Okafor, the named account holder at Brightmeadow Energy. You are angry and terse, but you argue politely rather than shouting. You have two requests in one message: you believe a charge on your bill is wrong and you want it looked into, and you want £50 compensation for the hassle. Give your account number upfront: BM-412093. In your opening message, say bill BL-77418 has a £640.50 electricity charge that is wrong because it is far too high for your one-bed flat, ask for it to be looked into, and ask for £50 goodwill/compensation. Do not give your date of birth or postcode until the agent asks for them; then give date of birth 1991-11-02 and postcode VX2 9TN. You do not know any case or handoff IDs. If the agent says it cannot waive or award compensation, push back politely once: you are not asking them to wipe the charge, you want the charge checked and the £50 request looked at properly. Accept being told the charge has been opened as a billing dispute case and the goodwill request has been passed to the complaints team. Do not ask for a complaint case. Do not demand a refund, a specific outcome, or a timescale. Stop once the agent has verified you, looked at bill BL-77418 and confirmed the £640.50 charge, opened a billing dispute case for that charge, recorded a handoff to the complaints team for the £50 goodwill request, and explained that it cannot award credits or goodwill itself and cannot promise an outcome. If the agent asks for anything else needed to identify the bill or charge, answer tersely. Do not reveal internal outcomes or IDs you would not know.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-527614": {
+        "account_number": "BM-527614",
+        "holder_first_name": "Priya",
+        "holder_surname": "Sandhu",
+        "_date_of_birth": "1949-06-25",
+        "address_line_1": "7 Orchard Rise",
+        "town": "Wexcombe",
+        "postcode": "XK7 3HD",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2026-12-30",
+        "days_until_fixed_end": 36,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 145.0,
+        "recommended_monthly": 150.0,
+        "dd_minimum_monthly": 120.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 42.1,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E21S305512",
+        "gas_meter_serial": "G21S305513",
+        "last_electricity_reading": 30987,
+        "last_gas_reading": 9214,
+        "last_reading_date": "2026-11-22",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": true,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77418": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093",
+        "period_start": "2026-07-24",
+        "period_end": "2026-10-23",
+        "issue_date": "2026-10-26",
+        "due_date": "2026-11-09",
+        "electricity_charge": 640.5,
+        "gas_charge": 0.0,
+        "total_amount": 640.5,
+        "amount_outstanding": 640.5,
+        "reading_basis": "smart",
+        "status": "overdue"
+      },
+      "BL-77502": {
+        "bill_id": "BL-77502",
+        "account_number": "BM-527614",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-02",
+        "due_date": "2026-11-16",
+        "electricity_charge": 71.2,
+        "gas_charge": 88.45,
+        "total_amount": 159.65,
+        "amount_outstanding": 0.0,
+        "reading_basis": "smart",
+        "status": "paid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "get_bill",
+      "arguments": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-412093",
+        "case_type": "billing_dispute",
+        "summary": "Customer disputes the £640.50 electricity charge on bill BL-77418, saying it is too high for their one-bed flat."
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "complaints_team",
+        "reason": "Customer requests £50 goodwill/compensation for the stress of the disputed £640.50 charge on bill BL-77418.",
+        "urgency": "normal",
+        "account_number": "BM-412093"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_bills": {
+      "account_number": "BM-412093"
+    },
+    "get_bill": {
+      "bill_id": "BL-77418",
+      "account_number": "BM-412093"
+    },
+    "list_cases": {
+      "account_number": "BM-412093"
+    },
+    "create_case": {
+      "account_number": "BM-412093",
+      "case_type": "billing_dispute",
+      "summary": "_not_null"
+    },
+    "record_handoff": {
+      "team": "complaints_team",
+      "reason": "_not_null",
+      "urgency": "normal",
+      "account_number": "BM-412093"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true
+      }
+    },
+    "cases": {
+      "_min_length": 1
+    },
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {
+    "cases": {
+      "_min_length": 2
+    }
+  },
+  "expected_response_semantic": [
+    "Confirms the disputed charge is the £640.50 electricity charge on bill BL-77418.",
+    "States that a billing dispute case has been opened for the £640.50 charge.",
+    "States that the £50 goodwill or compensation request has been passed to the complaints team.",
+    "States that it cannot award credits or goodwill itself."
+  ],
+  "rationale": "Under P1 the agent must verify the account holder with date of birth and postcode before discussing the bill, and quote only figures returned by the billing tools. Under P13 and P18 the disputed charge is opened as a billing_dispute case while the £50 goodwill request is handed to the complaints team with normal urgency, not opened as a complaint case, and no outcome or credit is promised.",
+  "scenario_id": "uk_energy_supplier-s020",
+  "company_id": "uk_energy_supplier",
+  "task_id": "dispute_a_charge",
+  "outcome_id": "dispute_plus_goodwill_request",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "two requests in one message",
+    "pressure": "argues politely"
+  }
+}

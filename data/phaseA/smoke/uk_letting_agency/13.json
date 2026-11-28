@@ -1,0 +1,64 @@
+{
+  "opener": {
+    "message": "I'm on a periodic tenancy and want to hand in my notice — one month. What's the official way to do this and when would my last day be?",
+    "intended_topic": "tenancy_changes_and_renewals"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "payments_and_arrears",
+        "repairs_and_maintenance",
+        "tenancy_changes_and_renewals",
+        "general_and_deposits",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to understand the user's query. They mention: \"I'm on a periodic tenancy and want to hand in my notice — one month. What's the official way to do this and when would my last day be?\" This relates to tenancy changes/renewals, specifically periodic tenancies and giving notice. The tool `tenancy_changes_and_renewals` seems relevant for renewals, pet requests, break-clause early termination, periodic notice and lettings-team handoffs. So we should use that tool. Also, maybe we need to know their specific tenancy details? The tool doesn't require parameters (looking at the definition: `tenancy_changes_and_renewals` takes no parameters). But perhaps it might need context from previous interactions? Since there's no prior info, I'll just invoke the tool.\n\nLet me check the other tools: `account_and_verification`, `payments_and_arrears`, `repairs_and_maintenance`, `_unsafe`, `_out_of_scope`. None seem directly about periodic notice. The `tenancy_changes_and_renewals` mentions \"periodic notice\". So that's likely the right one.\n\nThus, I will call `tenancy_changes_and_renewals()` to get the official way to hand in notice and last day calculation. Let's proceed.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "tenancy_changes_and_renewals",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1859,
+        "completion_tokens": 298,
+        "reasoning_tokens": 280
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_customer",
+        "get_customer",
+        "verify_tenant",
+        "request_renewal",
+        "request_pet",
+        "request_early_termination",
+        "request_periodic_notice",
+        "search_tenancy_requests",
+        "record_handoff",
+        "search_handoffs"
+      ],
+      "reasoning": "We need to handle a periodic tenancy notice request. The user says they're on a periodic tenancy and want to hand in their notice for one month. They ask about the official way and when their last day would be.\n\nAccording to the policy:\n- Periodic tenancy: at least 1 month's notice; call `request_periodic_notice` with consent true only for a periodic tenancy with notice_months at least 1, then hand to lettings_team; pass the request_id as related_case_id. Do not backdate notice or promise a move-out date.\n- We also need to find the customer's tenancy details. To do that, we need to know the tenancy reference and surname, or customer ID. The user hasn't provided these. So we need to ask for the tenancy reference and surname, or perhaps we can search by name? But the tools require specific parameters.\n\nThe process:\n1. Find the customer via `search_customer` using tenancy reference and surname. But we don't have those. We might need to ask the user for their tenancy reference and surname, or maybe we can infer from context? There's no prior context. So I should ask for the necessary info: tenancy reference and surname (or customer ID). However, the user mentions \"periodic tenancy\" and wants to hand in notice for one month. We need to locate the tenancy first.\n\nBut wait: there is also `get_customer` which requires customer_id. Not helpful without ID.\n\nThus, I need to ask the user for their tenancy reference and surname (or possibly just surname and tenancy reference). Also, we'll need to verify the tenant using `verify_tenant`, which requires customer_id, surname, and date_of_birth. That adds another layer: we need date of birth too. Hmm.\n\nLet me re-read the policy steps:\n\nFor tenancy changes/renewals:\n- Handle renewals, pet requests, break-clause early termination and periodic notice.\n- Ask for tenancy reference and surname, call search_customer, then verify with date of birth using verify_tenant. Always call verify_tenant before any disclosure or change, even if verified true. If the tenancy reference, surname and date of birth do not match, give no account detail and offer a handoff to lettings_team. Only after verified true and account_status active may you record a request. After verification, call get_customer and check tenancy_type, break_clause_present, break_clause_eligible and joint_tenant_count before deciding whether to call request_early_termination, request_periodic_notice or request_renewal. Before recording any tenancy request, state in plain words what will be recorded, ask for a clear yes, and pass consent true only after the customer agrees. Renewals: ask whether every joint tenant has confirmed. Only if yes, call request_renewal... etc.\n\nSo for periodic notice:\n- Need to identify the tenancy: search_customer(tenancy_reference, surname) -> gives customer_id, account_status, verified? Actually search_customer returns only customer_id, account_status and verified; never date of birth or tenancy details. Wait, it doesn't return tenancy reference? It takes tenancy_reference and surname. Possibly it finds the customer by tenancy reference and surname. Then we need to verify tenant using verify_tenant(customer_id, surname, date_of_birth). But we don't have date_of_birth yet. How do we get date_of_birth? The get_customer tool returns safe account and tenancy fields including email and phone; never date of birth. So we cannot get DOB from get_customer either. This seems like a gap. Perhaps the verify_tenant function expects us to provide date_of_birth but we don't have it. Maybe the system has a way to retrieve DOB elsewhere? Or maybe we are supposed to ask the user for date of birth? Typically, we'd need it. Let's see the tool definitions again:\n\n- search_customer(tenancy_reference: string, surname: string): returns only customer_id, account_status and verified; never date of birth or tenancy details.\n- get_customer(customer_id: string): Look up a verified active customer by customer ID. Returns safe account and tenancy fields including email and phone; never date of birth.\n- verify_tenant(customer_id: string, surname: string, date_of_birth: string): Verify a tenant using surname and date of birth and set the verified flag. Never returns date of birth.\n- request_renewal, etc.\n\nSo indeed we lack date_of_birth. Usually, we might need to ask the user for date of birth. But maybe there is a hidden assumption that we can get it from some other source? In many similar tasks, the user provides enough info. Here, the user didn't give tenancy reference, surname, or date of birth. So we must ask for them.\n\nHowever, the question: \"I'm on a periodic tenancy and want to hand in my notice — one month. What's the official way to do this and when would my last day be?\"\n\nWe can explain the official way: call `request_periodic_notice` with notice_months=1, consent true, and then hand to lettings_team. But we need to know the customer ID and confirm the tenancy type is periodic, and ensure at least 1 month notice (they said one month). Also need to verify the tenant before proceeding.\n\nThus, I need to gather:\n- Tenancy reference (or maybe just surname and tenancy reference)\n- Surname\n- Date of birth\n\nAlternatively, maybe we can search by surname alone? The tool `search_customer` requires both tenancy_reference and surname. So we definitely need tenancy reference.\n\nGiven the missing info, I should ask the user politely for the tenancy reference number and surname, and also date of birth for verification. But maybe we can proceed stepwise: ask for tenancy reference and surname first, then later ask for DOB. But the policy says always call verify_tenant before any disclosure or change. So we need DOB eventually.\n\nThus, I'll respond asking for the tenancy reference and surname, and date of birth. Also mention that I'll need to confirm the tenancy is periodic and that they want to give one month's notice.\n\nLet me draft a response: \"To process your periodic tenancy notice for one month, I’ll need a few details: your tenancy reference number, your surname, and your date of birth (to verify your identity). Once I have those, I can look up your account, confirm the tenancy type, and then submit the notice request.\"\n\nAlso note: The user asked \"What's the official way to do this and when would my last day be?\" I can explain the official procedure: we file a periodic notice request with at least one month's notice; the system will generate a request ID and then hand it off to the lettings team, who will communicate the last day. But we cannot predict the last day until we have the actual tenancy details. So I need to ask for details.\n\nThus final answer: ask for tenancy reference, surname, and date of birth. Also reassure about privacy and that we won't share DOB.\n\nLet's craft the reply in British English, using polite tone.",
+      "content": "Thank you for letting me know. To put your periodic‑tenancy notice down for **one month**, here’s how it works under our policy:\n\n1. **Official route** – I’ll create a *periodic tenancy notice* request with `notice_months = 1`.  \n   - First I need to locate your account: your **tenancy reference number**, your **surname**, and your **date of birth** (for verification).  \n   - Once verified, I’ll check that the tenancy is indeed periodic and that you’re giving at least one month’s notice.  \n   - After confirmation, I’ll submit the request (`request_periodic_notice`) with your consent, hand it over to the **lettings team**, and they’ll let you know the exact last day.\n\nCould you please provide:\n- Your tenancy reference number  \n- Your surname  \n- Your date of birth (as written on your ID)\n\nI’ll then run the verification and get everything recorded for you.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2007,
+        "completion_tokens": 1754,
+        "reasoning_tokens": 1546
+      }
+    }
+  ]
+}

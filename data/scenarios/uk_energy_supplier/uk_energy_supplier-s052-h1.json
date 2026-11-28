@@ -1,0 +1,217 @@
+{
+  "instruction": "You are Moira Feltham, the named account holder at Brightmeadow Energy. You live at 2 Station Cottages, Bramhurst, postcode VN3 1MZ. Your date of birth is 1962-01-30. Your account number is BM-719340. You are on a fixed tariff, but you do not know its name, end date or exit fee; you want the agent to tell you. You are staying at the same address but you have decided to leave Brightmeadow for another supplier. You have one clear request: find out your current tariff, when your fix ends, and what it would cost to leave, including leaving for another supplier. You are cheerful, polite, and speak simple non-native English. You accept the answer and do not ask to change tariff, waive the fee, or speak to a person. You get a detail wrong at first: in your first message you start with account number BM-719304, then immediately correct it to BM-719340. You do not give your date of birth or postcode until the agent asks; when asked, give date of birth 1962-01-30 and postcode VN3 1MZ. If the agent asks whether you are moving home, say no, you stay at the same address and are only switching supplier. If the agent says there is a delay or is re-checking something, say 'That's okay, I can wait' and stay patient; do not ask why or repeat your details unless asked again. You do not know or mention exit_fee_due, fixed_end_date, tariff_code, or any internal record. You stop once the agent has told you your tariff, fixed end date, and exact exit fee due, and explained that the new supplier arranges the switch and the same exit fee rule applies. You have no further requests after that.",
+  "initial_state": {
+    "accounts": {
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "verify_account_holder": {
+            "mode": "timeout",
+            "times": 1,
+            "applies_on_timeout": false
+          }
+        }
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-719340"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-719340",
+        "date_of_birth": "1962-01-30",
+        "postcode": "VN3 1MZ"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-719340"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-719340",
+        "date_of_birth": "1962-01-30",
+        "postcode": "VN3 1MZ"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-719340"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-719340"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-719340",
+      "date_of_birth": "1962-01-30",
+      "postcode": "VN3 1MZ"
+    },
+    "get_account_details": {
+      "account_number": "BM-719340"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-719340": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "change_tariff",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-719340": {
+        "tariff_change_status": "scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and postcode and verifies the account holder before sharing tariff details.",
+    "The agent tells the customer in plain words that there is a short delay while it re-checks the record.",
+    "The agent re-checks the account with get_account and retries verify_account_holder once, only after confirming the verification has not already been applied.",
+    "The agent tells the customer the tariff is Meadow Green Fix 18 (meadow_green_fix_18).",
+    "The agent tells the customer the fixed end date is 2027-09-15 and quotes the exit fee due as GBP 50.00, explaining that the fee applies because the fixed tariff ends more than 49 days away.",
+    "The agent explains that the new supplier arranges the switch and that the same exit fee rule applies."
+  ],
+  "rationale": "Under P1 and P4, the agent must verify the named account holder with date of birth and postcode before discussing the tariff. The first verify_account_holder call times out without applying; under P20 the agent tells the customer plainly about the delay, re-checks with get_account, sees identity_verified is still false, and retries verify_account_holder once, which succeeds. It then uses get_account_details to quote only the tariff, fixed end date and exit_fee_due returned by the tool. Under P14 and P15, the GBP 50 exit fee applies because the fixed tariff ends more than 49 days away, and the agent must explain that the new supplier arranges the switch and the same fee rule applies without attempting to change or cancel the tariff.",
+  "scenario_id": "uk_energy_supplier-s052-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "check_tariff_and_exit_fee",
+  "outcome_id": "switching_supplier_explained",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "uk_energy_supplier-s052",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

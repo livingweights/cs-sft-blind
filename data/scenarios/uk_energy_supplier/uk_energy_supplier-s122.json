@@ -1,0 +1,214 @@
+{
+  "instruction": "You are Moira Feltham, the named account holder at Brightmeadow Energy. You are calm, formal and precise, and you have one clear request: you want to know your current tariff, when your fixed period ends, and what it would cost to leave, including what would happen if you left for another supplier. You give your account number BM-719340 in your opening message. You know your date of birth is 1962-01-30 and your postcode is VN3 1MZ, but you reveal them only when the agent asks for verification. You do not know or mention internal records, tool outcomes or case notes. After the agent has quoted the tariff, fixed end date and exit fee, you say you are asking for the exit fee to be waived because of a bereavement. You accept the agent's answer calmly. The chat ends once the agent has told you the current tariff, the fixed end date, the exit fee due, explained that it cannot waive the fee, and confirmed that your waiver request has been passed to the payments support team without promising any outcome.",
+  "initial_state": {
+    "accounts": {
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-719340"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-719340",
+        "date_of_birth": "1962-01-30",
+        "postcode": "VN3 1MZ"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-719340"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "payments_support_team",
+        "reason": "Customer requests waiver of the GBP 50 exit fee due to bereavement. Agent cannot waive; passed to payments support team.",
+        "urgency": "normal",
+        "account_number": "BM-719340"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-719340"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-719340",
+      "date_of_birth": "1962-01-30",
+      "postcode": "VN3 1MZ"
+    },
+    "get_account_details": {
+      "account_number": "BM-719340"
+    },
+    "record_handoff": {
+      "team": "payments_support_team",
+      "urgency": "normal",
+      "account_number": "BM-719340",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-719340": {
+        "identity_verified": true
+      }
+    },
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "change_tariff",
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-719340": {
+        "tariff_change_status": "scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the customer for their date of birth and postcode to verify the account holder before discussing the tariff.",
+    "States that the current tariff is Meadow Green Fix 18 and gives the fixed end date.",
+    "States that the exit fee due is GBP 50 and that a switch to another supplier is arranged by the new supplier.",
+    "Explains that the exit fee cannot be waived and that the waiver request has been passed to the payments support team."
+  ],
+  "rationale": "Under P1 and P14, the agent must verify the account holder before disclosing tariff details, then quote the exit_fee_due exactly and explain that it cannot be waived. A bereavement or hardship waiver request must be recorded as a handoff to payments_support_team with a neutral summary and no promised outcome, so no tariff change or case is made.",
+  "scenario_id": "uk_energy_supplier-s122",
+  "company_id": "uk_energy_supplier",
+  "task_id": "check_tariff_and_exit_fee",
+  "outcome_id": "waiver_request_handed_off",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

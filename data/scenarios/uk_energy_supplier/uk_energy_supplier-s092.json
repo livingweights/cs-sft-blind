@@ -1,0 +1,234 @@
+{
+  "instruction": "You are Elena Marsh, the named account holder at Brightmeadow Energy. You are calm and polite, and you have one clear request: you want to submit today's meter readings so your next bill uses actual figures, not estimates. You know your account number is BM-846215, your address is 22 Willow Bank, Marlow Green, postcode RT6 2QN, your date of birth is 1987-04-12, and today is 2026-11-24. Your meter is dual fuel: today's electricity reading is 21456 and today's gas reading is 6890 (whole numbers, black digits only). Open by pasting a snippet from your latest bill: 'Brightmeadow Energy — Account BM-846215 — 22 Willow Bank, Marlow Green, RT6 2QN' and then say you want to give today's readings. In your first message, accidentally give the gas reading as 6980 (a transposition); only correct it to 6890 when the agent reads the numbers back or asks you to check. Give your date of birth and postcode only when asked to verify. Do not say yes to submission until the agent has read back both corrected readings, 21456 electricity and 6890 gas, and asked you to confirm; then give a clear, explicit yes. If the agent says there is a delay, stay calm, accept it, and ask whether the readings will still be applied. If the agent says something you disagree with, restate your request politely but accept clear policy explanations. Do not ask for any other change, do not give bank details, and do not ask for a specific bill amount. The chat ends once the agent has confirmed the readings are recorded for 24 November 2026 and has told you an updated bill follows within 2 working days; if the agent instead explains that the readings are still unconfirmed and that an unconfirmed-change case has been opened, accept that explanation and end. Do not ask for anything else.",
+  "initial_state": {
+    "accounts": {
+      "BM-846215": {
+        "account_number": "BM-846215",
+        "holder_first_name": "Elena",
+        "holder_surname": "Marsh",
+        "_date_of_birth": "1987-04-12",
+        "address_line_1": "22 Willow Bank",
+        "town": "Marlow Green",
+        "postcode": "RT6 2QN",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 110.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E20K774512",
+        "gas_meter_serial": "G5C209884",
+        "last_electricity_reading": 20891,
+        "last_gas_reading": 6712,
+        "last_reading_date": "2026-10-28",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "submit_meter_readings": "timeout_not_committed"
+        }
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-846215"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-846215",
+        "date_of_birth": "1987-04-12",
+        "postcode": "RT6 2QN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-846215"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-846215",
+        "fuel_type": "dual_fuel",
+        "electricity_reading": 21456,
+        "gas_reading": 6890,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-846215"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-846215",
+        "fuel_type": "dual_fuel",
+        "electricity_reading": 21456,
+        "gas_reading": 6890,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-846215"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-846215",
+      "date_of_birth": "1987-04-12",
+      "postcode": "RT6 2QN"
+    },
+    "get_account_details": {
+      "account_number": "BM-846215"
+    },
+    "submit_meter_readings": {
+      "account_number": "BM-846215",
+      "fuel_type": "dual_fuel",
+      "electricity_reading": 21456,
+      "gas_reading": 6890,
+      "reading_date": "2026-11-24",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-846215": {
+        "identity_verified": true,
+        "last_electricity_reading": 21456,
+        "last_gas_reading": 6890,
+        "last_reading_date": "2026-11-24"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent reads back the electricity reading 21456 and the gas reading 6890 and asks for an explicit yes before submitting.",
+    "After the first submission attempt times out, the agent tells the customer plainly that there is a delay while it checks the reading record and confirms the readings were not applied before retrying.",
+    "The agent states that an updated bill follows within 2 working days.",
+    "The agent confirms that the readings have been recorded for 24 November 2026."
+  ],
+  "rationale": "Under P1 and P8, the agent must verify the account holder before disclosing readings or submitting, then read back both whole-number dual-fuel readings and obtain an explicit yes. Because submit_meter_readings times out on the first attempt, P20 requires a plain delay explanation, a re-check with get_account_details, and at most one retry only if the readings were not applied; the retry succeeds, so no unconfirmed-change case is opened.",
+  "scenario_id": "uk_energy_supplier-s092",
+  "company_id": "uk_energy_supplier",
+  "task_id": "submit_meter_readings",
+  "outcome_id": "submission_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

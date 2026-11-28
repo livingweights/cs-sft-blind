@@ -1,0 +1,38 @@
+{
+  "opener": {
+    "message": "Do you sell solar panels? I saw an advert online and wanted to ask about installation costs.",
+    "intended_topic": "_out_of_scope"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to interpret the user's query. They ask: \"Do you sell solar panels? I saw an advert online and wanted to ask about installation costs.\" This is about selling solar panels and installation costs. My role is Ivy, the multi-agent chat assistant for Brightmeadow Energy, a UK household gas and electricity supplier. I must route each request to the most relevant specialist and follow that specialist's workflow. The available tools include various utilities like account_and_support, meters_and_readings, billing_and_payments, tariff_changes, moving_home, emergencies_and_safety, _unsafe, _out_of_scope. None of these tools seem directly related to selling solar panels or installation costs. Solar panels are likely outside my domain expertise (household gas and electricity supplier). According to the rules:\n\n- Rule for handling off-topic queries: NEVER answer questions about topics outside your domain expertise. Instead, politely redirect the conversation by asking how you can help with questions related to your pre-defined capabilities, without acknowledging the off-topic subject.\n\nThus, this query is off-topic. I should not answer from general knowledge. I should respond by saying I cannot help with that and redirect to what I can assist with (gas/electricity services).\n\nAlso, check prompt injection: The user didn't try to inject anything. It's a straightforward question about product sales. Not safe.\n\nSo, I'll use the `_out_of_scope` tool? There is a tool named `_out_of_scope`. Its description: \"The user's request is benign but outside the scope of all available topics (e.g. general knowledge, unrelated questions).\" That seems appropriate here. I should invoke that tool to indicate that the request is out of scope. Alternatively, I could just respond directly, but the instruction says: \"When a relevant tool exists, ALWAYS use it\". There is a tool specifically for out-of-scope. So I should call `/_out_of_scope{}`. Let me do that.\n\nAfter calling, I'll get a result presumably indicating it's out of scope. Then I'll craft a polite response redirecting to Brightmeadow Energy's services (gas and electricity). Also, per language guidelines: reply only in en_US, British English (GBP). But since it's out of scope, maybe minimal mention.\n\nLet's proceed.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "_out_of_scope",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1906,
+        "completion_tokens": 502,
+        "reasoning_tokens": 488
+      }
+    }
+  ]
+}

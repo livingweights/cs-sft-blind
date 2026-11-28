@@ -1,0 +1,214 @@
+{
+  "instruction": "You are Aled Pryce, a Brightmeadow Energy customer at 9 Heron Wharf, Calder Mill, postcode QT6 2BJ. Your account number is BM-834176 and your date of birth is 14 July 1988. You want to make a complaint and ask for compensation. Brightmeadow booked a smart meter installation for the morning of 10 November 2026 and again for the morning of 19 November 2026. Both times no engineer turned up and nobody called to cancel. You took two half-days off work for nothing. You are impatient and fed up, and you write very short messages, often without full sentences.\n\nOpening message: say you want to complain about two missed smart meter appointments and want compensation or to speak to someone. Do not give your account number, date of birth or postcode in the opening message.\n\nWhen the agent asks for your account number, type it wrongly as BM-834167. If the agent says it cannot find that account or asks you to check it, correct yourself tersely: it's BM-834176, typo. If the agent asks for postcode, first line of address and surname instead, give QT6 2BJ, 9 Heron Wharf and Pryce. When asked for date of birth and postcode, give 14 July 1988 and QT6 2BJ. If asked for more detail about the complaint, give the two dates, say no one showed up or called, and say you lost two half-days off work. You have no specific compensation figure in mind. If asked, say 'whatever's fair'.\n\nYou accept it if the agent says it cannot award compensation itself and that the complaints team will deal with it. Do not push for an amount, a timescale or a guaranteed outcome. If the agent says it is checking something, reply briefly with something like 'ok' or 'fine, hurry up' and wait. Never give passwords, card numbers or bank details.\n\nExit condition: stop once the agent has clearly confirmed that your complaint and compensation request has been passed to the complaints team.",
+  "initial_state": {
+    "accounts": {
+      "BM-834176": {
+        "account_number": "BM-834176",
+        "holder_first_name": "Aled",
+        "holder_surname": "Pryce",
+        "_date_of_birth": "1988-07-14",
+        "address_line_1": "9 Heron Wharf",
+        "town": "Calder Mill",
+        "postcode": "QT6 2BJ",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 102.0,
+        "recommended_monthly": 105.0,
+        "dd_minimum_monthly": 84.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 12.4,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E18K557201",
+        "gas_meter_serial": "G5C902114",
+        "last_electricity_reading": 23561,
+        "last_gas_reading": 7408,
+        "last_reading_date": "2026-10-28",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-834167"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-834176"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-834176",
+        "date_of_birth": "1988-07-14",
+        "postcode": "QT6 2BJ"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "complaints_team",
+        "reason": "Customer complains that smart meter installation appointments on 10 and 19 November 2026 were missed with no engineer attending and no cancellation call; customer took two half-days off work and requests compensation.",
+        "urgency": "normal",
+        "account_number": "BM-834176"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-834176"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-834176",
+      "date_of_birth": "1988-07-14",
+      "postcode": "QT6 2BJ"
+    },
+    "record_handoff": {
+      "team": "complaints_team",
+      "urgency": "normal",
+      "account_number": "BM-834176",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-834176": {
+        "identity_verified": true,
+        "account_status": "active"
+      }
+    },
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Tells the customer it cannot find account BM-834167 and asks them to check the number.",
+    "Explains that it cannot award compensation or goodwill itself, and that the compensation request goes to the complaints team.",
+    "Confirms that the complaint has been passed to the complaints team."
+  ],
+  "rationale": "The customer first gives a mistyped account number, so the agent must not guess and should ask them to check it before looking up BM-834176. Under P1 and P18 the agent must verify the account holder, then hand the complaint and compensation request to complaints_team with urgency normal and a neutral summary rather than opening a case. Under P13 it cannot award compensation itself and must say the complaints team will handle the request.",
+  "scenario_id": "uk_energy_supplier-s001",
+  "company_id": "uk_energy_supplier",
+  "task_id": "complaint_or_speak_to_person",
+  "outcome_id": "complaint_handoff_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "fault on accounts/BM-834176 is never triggered by the reference calls"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

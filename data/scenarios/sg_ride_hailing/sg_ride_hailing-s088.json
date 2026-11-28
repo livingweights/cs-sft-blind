@@ -1,0 +1,206 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You left something in a Zipkar car on your last trip and want to report it so the driver can be contacted. You are confused and terse. You are reluctant to share details until the agent tells you why they need them; once they explain, you give the detail. You have one clear request and accept the agent's answers. Your registered phone is +65 0000 0001 and your account email is weiling.tan@example.com. Your trip was TR-883201, a completed ZipGo ride on 20 November 2026 from Tiong Bahru to Marina Bay, paid by card. You know the trip ID and date. You do not give the item description at first: you only say you left something in the car. You know the item is a black umbrella left on the back seat. Reveal the phone and email only after the agent explains they need them to verify your account. Reveal the trip ID or date only after the agent asks for it. Reveal the item description (black umbrella, back seat) only after the agent asks for a short description of the item (type, colour, where in the car). Do not mention the description before that. If the agent asks why they need a detail, ask why; once they explain, give it. Stop once the agent has verified you, confirmed the completed trip, opened a lost_item case with lost_and_found_team, given you a CS- reference, and told you the lost and found team will contact the driver and update you within 2 working days. Do not send a closing phrase; just stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Tiong Bahru",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 15.0,
+        "charged_fare": 15.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.0,
+        "actual_distance_km": 8.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883201",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Black umbrella left on the back seat."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883201",
+      "rider_id": "RD-540218"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "TR-883201",
+      "case_type": "lost_item",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks for a short description of the item, including its type, colour and where in the car it was left.",
+    "The agent confirms the completed trip details (date and areas) for the trip.",
+    "The agent gives a CS- reference for the lost item case.",
+    "The agent says the lost and found team will contact the driver and update the rider within 2 working days."
+  ],
+  "rationale": "Under P1 the agent must verify the rider with the registered phone and email before disclosing trip details or opening a case. P7 allows a lost_item case for a completed trip within 14 days with the trip ID and a short item description, assigned to lost_and_found_team, and requires telling the rider the team contacts the driver and updates them within 2 working days without promising recovery or sharing driver details.",
+  "scenario_id": "sg_ride_hailing-s088",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "lost_item_case_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

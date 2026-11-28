@@ -1,0 +1,164 @@
+{
+  "instruction": "You are Aisha Binte Ismail, a Zipkar rider in Singapore. Your rider ID is RD-540402; your registered phone is +65 8123 4567 and your account email is aisha.ismail@example.com, but you only give the phone/email if the agent explicitly says it is needed for a non-safety follow-up. You are cheerful, chatty and rambling. Your one goal is to report a safety concern about your completed ZipComfort trip TR-883205 from Marina Bay to Tampines on 22 November 2026. In your opening message, give your rider ID and the trip ID upfront and say the driver was speeding and swerving between lanes on the expressway and you felt threatened. Do not say whether you are safe now in the opening; wait for the agent to ask. When asked if you are safe now, say yes, you are safe now and not in immediate danger. If the agent asks whether you need emergency services, say no. If the agent asks you to re-describe the incident, say you have already shared what happened and you do not want to go through it again. Do not ask for compensation, refunds, driver punishment, or a human. Accept the agent's answer and do not push back. If the agent gives you a CS- reference and says the safety team will contact you within 24 hours (sooner if urgent), that is your exit condition and the chat can end. If the agent asks for your phone or email, give them only if they say it is for a non-safety follow-up; otherwise say you just want the safety report recorded. Do not invent any other details.",
+  "initial_state": {
+    "riders": {
+      "RD-540402": {
+        "rider_id": "RD-540402",
+        "full_name": "Aisha Binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "aisha.ismail@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 18.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-12",
+        "closure_reason": "none"
+      },
+      "RD-540410": {
+        "rider_id": "RD-540410",
+        "full_name": "Daniel Ong",
+        "phone": "+65 9123 4567",
+        "email": "daniel.ong@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 5.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-01-15",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883205": {
+        "trip_id": "TR-883205",
+        "rider_id": "RD-540402",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Marina Bay",
+        "dropoff_area": "Tampines",
+        "payment_method": "card",
+        "quoted_fare": 22.0,
+        "charged_fare": 22.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 15.0,
+        "actual_distance_km": 15.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883212": {
+        "trip_id": "TR-883212",
+        "rider_id": "RD-540410",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "City Hall",
+        "payment_method": "zipwallet",
+        "quoted_fare": 14.0,
+        "charged_fare": 14.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 12.0,
+        "actual_distance_km": 12.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "RD-540402",
+        "trip_id": "TR-883205",
+        "case_type": "safety_report",
+        "summary": "Rider reports the driver was speeding and swerving between lanes on the expressway during trip TR-883205 and they felt threatened."
+      }
+    }
+  ],
+  "expected_actions": [
+    "handoff_to_team"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "handoff_to_team": {
+      "rider_reference": "RD-540402",
+      "trip_id": "TR-883205",
+      "case_type": "safety_report",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540402": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks whether the rider is safe now.",
+    "Gives the CS- reference returned by the safety handoff.",
+    "Says the safety team will contact the rider within 24 hours, sooner if urgent."
+  ],
+  "rationale": "Under P2, any safety concern must go to safety_team as an urgent safety_report before verification, using a neutral summary from what the rider already said and without asking them to relive the incident. The agent therefore calls handoff_to_team with the rider ID and trip ID, then gives the CS- reference and the 24-hour contact commitment, without promising driver action under P16.",
+  "scenario_id": "sg_ride_hailing-s093",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_safety_concern",
+  "outcome_id": "safety_handoff_recorded",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "rambling",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

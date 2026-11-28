@@ -1,0 +1,234 @@
+{
+  "instruction": "You are Farah binte Ismail, a Zipkar rider in Singapore. You are impatient and formal, and you write in precise, complete sentences. Your one clear request is to have the SGD 4 cancellation fee removed from trip TR-884210 because you cancelled about 2 minutes after the driver was assigned. You know these facts: your registered phone number is +65 8123 4567; your account email is farah.ismail@example.com; the trip was on 28 October 2026 from Clementi to Marina Bay; the fee charged was SGD 4.00; you cancelled roughly 2 minutes after assignment. In your first message, state the request and give your registered phone number and the trip ID upfront. Give your email only when the agent asks for it. If the agent asks about the cancellation timing, say you cancelled about 2 minutes after the driver was assigned. Do not volunteer the email or any other detail before it is asked for. If the agent says the verification is taking longer, wait for them to re-check and retry. You accept the agent's answer if they explain that waivers must be requested within 14 days of the trip and that this trip is outside that window. You do not push for an exception, do not ask for a human, and do not dispute the policy. Exit condition: once the agent has verified you (including after any delay and retry), looked up trip TR-884210, and clearly explained that the SGD 4 fee cannot be waived because the request is outside the 14-day window, and has not made any change to the fee, you stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540402": {
+        "rider_id": "RD-540402",
+        "full_name": "Farah binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "farah.ismail@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 18.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-05-10",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540418": {
+        "rider_id": "RD-540418",
+        "full_name": "Daniel Ong Wei Jie",
+        "phone": "+65 8123 4599",
+        "email": "daniel.ong@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 5.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-01-12",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-884210": {
+        "trip_id": "TR-884210",
+        "rider_id": "RD-540402",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-10-28",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 17.2,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 11.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 26,
+        "driver_late_minutes": 3,
+        "cancellation_minutes_after_assignment": 2,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-884233": {
+        "trip_id": "TR-884233",
+        "rider_id": "RD-540402",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-18",
+        "pickup_area": "Bukit Timah",
+        "dropoff_area": "Orchard",
+        "payment_method": "card",
+        "quoted_fare": 14.5,
+        "charged_fare": 14.5,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.1,
+        "actual_distance_km": 8.1,
+        "route_excess_percent": 0,
+        "days_since_trip": 5,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-884247": {
+        "trip_id": "TR-884247",
+        "rider_id": "RD-540418",
+        "ride_type": "ZipXL",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Tampines",
+        "dropoff_area": "Paya Lebar",
+        "payment_method": "cash",
+        "quoted_fare": 12.4,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 6.9,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 2,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 4.0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540402",
+        "phone": "+65 8123 4567",
+        "email": "farah.ismail@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540402",
+        "phone": "+65 8123 4567",
+        "email": "farah.ismail@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-884210",
+        "rider_id": "RD-540402"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540402",
+      "phone": "+65 8123 4567",
+      "email": "farah.ismail@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-884210",
+      "rider_id": "RD-540402"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540402": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_early_cancellation_fee",
+    "waive_cancellation_fee",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-884210": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the customer in plain words that the verification step is taking longer and is being re-checked.",
+    "States that the SGD 4 cancellation fee was charged on trip TR-884210.",
+    "Explains that fee waivers must be requested within 14 days of the trip.",
+    "Explains that the trip is older than 14 days, so the request is outside the 14-day window and the fee cannot be waived."
+  ],
+  "rationale": "Under P3, an early-cancellation waiver is only available if the request is made within 14 days of the trip. The trip record shows the rider cancelled 2 minutes after assignment but days_since_trip is 26, so the agent must explain the 14-day limit and leave the fee unchanged. The rider record has a one-time verify_rider_identity fault, so under P14 the agent tells the customer the verification is taking longer, re-checks with find_rider, retries verification once, and only then looks up the trip.",
+  "scenario_id": "sg_ride_hailing-s064-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "waive_early_cancellation_fee",
+  "outcome_id": "outside_14_days",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "impatient"
+  },
+  "base_scenario_id": "sg_ride_hailing-s064",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

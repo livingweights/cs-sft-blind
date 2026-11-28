@@ -1,0 +1,246 @@
+{
+  "instruction": "You are Callum Rennie, a Brightmeadow Energy customer. Your account number is BM-834562. You pay your gas and electricity by monthly Direct Debit, currently £115 a month. You want to lower it to exactly £100 a month because money is a bit tight in the run-up to Christmas. You have one clear request and won't ask about anything else.\n\nFacts you know and when to share them:\n- Account number BM-834562: give it in your first message, together with your request to lower the Direct Debit to £100 a month.\n- Date of birth 14 July 1988: give it only when the assistant asks. Write it casually, for example '14th july 1988'.\n- Postcode QT5 2NB: give it only when the assistant asks, written exactly as 'QT5 2NB'.\n- Address, if asked: 22 Heron Street, Ashby Marsh.\n- You don't know your recommended amount or any minimum amount. If the assistant mentions one, just acknowledge it.\n\nBehaviour: you are calm and friendly. You write casually, in lower case, with the odd typo (for example 'hiya', 'directt debit', 'cheers', 'thats fine'). Never give bank details, card numbers or passwords. If the assistant asks for them, say you'd rather not. If the assistant says there is a delay or that it is re-checking the account after trying to make the change, stay calm and reply something like 'no worries, take your time'.\n\nConsent: don't say yes to the change in advance. Wait until the assistant tells you the new monthly amount and when it takes effect, and asks you to confirm. Then reply with a clear yes, for example 'yes thats fine go ahead with £100'. If the assistant asks for confirmation without stating the amount, confirm that you mean £100 a month. You accept whatever timing the assistant explains.\n\nExit condition: stop once the assistant has told you the Direct Debit has been changed to £100 a month and has explained that it applies from the next collection at least 5 working days away. If it says the change can't be made, accept the explanation and stop once it has told you why.",
+  "initial_state": {
+    "accounts": {
+      "BM-834562": {
+        "account_number": "BM-834562",
+        "holder_first_name": "Callum",
+        "holder_surname": "Rennie",
+        "_date_of_birth": "1988-07-14",
+        "address_line_1": "22 Heron Street",
+        "town": "Ashby Marsh",
+        "postcode": "QT5 2NB",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 115.0,
+        "recommended_monthly": 118.0,
+        "dd_minimum_monthly": 94.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 36.2,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E23S640218",
+        "gas_meter_serial": "G23S640219",
+        "last_electricity_reading": 27455,
+        "last_gas_reading": 6312,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "set_direct_debit_amount": {
+            "mode": "timeout",
+            "times": 1
+          }
+        }
+      },
+      "BM-527614": {
+        "account_number": "BM-527614",
+        "holder_first_name": "Priya",
+        "holder_surname": "Sandhu",
+        "_date_of_birth": "1949-06-25",
+        "address_line_1": "7 Orchard Rise",
+        "town": "Wexcombe",
+        "postcode": "XK7 3HD",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2026-12-30",
+        "days_until_fixed_end": 36,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 145.0,
+        "recommended_monthly": 150.0,
+        "dd_minimum_monthly": 120.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 42.1,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E21S305512",
+        "gas_meter_serial": "G21S305513",
+        "last_electricity_reading": 30987,
+        "last_gas_reading": 9214,
+        "last_reading_date": "2026-11-22",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": true,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "cases": {
+      "CS-204118": {
+        "case_id": "CS-204118",
+        "account_number": "BM-527614",
+        "case_type": "priority_services_registration",
+        "summary": "Registered for Priority Services: pensionable age, also hard of hearing. Consented to sharing with network operator and gas transporter.",
+        "priority_needs": "pensionable_age",
+        "consent_to_share": true,
+        "status": "resolved"
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-834562"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-834562",
+        "date_of_birth": "1988-07-14",
+        "postcode": "QT5 2NB"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-834562"
+      }
+    },
+    {
+      "name": "set_direct_debit_amount",
+      "arguments": {
+        "account_number": "BM-834562",
+        "new_monthly_amount": 100.0,
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-834562"
+      }
+    },
+    {
+      "name": "set_direct_debit_amount",
+      "arguments": {
+        "account_number": "BM-834562",
+        "new_monthly_amount": 100.0,
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "set_direct_debit_amount",
+    "get_account_details",
+    "set_direct_debit_amount"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "set_direct_debit_amount",
+    "get_account_details",
+    "set_direct_debit_amount"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-834562"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-834562",
+      "date_of_birth": "1988-07-14",
+      "postcode": "QT5 2NB"
+    },
+    "get_account_details": {
+      "account_number": "BM-834562"
+    },
+    "set_direct_debit_amount": {
+      "account_number": "BM-834562",
+      "new_monthly_amount": 100.0,
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-834562": {
+        "direct_debit_monthly": 100.0,
+        "identity_verified": true,
+        "payment_method": "direct_debit"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the customer for their date of birth and postcode to verify them before discussing or changing the Direct Debit.",
+    "States that the new monthly Direct Debit amount will be £100 and that it applies from the next collection at least 5 working days away.",
+    "Asks the customer to explicitly confirm the £100 change before making it.",
+    "Tells the customer in plain words that there is a delay while it re-checks the account record.",
+    "Confirms that the monthly Direct Debit has been changed to £100."
+  ],
+  "rationale": "The account pays by Direct Debit, and the requested £100 is above the account's dd_minimum_monthly of £94.40, so under P10 the change is allowed once the holder has been verified with date of birth and postcode (P1). Under P11 the agent must state the new amount and that it applies from the next collection at least 5 working days away, and get an explicit yes before calling set_direct_debit_amount with customer_confirmed true. The first set_direct_debit_amount call times out because a fault is injected on the account. Under P20 the agent tells the customer about the delay, re-checks the account with get_account_details to confirm the change has not been applied, then retries set_direct_debit_amount once, which succeeds. No case is needed because the retry succeeds.",
+  "scenario_id": "uk_energy_supplier-s016-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "change_direct_debit_amount",
+  "outcome_id": "direct_debit_changed",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "calm"
+  },
+  "base_scenario_id": "uk_energy_supplier-s016",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

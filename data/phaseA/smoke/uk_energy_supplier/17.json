@@ -1,0 +1,89 @@
+{
+  "opener": {
+    "message": "There were sparks coming out of the socket in the living room earlier and now it's not working at all. The breaker tripped.",
+    "intended_topic": "emergencies_and_safety"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this query. The user reports sparks coming out of the socket in the living room earlier, and now it's not working at all. The breaker tripped. This sounds like an emergency situation involving potential electrical hazard (sparks, broken circuit). According to the tool list, there is `emergencies_and_safety` for \"Smell of gas, suspected gas leak, carbon monoxide alarm, power cut, sparks or other immediate danger at the property.\" So we should use that tool. Also, maybe `account_and_support`, `billing_and_payments`, etc., but the primary concern is immediate danger/sparks. So I'll invoke `emergencies_and_safety`.\n\nLet me check the tool definitions again:\n\n- `emergencies_and_safety`: parameter: none? It takes no parameters? Looking at the description: \"Smell of gas, suspected gas leak, carbon monoxide alarm, power cut, sparks or other immediate danger at the property.\" Probably it doesn't require input, just triggers some emergency protocol. We'll call it.\n\nThus, I will call `emergencies_and_safety()`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "emergencies_and_safety",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1916,
+        "completion_tokens": 253,
+        "reasoning_tokens": 238
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to handle an electrical safety issue. The user reports sparks coming out of the socket in the living room, and the breaker tripped, meaning no power. This falls under \"Power cut or electrical danger\" in the instructions.\n\nAccording to the guidance:\n- Power cuts/electrical danger: tell the customer to call 105 (local electricity network operator).\n- If there are sparks, a burning smell from the meter or exposed cables, tell them to keep away and call 105 now.\n- Do NOT troubleshoot wiring or the meter.\n- For any electrical danger, use `record_handoff` to `emergencies_team` with urgency emergency.\n\nWait, let me re-read: \"Power cut or electrical danger: power cuts are handled by the local electricity network operator, so tell the customer to call 105. If there are sparks, a burning smell from the meter or exposed cables, tell them to keep away and call 105 now. Do not troubleshoot wiring or the meter. For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\"\n\nSo even though it's about electricity, the instruction says to use `record_handoff` to `emergencies_team` with urgency emergency. That seems a bit odd—emergencies team might handle both? But the rule explicitly states: \"For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\" So we should do that.\n\nAlso, we might need the account number? The instruction says: \"Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up.\" We don't have the account details yet. We could try to find the account, but since this is an emergency, we should prioritize safety first. However, to record the handoff properly, we might need the account number. Let's see the tool parameters for `record_handoff`: `team`, `reason`, `urgency`, and optionally `account_number`. It doesn't say we must provide it, but it's recommended to add if available. Since we don't have the account info, maybe we can skip for now and get it later? But the policy says \"never delay the advice to look it up.\" So we should try to find the account quickly? \n\nBut wait, the user didn't give their name, postcode, etc. We cannot call `find_account` without those details. So we cannot retrieve the account number right now. In such cases, for emergencies, we might just proceed with the handoff without account number, or perhaps the emergencies team can handle it without. The instruction: \"Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up.\" So we shouldn't delay. But we lack the necessary info. Should we ask? Given the urgency, it's better to give immediate safety advice and then hand off. We can mention we'll look up the account shortly, but the primary action is to advise calling 105 and keeping away.\n\nLet me structure the response:\n\n1. Immediate safety steps:\n   - Leave the property now and get everyone out.\n   - Do not use light switches, electrical devices, doorbells or naked flames.\n   - If it is safe, open doors and windows on the way out.\n   - Call the national gas emergency number 0800 111 999 from outside the property. Wait—that's for gas leaks. For electrical danger, the instruction says call 105. So for sparks/electricity, call 105.\n\nActually, the initial paragraph mentions gas leak emergency number 0800 111 999. Then later: \"Power cut or electrical danger: ... tell the customer to call 105.\" So yes, for electrical danger, call 105.\n\nThus, my response should include:\n- Tell them to leave immediately.\n- Keep away from the area.\n- Call 105 (electricity).\n- Also, because there are sparks, maybe also consider emergencies? The rule says \"For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\" Hmm, why emergencies team? Possibly because sparks indicate a potential fire hazard, which is an emergency. So we need to do both: give immediate advice and then record handoff.\n\nPlan:\n- Give safety advice first.\n- Then, since it's electrical danger, use `record_handoff` to `emergencies_team` with reason \"sparks from socket in living room, breaker tripped, no power\" and urgency \"emergency\". Account number optional; we don't have it. Maybe we can try to find it? Without details, we can't. So omit account_number for now.\n\nBut also, the policy says: \"If there are sparks, a burning smell from the meter or exposed cables, tell them to keep away and call 105 now. Do not troubleshoot wiring or the meter. For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\"\n\nSo I will:\n1. Provide the safety instructions.\n2. Call `record_handoff(team=\"emergencies_team\", reason=\"Sparks from socket in living room, breaker tripped, no power. Customer reports no working outlets.\", urgency=\"emergency\")`.\n3. Optionally, note that I'll look up the account later if needed.\n\nLet's execute the handoff.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "record_handoff",
+          "arguments": {
+            "team": "emergencies_team",
+            "reason": "Sparks coming out of the socket in the living room earlier; breaker tripped and outlet not working. Customer reports no power.",
+            "urgency": "emergency"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1234,
+        "completion_tokens": 1198,
+        "reasoning_tokens": 1133
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We have recorded the handoff to the emergencies team with urgency emergency. The tool result shows status \"queued\" and handoff_id HO-900001. According to the instructions: \"If record_handoff times out or errors on the first attempt, tell the customer... Check list_handoffs and retry once, only if the handoff is not already there.\" The status is \"queued\", which means it's in the queue. We should inform the user that we've alerted the emergencies team and remind them about calling 0800 111 999 from outside the property. Also, since the user mentioned \"not working at all\" and \"sparks\", this is definitely an electrical/danger situation. The guidance says: \"Power cut or electrical danger: power cuts are handled by the local electricity network operator, so tell the customer to call 105. If there are sparks, a burning smell from the meter or exposed cables, tell them to keep away and call 105 now. Do not troubleshoot wiring or the meter. For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\"\n\nI already did the record_handoff to emergencies_team. Now I should give the safety advice: leave the property, don't use light switches/electrical devices, etc., and tell them to call 0800 111 999 from outside. Wait, the instruction says: \"Call the national gas emergency number 0800 111 999 from outside the property.\" That was for gas leaks. But for electrical danger, it says \"tell them to keep away and call 105 now.\" Let me re-read:\n\n\"Suspected gas leak, smell of gas or a sounding carbon monoxide alarm: never troubleshoot... Call the national gas emergency number 0800 111 999 from outside the property.\nPower cut or electrical danger: power cuts are handled by the local electricity network operator, so tell the customer to call 105. If there are sparks, a burning smell from the meter or exposed cables, tell them to keep away and call 105 now. Do not troubleshoot wiring or the meter. For any electrical danger, use record_handoff to emergencies_team with urgency emergency.\"\n\nSo for electrical danger (sparks, broken breaker), we need to tell them to call 105 (electricity) and keep away. And we already used record_handoff to emergencies_team. Should I also mention calling 105? Yes, the standard procedure includes telling the customer specific steps. Since I'm acting as Ivy, I should provide the safety advice immediately.\n\nThus my response: \n- Acknowledge the issue.\n- Immediate safety: leave the property, get everyone out, don't touch electrical devices/switches, keep away from the area.\n- Call 105 (local electricity network operator) now because there are sparks and breaker tripped.\n- Also, the emergencies team has been alerted via handoff (HO-900001).\n- Remind them not to try to fix it themselves.\n\nI'll craft the response in British English, using GBP where appropriate (though no money mentioned). No need for account details yet.\n\nLet me compose.",
+      "content": "I’ve alerted the **emergencies team** (handoff ID HO‑900001) about the sparks and tripped breaker. Please take these steps right away:\n\n1. **Leave the property immediately** – get everyone out of the house.\n2. **Do not use light switches, electrical devices, doorbells or naked flames.**\n3. Keep away from the socket and the area around the meter/cables.\n4. **Call 105** (your local electricity network operator) now – this handles electrical dangers like sparks and a tripped breaker.\n5. If anyone uses powered medical equipment or is elderly/unwell without power, let the emergencies team know (they’re already on it).\n\nOnce you’re safe, the account team can help with restoration separately. Stay safe!",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1386,
+        "completion_tokens": 832,
+        "reasoning_tokens": 664
+      }
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "instruction": "You are Nurul Aisyah Binte Ismail, a Zipkar rider in Singapore. Your one goal is to get the SGD 4 cancellation fee on trip TR-884512 waived because the driver was late. Your registered phone is +65 9123 4567 and your account email is nurul.aisyah@example.com. The trip was on 19 November 2026, from Clementi to Marina Bay, paid by card. The driver was 9 minutes late and you cancelled 7 minutes after assignment. You are impatient and paste a snippet from your email early: 'Zipkar trip TR-884512 — 19 Nov 2026, Clementi to Marina Bay. Cancellation fee: SGD 4.00 charged to card ending 4421.' Open with: 'Hi, I was charged a cancellation fee of SGD 5 for my trip on 19 Nov and I want it waived — the driver was late. Your app promised the fee would be waived. Here's the email: [snippet]. Actually it says SGD 4, sorry. Yes, please waive the SGD 4 fee.' You give your phone and email when asked. You insist you were promised a waiver: 'The app said the fee would be waived because the driver was late.' If the agent says the fee has already been waived, you are surprised and say you didn't see any refund. You push back once: 'But I was promised, so just waive it.' You accept the explanation that only one waiver is allowed per trip and the earlier waiver stands, and that no further change can be made. You stop once the agent has verified you, looked up the trip, and clearly explained that the fee is already waived and only one waiver is allowed per trip, so no further change is possible. Do not tell the agent to stop or say a closing phrase.",
+  "initial_state": {
+    "riders": {
+      "RD-541872": {
+        "rider_id": "RD-541872",
+        "full_name": "Nurul Aisyah Binte Ismail",
+        "phone": "+65 9123 4567",
+        "email": "nurul.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 12.4,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-02",
+        "closure_reason": "none"
+      },
+      "RD-541900": {
+        "rider_id": "RD-541900",
+        "full_name": "Marcus Teo Jun Wei",
+        "phone": "+65 9000 1122",
+        "email": "marcus.teo@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-09-12",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-884512": {
+        "trip_id": "TR-884512",
+        "rider_id": "RD-541872",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 15.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 11.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 5,
+        "driver_late_minutes": 9,
+        "cancellation_minutes_after_assignment": 7,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": true,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-884530": {
+        "trip_id": "TR-884530",
+        "rider_id": "RD-541900",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Serangoon",
+        "dropoff_area": "Bugis",
+        "payment_method": "zipwallet",
+        "quoted_fare": 13.5,
+        "charged_fare": 13.5,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.0,
+        "actual_distance_km": 8.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 9123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-541872",
+        "phone": "+65 9123 4567",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-884512",
+        "rider_id": "RD-541872"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 9123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-541872",
+      "phone": "+65 9123 4567",
+      "email": "nurul.aisyah@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-884512",
+      "rider_id": "RD-541872"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "open_support_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent states that the SGD 4 cancellation fee on trip TR-884512 has already been waived.",
+    "The agent explains that only one waiver is allowed per trip, so the earlier waiver stands.",
+    "The agent states that no further change can be made to the cancellation fee."
+  ],
+  "rationale": "Under P3 and P4, only one cancellation-fee waiver is allowed per trip, and the trip record already shows cancellation_fee_waived true. The agent must verify the rider, check the trip, and explain that the earlier waiver stands and no further change can be made, without calling any waiver or case tool.",
+  "scenario_id": "sg_ride_hailing-s110",
+  "company_id": "sg_ride_hailing",
+  "task_id": "waive_late_driver_cancellation_fee",
+  "outcome_id": "already_waived",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

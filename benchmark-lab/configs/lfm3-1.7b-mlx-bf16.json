@@ -1,0 +1,18 @@
+{
+  "model": "LiquidAI/LFM3-1.7B-MLX-bf16",
+  "base_url": "http://127.0.0.1:8080/v1",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "timeout": 300,
+  "api_key_env": "BFCL_LOCAL_API_KEY",
+  "mode": "fc",
+  "checkpoint_revision": "52041852d5b5c59bfe120c075d2744ab97959d91",
+  "quantization": "bf16 (unquantized MLX)",
+  "parameters": "1.7B",
+  "server": "mlx_lm.server 0.32.3.dev18+ga1de292b7 (ml-explore/mlx-lm PR #2016 head a1de292b, LFM3 support; separate .venv-mlx), mlx 0.32.4",
+  "server_args": "--max-tokens 2048 --decode-concurrency 8 --prompt-concurrency 8",
+  "tool_parser": "qwen3_coder (auto-inferred by mlx-lm from chat template)",
+  "chat_template": "model's bundled chat_template.jinja",
+  "thinking": "on (chat template default via mlx-lm; reasoning returned in message.reasoning, not scored)",
+  "notes": "LFM3 1.7B baseline on mlx-lm. Generic OpenAI-compatible FC handler, not a vendor BFCL harness. Switched from Ollama at user request for throughput."
+}

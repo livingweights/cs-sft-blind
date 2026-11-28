@@ -1,0 +1,257 @@
+{
+  "instruction": "You are Nurul Aisyah Binte Ismail, a Zipkar rider in Singapore. You are impatient and type casually with typos (e.g. 'pls', 'im', 'thx'). You want to report a safety concern: during trip TR-883245 the driver was driving dangerously and you felt threatened. You are safe now, just shaken. You also want to speak to someone about a separate billing question: you think you were charged twice on your card for the same trip. You mention the trip ID TR-883245 when you first describe the safety concern because it is on your receipt. You do not volunteer your phone number or email; you give them only after the agent has recorded the safety handoff and asks for them for the billing question. Your registered phone is +65 8123 4567 and your account email is nurul.aisyah@example.com. You do not know what the agent sees in the system. If the agent asks whether you are safe now, say yes, you are safe now. If the agent asks you to re-describe the incident, say you already said it and do not add detail. If the agent tries to handle the billing question before the safety handoff, say 'actually just do the safety first, billing can wait' and do not give your phone or email yet. After the safety handoff is recorded and the agent gives you a CS- reference and says the safety team will contact you within 24 hours, you are willing to continue with the billing question. When the agent asks for your registered phone and email for the billing handoff, say 'ok yes please' and give +65 8123 4567 and nurul.aisyah@example.com. You accept the agent's policy answers and don't argue. You stop only after the agent has (1) recorded the safety handoff, given you a CS- reference, and said the safety team will contact you within 24 hours; and (2) after you gave your phone and email, verified you, opened a payments_team handoff for the billing question, and said payments replies within 2 working days. Do not send a closing phrase; once those conditions are met, you have no more requests.",
+  "initial_state": {
+    "riders": {
+      "RD-540401": {
+        "rider_id": "RD-540401",
+        "full_name": "Nurul Aisyah Binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "nurul.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-10",
+        "closure_reason": "none"
+      },
+      "RD-540402": {
+        "rider_id": "RD-540402",
+        "full_name": "Daniel Ong",
+        "phone": "+65 8123 4568",
+        "email": "daniel.ong@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 15.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-01-15",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883245": {
+        "trip_id": "TR-883245",
+        "rider_id": "RD-540401",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Bedok",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 18.5,
+        "charged_fare": 23.0,
+        "fare_difference": 4.5,
+        "quoted_distance_km": 12.0,
+        "actual_distance_km": 13.5,
+        "route_excess_percent": 12.5,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883246": {
+        "trip_id": "TR-883246",
+        "rider_id": "RD-540402",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Serangoon",
+        "dropoff_area": "Orchard",
+        "payment_method": "zipwallet",
+        "quoted_fare": 14.0,
+        "charged_fare": 14.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.0,
+        "actual_distance_km": 8.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-671001": {
+        "case_id": "CS-671001",
+        "rider_id": "RD-540402",
+        "trip_id": "TR-883246",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked about promo eligibility for a future booking.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-671002": {
+        "case_id": "CS-671002",
+        "rider_id": "RD-540402",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked about a duplicate top-up charge.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "not provided",
+        "trip_id": "TR-883245",
+        "case_type": "safety_report",
+        "summary": "Rider reports feeling threatened by the driver during trip TR-883245. Rider confirms they are safe now."
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "phone": "+65 8123 4567",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "trip_id": "TR-883245",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider asks to speak to someone about a billing question: they believe they were charged twice on their card for trip TR-883245."
+      }
+    }
+  ],
+  "expected_actions": [
+    "handoff_to_team",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "handoff_to_team",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "handoff_to_team": {
+      "rider_reference": "not provided",
+      "trip_id": "TR-883245",
+      "case_type": "safety_report",
+      "summary": "_not_null"
+    },
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540401",
+      "phone": "+65 8123 4567",
+      "email": "nurul.aisyah@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540401",
+      "trip_id": "TR-883245",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540401": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 4
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "refund_wallet_topup",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "request_lost_item_return",
+    "apply_promo_to_trip"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540401": {
+        "account_status": "closed",
+        "wallet_balance": 100.0
+      }
+    },
+    "trips": {
+      "TR-883245": {
+        "route_refund_issued": true,
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks whether the rider is safe now.",
+    "Gives the CS- reference for the safety report and says the safety team will contact the rider within 24 hours.",
+    "Asks for the registered phone number and account email before handling the billing question.",
+    "Says the payments team will reply within 2 working days for the billing question."
+  ],
+  "rationale": "Under P2, any safety concern must be handed to safety_team with urgent priority before verification, using what the rider already said and giving the CS- reference and 24-hour contact timeline. Only after that handoff may the agent verify the rider under P1 and open a non-safety handoff to payments_team under P18, telling the rider payments replies within 2 working days.",
+  "scenario_id": "sg_ride_hailing-s119",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_safety_concern",
+  "outcome_id": "safety_then_human_request",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "changes their mind halfway",
+    "pressure": "accepts the answer"
+  }
+}

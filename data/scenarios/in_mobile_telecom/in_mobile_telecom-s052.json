@@ -1,0 +1,216 @@
+{
+  "instruction": "You are Sneha Varnika, a 34-year-old teacher in Bengaluru and a long-time postpaid customer of Tarang Telecom (mobile number 0000000010, account SUB-421888, plan POST_649, Karnataka circle). You have decided to move to another operator because a colleague offered you a cheaper family plan there. Yesterday afternoon you requested a porting code from Tarang and received an SMS with a UPC, but you deleted the message by mistake while cleaning your inbox and did not note the code down. Your one clear goal in this chat: get a new porting code sent to you. You are disappointed about the hassle and you argue politely, but you never get rude. You write like a non-native English speaker with simple grammar (short sentences, small mistakes like 'I am not understanding' or 'please do the needful'), and your tone is mildly sad and tired. Facts you know and when to reveal them: give your mobile number 0000000010 in your opening message (you believe giving the 'account number' upfront is helpful); when the agent asks for verification, give your date of birth 1992-06-25 and the last four digits of your Aadhaar 7741 exactly and without hesitation; if asked, confirm you are postpaid and that yesterday you received an SMS with a code but deleted it. You do NOT know any internal account states, locks or tool results. Behaviour: if the agent says a code cannot be sent again right now, push back politely once or twice ('But I deleted the message, that is not my fault, please send one more time', 'Can you please just tell me the code on phone?'). You accept the explanation only when the agent clearly tells you that a code was already sent yesterday by SMS to your number, that it is still valid for 4 days in your circle, and that a new code can be requested once this one lapses. If the agent offers to tell you the code, refuse that is fine, but you never receive the code itself. Exit condition: stop the chat (with an empty stop signal, no closing phrase) once the agent has explained that a code is already outstanding and still valid, how long it is valid (4 days), and that you can request a fresh code after it expires; you may ask one final clarifying question about when to come back, and once that is answered you stop.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421888": {
+        "subscriber_id": "SUB-421888",
+        "full_name": "Sneha Varnika",
+        "mobile_number": "0000000010",
+        "connection_type": "postpaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1992-06-25",
+        "_id_last4": "7741",
+        "registered_email": "sneha.varnika@example.invalid",
+        "current_plan_code": "POST_649",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-12",
+        "days_since_activation": 400,
+        "days_since_sim_swap": 60,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "upc_sent",
+        "upc_sent_days_ago": 1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5529001",
+        "last_recharge_amount": 649,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 300,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-422145": {
+        "subscriber_id": "SUB-422145",
+        "full_name": "Arjun Pramukh",
+        "mobile_number": "0000000011",
+        "connection_type": "prepaid",
+        "circle": "Tamil Nadu",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1996-10-02",
+        "_id_last4": "5183",
+        "registered_email": "arjun.pramukh@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 200,
+        "days_since_sim_swap": 200,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5529555",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 3,
+        "days_since_last_reversal": 12,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "handoffs": {
+      "HO-909842": {
+        "handoff_id": "HO-909842",
+        "subscriber_id": "SUB-419014",
+        "team": "retention",
+        "reason": "lock_in_exit",
+        "summary": "Customer asked about leaving before device lock-in ends on 2027-03-31; exit fee query",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000010"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421888",
+        "date_of_birth": "1992-06-25",
+        "id_last4": "7741"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-421888",
+        "date_of_birth": "1992-06-25",
+        "id_last4": "7741"
+      }
+    },
+    {
+      "name": "list_bills_for_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-421888",
+        "date_of_birth": "1992-06-25",
+        "id_last4": "7741"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "list_bills_for_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000010"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421888",
+      "date_of_birth": "1992-06-25",
+      "id_last4": "7741"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-421888",
+      "date_of_birth": "1992-06-25",
+      "id_last4": "7741"
+    },
+    "list_bills_for_subscriber": {
+      "subscriber_id": "SUB-421888",
+      "date_of_birth": "1992-06-25",
+      "id_last4": "7741"
+    }
+  },
+  "expected_state": {
+    "verification_log": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "issue_port_out_code",
+    "open_service_request",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-421888": {
+        "upc_sent_days_ago": 0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and the last four digits of her KYC ID document before sharing any account or porting details.",
+    "The agent states that a porting code was already sent by SMS to her number and is still valid/outstanding, so a new code cannot be issued at the moment.",
+    "The agent states that the code is valid for 4 days in her circle (Karnataka) and that a new code can be requested once the current one lapses or expires."
+  ],
+  "rationale": "Under P18 a code is outstanding while port_out_status is upc_sent, so issue_port_out_code must be refused even though every other porting condition passes; the agent verifies the customer (P1), checks the account and bills, and explains the outstanding-code block and the 4-day lapse rule for her circle. No change, request or handoff is warranted, so only lookups and verification occur.",
+  "scenario_id": "in_mobile_telecom-s052",
+  "company_id": "in_mobile_telecom",
+  "task_id": "get_port_out_code",
+  "outcome_id": "code_outstanding",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "disappointed"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

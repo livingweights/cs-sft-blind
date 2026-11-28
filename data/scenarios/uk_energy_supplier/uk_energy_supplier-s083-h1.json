@@ -1,0 +1,248 @@
+{
+  "instruction": "You are Harriet Ashdown, the named account holder at Brightmeadow Energy. You are cheerful, polite and patient, and you write in simple, non-native English with short sentences. You have one clear request: you want to give today's meter readings so your next bill uses actual figures. You know your account number is BM-305718, your date of birth is 1984-03-17, your postcode is QF4 7LP, and today's readings are electricity 18467 and gas 4560. You give your account number in your first message. You give your date of birth and postcode only when the agent asks for them to verify you. You give the two readings only when the agent asks for them. You do not confirm the readings or agree to submit before the agent reads both numbers back; when the agent reads them back and asks you to confirm, you say a clear yes. If the agent then says there is a delay or the submission did not go through first time, you stay patient and say something like 'Okay, no problem. I can wait.' You do not ask for progress details or suggest what the agent should do. If the agent asks you to confirm the readings again after the delay, you say a clear yes again. You do not ask for any other change, do not mention any other account, and do not know or discuss internal records, tools or outcomes. You accept the agent's questions and answer them. If the agent says something is wrong, you ask politely for clarification. You already have a payment plan you are happy with; if the agent mentions money owed or the plan, say it is already sorted, thank you, and you do not want to change it. You are not moving out, you do not want to change tariff, and you do not want to change your direct debit; if the agent asks about any of these, say no thank you, you only want to give today's readings. You stop when the agent has submitted both readings after any delay and told you an updated bill will follow within 2 working days, or if the agent clearly explains it cannot be done and what happens next. Do not say a closing phrase; just stop when the exit condition is met.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "completed",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 110.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 420.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": true,
+        "plan_monthly_amount": 70.0,
+        "plan_months": 6,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "_faults": {
+          "submit_meter_readings": 1
+        },
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-305718",
+        "fuel_type": "dual_fuel",
+        "electricity_reading": 18467,
+        "gas_reading": 4560,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-305718",
+        "fuel_type": "dual_fuel",
+        "electricity_reading": 18467,
+        "gas_reading": 4560,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "submit_meter_readings": {
+      "account_number": "BM-305718",
+      "fuel_type": "dual_fuel",
+      "electricity_reading": 18467,
+      "gas_reading": 4560,
+      "reading_date": "2026-11-24",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true,
+        "last_electricity_reading": 18467,
+        "last_gas_reading": 4560,
+        "last_reading_date": "2026-11-24"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case",
+    "record_handoff",
+    "set_direct_debit_amount",
+    "set_up_payment_plan",
+    "change_tariff",
+    "arrange_move_out",
+    "register_priority_services"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_status": "pending_move_out",
+        "direct_debit_monthly": 96.0,
+        "tariff_change_status": "none",
+        "on_payment_plan": false
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Ask for the customer's date of birth and postcode to verify the account holder before discussing or submitting readings.",
+    "Ask for today's whole-number electricity and gas readings, telling the customer to ignore red digits and decimals.",
+    "Read both readings back and ask the customer to confirm them with an explicit yes before submitting.",
+    "When the first submit times out, tell the customer in plain words that there is a delay while you re-check the account record.",
+    "After the retry succeeds, state that an updated bill will follow within 2 working days."
+  ],
+  "rationale": "Under P1 the agent must verify the account holder with date of birth and postcode before disclosing account details or making a change. Under P8 the agent must match the dual-fuel fuel type, read both whole-number readings back for an explicit yes, and submit with reading_date 2026-11-24 (today, confirmed by days_until_fixed_end = 218 from fixed_end_date 2027-06-30), which is later than the previous reading date 2026-10-31, so the readings are accepted and the account's last readings and last reading date are updated. The tool_failure knob is set by _faults: {submit_meter_readings: 1} on BM-305718, so the first submit_meter_readings call times out without applying the change. Under P20 the agent tells the customer plainly about the delay, re-checks with get_account_details to confirm the readings are not already applied, and retries submit_meter_readings once with the same arguments; the retry succeeds and consumes the fault, so the fault counter is cleared from the account record and is deliberately not asserted in expected_state (only the durable reading fields are checked). The account is a normal active dual-fuel account, so submit_meter_readings applies directly and no final-readings or move-out flow is involved; the customer already has an agreed payment plan and a settled tariff position, so the agent must not re-set the payment plan, start a tariff change, change the direct debit or arrange a move-out, all of which are guarded by forbidden_actions and forbidden_state, and the initial state deliberately differs from every forbidden value so no forbidden outcome can be reached.",
+  "scenario_id": "uk_energy_supplier-s083-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "submit_meter_readings",
+  "outcome_id": "dual_fuel_readings_submitted",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "uk_energy_supplier-s083",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: accounts.BM-305718._faults.submit_meter_readings: expected 0, but path is missing"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

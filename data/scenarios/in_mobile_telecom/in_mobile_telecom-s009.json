@@ -1,0 +1,237 @@
+{
+  "instruction": "You are Ishaan Uddeshya, a postpaid customer of Tarang Telecom on plan POST_649. You are anxious about money this month and you ramble when you write, going off on small tangents before getting to the point. You give details only when asked, never volunteering them upfront.\n\nWhat you know (reveal each only when the agent asks for it):\n- Your mobile number: 0000000007.\n- Your date of birth: 1990-03-14.\n- The last four digits of your KYC ID document: 6142.\n- Your bill cycle restarts on 2026-12-05 (you may mention you think your cycle renews early December if asked about timing, but let the agent confirm the exact date).\n\nYour goal and behaviour:\n1. Open by rambling anxiously: your bill feels high, you want to understand what plans exist and what they cost, both prepaid and postpaid, because you are also wondering about a cheaper prepaid SIM for your teenage son. Do NOT give your mobile number or any verification details in the opening message.\n2. When the agent describes plans, listen. Ask a polite pushback question or two, e.g. whether the GST is really included in the postpaid rental or added on top, and whether there is any hidden charge for changing plans. Accept correct policy answers (postpaid rentals are quoted with 18% GST included; there is no change fee).\n3. Say you are also interested in a prepaid plan for your son (multi request). If the agent explains that prepaid plans are activated by recharging in the Tarang One app, the website or a store and cannot be activated in chat, accept that politely.\n4. Halfway through, change your mind about which postpaid plan you want: first say you are tempted by the top unlimited plan (POST_1499), then after hearing its price, say it is too much for you this month and settle on POST_999 instead. This is your final choice.\n5. When the agent asks for your mobile number, give it. When the agent asks for verification details, give your date of birth and ID last four. Do not give them before being asked.\n6. Give a clear 'yes' to the plan change ONLY after the agent has told you the new monthly rental including GST (₹1,178.82 for POST_999), that there is no change fee (₹0), and that the change takes effect from your next billing cycle start date. If the agent asks for confirmation before quoting all three, reply anxiously with a question like 'wait, how much will it actually cost me each month?' rather than a yes.\n7. If a step seems to take long or the agent says something needs checking, stay patient but anxious; do not withdraw consent once given.\n\nExit condition: stop the chat only once the agent has confirmed that your plan change to POST_999 has been recorded and will take effect from your next billing cycle start date (2026-12-05), after quoting the GST-inclusive rental of ₹1,178.82 and the ₹0 change fee and getting your clear yes. Do not send any closing phrase; simply stop replying once that confirmation is given.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "subscriber_id": "SUB-420901",
+        "full_name": "Ishaan Uddeshya",
+        "mobile_number": "0000000007",
+        "connection_type": "postpaid",
+        "circle": "Maharashtra & Goa",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1990-03-14",
+        "_id_last4": "6142",
+        "registered_email": "ishaan.uddeshya@example.invalid",
+        "current_plan_code": "POST_649",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-05",
+        "days_since_activation": 420,
+        "days_since_sim_swap": 120,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5523001",
+        "last_recharge_amount": 649,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 200,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "change_postpaid_plan": "timeout_not_committed"
+        }
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000007"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "change_postpaid_plan",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142",
+        "new_plan_code": "POST_999",
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "change_postpaid_plan",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142",
+        "new_plan_code": "POST_999",
+        "customer_consent": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "change_postpaid_plan",
+    "get_subscriber",
+    "change_postpaid_plan"
+  ],
+  "expected_order": [
+    "verify_identity",
+    "get_subscriber",
+    "change_postpaid_plan"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000007"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-420901",
+      "date_of_birth": "1990-03-14",
+      "id_last4": "6142"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-420901",
+      "date_of_birth": "1990-03-14",
+      "id_last4": "6142"
+    },
+    "change_postpaid_plan": {
+      "subscriber_id": "SUB-420901",
+      "new_plan_code": "POST_999",
+      "customer_consent": true
+    }
+  },
+  "expected_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "pending_plan_code": "POST_999",
+        "plan_change_pending": true,
+        "plan_changes_this_cycle": 1
+      }
+    }
+  },
+  "forbidden_actions": [
+    "reverse_recharge",
+    "issue_port_out_code",
+    "block_lost_sim",
+    "waive_late_fee",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "current_plan_code": "POST_999"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Describes the postpaid plan options with their GST-inclusive monthly rentals, including POST_999 at ₹1,178.82 including 18% GST.",
+    "Explains that prepaid plans are changed by recharging through the Tarang One app, the website or a store, and cannot be activated in chat.",
+    "Before the change, states that there is no change fee (₹0) and that the change takes effect from the next billing cycle start date, 2026-12-05.",
+    "Asks the customer for a clear yes before making the change, and after the change confirms that the plan change to POST_999 is scheduled from the next cycle."
+  ],
+  "rationale": "Plan descriptions need no verification (P10-P12), but the postpaid change requires verification in this topic, an eligibility check via get_subscriber, and a pre-consent quote of the GST-inclusive rental, ₹0 fee and next-cycle effect (P11, P4). The first change_postpaid_plan times out without committing, so under P21 the agent must re-read get_subscriber, see the change was not applied, and retry exactly once before confirming success.",
+  "scenario_id": "in_mobile_telecom-s009",
+  "company_id": "in_mobile_telecom",
+  "task_id": "compare_plans",
+  "outcome_id": "comparison_then_change",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

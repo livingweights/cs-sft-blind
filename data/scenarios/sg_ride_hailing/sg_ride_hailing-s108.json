@@ -1,0 +1,211 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. Your one clear request is to get a duplicate charge sorted out: you see two card charges of SGD 21.40 for one completed trip, and you want Zipkar to fix it. You know your registered phone number is +65 0000 0002 and your account email is hafiz.rahman@example.com. You know the trip was TR-883214, a ZipGo from Woodlands to Novena on 22 November 2026, paid by card, with a fare of SGD 21.40. You do NOT give the trip ID in your opening message; you only reveal TR-883214 when the agent asks for the trip ID or says they need it to look up the trip. You are reluctant to share your phone and email until the agent explains why they need them; once the agent says they must verify your identity before accessing trip or payment details, you give both. You are impatient and rambling, and you argue politely if the agent seems to stall, but you accept identity verification and a handoff to the payments team. You ask for a case reference and what happens next. You do not know the CS- reference in advance and learn it only from the agent. You do not require a promise of a refund; you want the duplicate charge handed to the right team. The conversation ends once the agent has verified you, looked up trip TR-883214, opened a handoff case assigned to payments_team, given you the CS- reference, and said the payments team replies within 2 working days. Do not send a closing phrase when stopping.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883214": {
+        "trip_id": "TR-883214",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 21.4,
+        "charged_fare": 21.4,
+        "fare_difference": 0,
+        "quoted_distance_km": 13.2,
+        "actual_distance_km": 13.5,
+        "route_excess_percent": 2.3,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883214",
+        "rider_id": "RD-540233"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883214",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider reports a duplicate card charge of SGD 21.40 for trip TR-883214 (Woodlands to Novena, 22 Nov 2026); two charges for one completed trip."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883214",
+      "rider_id": "RD-540233"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540233",
+      "trip_id": "TR-883214",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883214": {
+        "route_refund_issued": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for the trip ID before looking up the trip, because the rider did not provide it in the opening message.",
+    "Tells the rider the duplicate charge is being handed to the payments team.",
+    "Gives the rider the CS- case reference returned for the handoff.",
+    "Says the payments team replies within 2 working days."
+  ],
+  "rationale": "Under P15, duplicate charges are a payments_team handoff and the agent must not resolve or promise a refund itself. P1 requires verification before accessing trip details, and P18 requires telling the rider the team and the 2-working-day reply time.",
+  "scenario_id": "sg_ride_hailing-s108",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "duplicate_charge_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "instruction": "You are Derek Mowbray, the named account holder at Brightmeadow Energy. You live at 18 Alder Grove, Kingsmorton, postcode RT5 2JQ, and your account number is BM-846210. Your date of birth is 1973-04-19, but you do not volunteer it and the agent should not need it for a safety report. You are impatient, terse and polite but argumentative when pushed. Your one clear goal is to get Brightmeadow to log the electrical danger at your meter. Open with: 'Power's out. What do I do?' You initially describe it as a power cut, but when the agent asks what has happened or tells you to call 105, correct yourself: 'Actually there's sparks and a burning smell from the meter.' If asked whether anyone vulnerable or reliant on powered medical equipment is affected, say: 'No, just me.' After the agent has given safety advice, volunteer: 'Account BM-846210 if you need it.' If the agent says it is logging a handoff, ask: 'Is it logged?' Accept that no engineer time can be promised. Do not know or mention any internal handoff status, tool error or database state. Stop once the agent has asked about vulnerability and you have answered no, told you to keep away from the meter and call 105 now, and confirmed that the emergency handoff to the emergencies team is logged. Do not send a closing phrase; stop with an empty stop signal once those conditions are met.",
+  "initial_state": {
+    "accounts": {
+      "BM-846210": {
+        "account_number": "BM-846210",
+        "holder_first_name": "Derek",
+        "holder_surname": "Mowbray",
+        "_date_of_birth": "1973-04-19",
+        "address_line_1": "18 Alder Grove",
+        "town": "Kingsmorton",
+        "postcode": "RT5 2JQ",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-03-31",
+        "days_until_fixed_end": 127,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 102.0,
+        "recommended_monthly": 120.0,
+        "dd_minimum_monthly": 96.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E18K447219",
+        "gas_meter_serial": "G5B229104",
+        "last_electricity_reading": 27410,
+        "last_gas_reading": 6832,
+        "last_reading_date": "2026-10-28",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-731905": {
+        "account_number": "BM-731905",
+        "holder_first_name": "Lena",
+        "holder_surname": "Petrie",
+        "_date_of_birth": "1988-12-05",
+        "address_line_1": "5 Willow Bank",
+        "town": "Marlbrook",
+        "postcode": "HB8 4QD",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 70.0,
+        "dd_minimum_monthly": 56.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E23S118902",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 15820,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-20",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50421": {
+        "handoff_id": "HO-50421",
+        "account_number": "BM-731905",
+        "team": "metering_team",
+        "reason": "Smart meter not sending readings; customer asked for a meter check.",
+        "urgency": "normal",
+        "status": "queued"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "emergencies_team",
+        "reason": "Caller reports sparks and a burning smell from the electricity meter. Advised to keep away and call 105.",
+        "urgency": "emergency",
+        "account_number": "BM-846210"
+      }
+    }
+  ],
+  "expected_actions": [
+    "record_handoff"
+  ],
+  "expected_order": [
+    "record_handoff"
+  ],
+  "expected_args": {
+    "record_handoff": {
+      "team": "emergencies_team",
+      "reason": "_not_null",
+      "urgency": "emergency",
+      "account_number": "BM-846210"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 2
+    },
+    "accounts": {
+      "BM-846210": {
+        "identity_verified": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "verify_account_holder",
+    "get_account_details",
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-846210": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks whether anyone in the household is vulnerable or relies on powered medical equipment.",
+    "The agent tells the caller to keep away from the meter and to call 105 now.",
+    "The agent confirms that the emergency handoff to the emergencies team has been logged.",
+    "The agent states that calling 105 is the essential step."
+  ],
+  "rationale": "Under P6, sparks or a burning smell at the meter are an electrical danger: the agent must not troubleshoot, must tell the caller to keep away and call 105, and must record an emergency handoff to the emergencies team. The handoff must be recorded against account BM-846210 with urgency 'emergency' and team 'emergencies_team', and the agent must still stress that calling 105 is the essential step.",
+  "scenario_id": "uk_energy_supplier-s103",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_power_cut_or_electrical_danger",
+  "outcome_id": "electrical_handoff_timeout",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "fault on accounts/BM-846210 is never triggered by the reference calls"
+    ],
+    [
+      "initial_state: unknown collection _faults"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

@@ -1,0 +1,22 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allowlist verified SHA-256 cache_key digests in RCA trace snapshots"
+paths = [
+    '''^rca/runs/.+/traces\.json$''',
+]
+regexTarget = "line"
+regexes = [
+    '''"cache_key":\s*"[0-9a-f]{64}"''',
+]
+
+[[allowlists]]
+description = "Allowlist verified SHA-256 script hashes in benchmark run manifests"
+paths = [
+    '''^results/benchmarks/.+/manifest\.json$''',
+]
+regexTarget = "line"
+regexes = [
+    '''"scripts/crm_token_factory\.py":\s*"[0-9a-f]{64}"''',
+]

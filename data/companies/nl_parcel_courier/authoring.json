@@ -1,0 +1,74 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/nl_parcel/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Kanaal Parcels",
+      "format_errors": 14,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool 'find_parcel_for_recipient' is not attached to any node",
+        "Format: tool 'find_parcel_for_sender' is not attached to any node",
+        "Format: tool 'get_parcel' is not attached to any node",
+        "Format: tool 'get_sender_account' is not attached to any node",
+        "Format: tool 'find_sender_by_email' is not attached to any node",
+        "Format: tool 'verify_parcel_access' is not attached to any node",
+        "Format: tool 'reschedule_delivery' is not attached to any node",
+        "Format: tool 'redirect_to_pickup_point' is not attached to any node",
+        "Format: tool 'redirect_to_address' is not attached to any node",
+        "Format: tool 'create_payment_link' is not attached to any node",
+        "Format: tool 'open_missing_parcel_claim' is not attached to any node",
+        "Format: tool 'report_damage' is not attached to any node",
+        "Format: tool 'find_cases_for_parcel' is not attached to any node",
+        "Format: tool 'record_handoff' is not attached to any node"
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Kanaal Parcels",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "In open_missing_parcel_claim and report_damage, set the parent parcel's claim_opened/damage_reported flag to true when the case is created; currently the checks cannot block a second claim or damage report.",
+        "Add tool checks to open_missing_parcel_claim for the 2-working-day-after-expected-delivery gate and to report_damage for the 48-hour-after-delivered_at gate; the instructions state these but the tools do not enforce them.",
+        "Enforce P17 and P2 together: add get_sender_account to delivery_changes and claims_and_damage, require a sender-verified parcel before reading account details so find_sender_by_email cannot bypass P2, and make sender-role write tools reject suspended or closed sender accounts, for example via a sender_account_status check on the parcel.",
+        "Add a Netherlands-only check to redirect_to_address, such as a required new_country param checked to equal NL or a Dutch postcode check; the tool currently accepts any address while P8 limits redirects to the Netherlands.",
+        "Add a check to reschedule_delivery that new_date is a working day and within 5 working days of the original expected delivery date; store and check original_expected_delivery_date so the window does not shift after a reschedule.",
+        "Add an access_verified_role check (recipient or sender) to record_handoff so it matches P3's rule that every write tool rejects unverified parcels, or explicitly exempt handoffs in P3.",
+        "Add sample records that exercise P17 and P10/P11: a parcel linked to suspended/closed sender SN-31150 or SN-31502, an eligible sender missing-claim parcel (expected date at least 2 working days ago, not delivered, claim_opened false), and a delivered parcel within 48 hours with damage_reported false; also set KP-4821244 damage_reported true because CS-90118 already exists.",
+        "Add the missing P20 sentence about never asking for or accepting card numbers, passwords, security codes or identity documents to parcel_tracking, delivery_changes, claims_and_damage, duties_and_payments and sender_support; only general currently states it in full.",
+        "Remove 'and when it expires' from duties_and_payments or add an expiry field to payment_links and return it from create_payment_link; the tool and collection currently have no expiry data.",
+        "Tighten create_payment_link: require amount_eur to equal duty_amount_eur and sent_to_email to match the verified customer's email (add recipient_email to parcels for recipients); currently it accepts a lower amount and any email, contrary to P12."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Kanaal Parcels",
+      "format_errors": 2,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool open_missing_parcel_claim: set field 'claim_opened' not in collection",
+        "Format: tool report_damage: set field 'damage_reported' not in collection"
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Kanaal Parcels",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make duplicate prevention enforceable: open_missing_parcel_claim checks claim_opened=false but does not set claim_opened=true, and report_damage checks damage_reported=false but does not set damage_reported=true, so a second claim or damage report can be created. Add the parent-parcel flag update (or an equivalent enforceable check) when each case is created.",
+        "Make verify_parcel_access enforce the proof: it currently accepts any parcel_id and role, so a recipient lookup could be followed by role 'sender' or verification without a successful match. Require the tracking number plus delivery postcode for recipient or sender email for sender and check them against the parcel, or split it into recipient/sender verification tools.",
+        "Align P3 and P13 with the tools: P3 says every write tool rejects without a verified role but verify_parcel_access is itself a write tool with no such check; P13 says write tools require a consent flag but create_payment_link, open_missing_parcel_claim, report_damage and record_handoff have no consent_given. Reword P3 to except verification and limit P13 to tools that book delivery changes or create new charges, or add the missing checks where a charge/change is actually created.",
+        "Make the escalation team for 'delivered but not received' consistent: claims_and_damage says handoff to claims team, while parcel_tracking and general say delivery operations. Choose one team and use it in all three node instructions.",
+        "Add new_city to redirect_to_address and set delivery_city; currently an address redirect can only change street/postcode and leaves the old city in the parcel record.",
+        "Fix sender_support step 2: it tells the agent to record a handoff to the account team when the sender cannot provide a tracking number, but record_handoff requires a parcel_id and a verified parcel role. Remove that handoff option or require a tracking number/parcel before handoff; find_sender_by_email alone cannot support a handoff.",
+        "Restate P16 in the pickup-point instructions: parcel_tracking and delivery_changes mention the 7-day hold but not that the agent cannot extend it. Add a short plain sentence that the 7-day pickup-point holding period cannot be extended.",
+        "Add the missing P9 fee-waiver route to sender_support: if a sender asks to waive the EUR 3.95 redirect fee or another charge, the node should hand off to delivery operations and say the team will reply by email, not route it to account team or claims."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

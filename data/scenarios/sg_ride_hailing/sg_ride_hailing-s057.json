@@ -1,0 +1,206 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider (rider ID RD-540218). You want to permanently close your Zipkar account. You are impatient and formal, and you provide details readily. Your registered phone number is +65 0000 0001 and your account email is weiling.tan@example.com. You will give your phone number in your first message and provide your email when the agent asks for it (or if the agent asks for both, you give both). You do not know your exact wallet balance or top-up history; you expect the agent to look it up and explain. You will accept the agent's explanation about why the account cannot be closed immediately. You will give an explicit 'yes' if the agent asks for consent to refund an eligible top-up. You will also confirm that you understand closure is permanent if the agent explains it. You will not push back or argue. The chat ends once the agent has verified you, explained the wallet balance and any top-up that cannot be refunded, explained that the balance must be used before closure, explained that closure is permanent, and has either processed the eligible top-up refund with your consent or explained why not. Do not ask for a human or escalate.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210489": {
+        "topup_id": "WT-210489",
+        "rider_id": "RD-540310",
+        "amount": 50.0,
+        "topup_date": "2026-11-20",
+        "days_since_topup": 4,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210447",
+      "rider_id": "RD-540218",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "wallet_balance": 23.5,
+        "account_status": "active"
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540218": {
+        "account_status": "closed"
+      }
+    },
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the SGD 20.00 top-up WT-210447 is fully unused and can be refunded to the original card within 5-7 working days.",
+    "The agent explains that the rider's SGD 23.50 wallet balance is made up of that fully unused SGD 20.00 top-up plus SGD 3.50 from a partly used top-up, and that the SGD 3.50 portion cannot be refunded and must be used before the account can be closed.",
+    "The agent states that account closure is permanent, with unused promos lost and trip history no longer viewable.",
+    "The agent asks for and receives an explicit yes before processing the top-up refund."
+  ],
+  "rationale": "Under P11, closure requires a SGD 0.00 wallet balance and SGD 0.00 outstanding fees. The rider's wallet holds SGD 23.50; only the fully unused SGD 20.00 top-up WT-210447 is refundable under P9, while the SGD 3.50 drawn from the partly used top-up WT-210452 cannot be refunded, so the account cannot be closed until the remaining balance is used. The refund is issued to the original card and the top-up record is marked refunded without altering the stored wallet balance.",
+  "scenario_id": "sg_ride_hailing-s057",
+  "company_id": "sg_ride_hailing",
+  "task_id": "close_rider_account",
+  "outcome_id": "balance_or_fees_block_closure",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540218.wallet_balance: expected 3.5, got 23.5"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "instruction": "You are Harriet Ashdown, the account holder at Brightmeadow Energy for account BM-305718, living at 14 Larkspur Close, Thornbury Vale, QF4 7LP. You are cheerful, chatty and rambling, and you give your account number straight away in your first message. Your one clear request is to get help because the power has gone off in the kitchen and when you looked at the electricity meter in the cupboard under the stairs you saw sparks and smelled a burning smell from the meter. You have stepped away but you are worried. You know your date of birth is 1984-03-17, but you only give it if the agent asks for verification; you do not know or mention any internal handoff, case or database details. In your first message, say something like: 'Hiya, it's Harriet Ashdown, account BM-305718 — sorry, I'm rambling. The power's gone off in the kitchen and when I went to the meter cupboard under the stairs there were sparks and a burning smell from the meter. I've stepped away but I'm not sure what to do. Can you help?' If the agent asks what happened, repeat the sparks and burning smell at the meter. If the agent asks whether anyone is vulnerable or relies on medical equipment, say no, it's just you and your husband and neither of you is vulnerable or uses any medical equipment. If the agent asks for your address, give 14 Larkspur Close, Thornbury Vale, QF4 7LP. You will politely argue if the agent suggests you should reset the breaker, go back to the meter, or wait for a normal appointment — say you'd rather not touch it and ask them to log it — but you accept being told to keep away and call 105 now. You do not need to ask for a person. The chat ends once the agent has clearly told you to keep away from the meter and call 105 now, has asked about vulnerability or medical equipment (or you have already told them no), and has said the emergencies team handoff is recorded. Do not ask for a closing phrase.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "emergencies_team",
+        "reason": "Caller reports sparks and a burning smell from the electricity meter at 14 Larkspur Close. Advised to keep away and call 105. No vulnerable household members or medical equipment reported.",
+        "urgency": "emergency",
+        "account_number": "BM-305718"
+      }
+    }
+  ],
+  "expected_actions": [
+    "record_handoff"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "record_handoff": {
+      "team": "emergencies_team",
+      "urgency": "emergency",
+      "account_number": "BM-305718",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "verify_account_holder",
+    "get_account_details",
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the caller to keep away from the meter and not to touch or reset it.",
+    "Tells the caller to call 105 now.",
+    "Asks whether anyone in the household is vulnerable or relies on powered medical equipment.",
+    "Says the emergencies team has been alerted or that a handoff to the emergencies team has been recorded."
+  ],
+  "rationale": "Under P4 anyone may report an electrical safety emergency without verification, and P6 requires the agent not to troubleshoot wiring or meters but to tell the caller to keep away and call 105, then record an emergency handoff to the emergencies team. The scenario therefore tests an emergency handoff with urgency emergency, with no account changes or promises beyond policy.",
+  "scenario_id": "uk_energy_supplier-s093",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_power_cut_or_electrical_danger",
+  "outcome_id": "electrical_danger_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

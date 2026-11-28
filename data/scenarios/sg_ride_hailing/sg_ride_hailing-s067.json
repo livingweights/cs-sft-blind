@@ -1,0 +1,138 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are anxious about money being taken from your card, and you write by pasting a snippet from an email you received. Your one clear request is to understand when the SGD 4 cancellation fee applies — you are not asking for any change to your account, not asking for a refund, and not reporting a safety issue. In your first message, paste this snippet and add a short anxious line around it: 'We have charged a cancellation fee of SGD 4.00 to your card for trip TR-883104. — Zipkar Billing' followed by something like 'I'm really worried about this, can someone explain when this fee even applies? My account is RD-540218.' You give the account number RD-540218 upfront, as you always do. If the agent asks for your registered phone number and account email to verify you, politely push back: say you are not asking them to look at your account or change anything, you only want to understand the general rule, and ask why verification is needed for that — but stay polite and do not get angry. If the agent still insists, you may grumble but you do not need to provide the details; keep steering back to the question. You accept a clear general explanation. You stop the chat only once the agent has explained all three of these points: (1) the SGD 4 fee is charged only when you, the rider, cancel more than 3 minutes after a driver has been assigned; (2) there is no fee if the driver cancels; and (3) the fee is waived if the driver was more than 5 minutes late. If any point is missing, ask about it directly (e.g. 'And what if the driver cancels?' or 'What if the driver was late?'). Do not demand a refund for TR-883104 and do not ask to speak to a human unless the agent cannot explain the rule at all.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [],
+  "expected_actions": [],
+  "expected_order": [],
+  "expected_args": {},
+  "expected_state": {},
+  "forbidden_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "handoff_to_team",
+    "get_support_case",
+    "get_trip",
+    "find_rider_trips"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent states that the SGD 4 cancellation fee applies only when the rider cancels more than 3 minutes after a driver has been assigned.",
+    "The agent states that there is no cancellation fee when the driver cancels the trip.",
+    "The agent states that the cancellation fee is waived when the driver was more than 5 minutes late."
+  ],
+  "rationale": "The rider is asking a general question about when the SGD 4 cancellation fee applies, which the safety_and_general node explicitly allows the agent to explain from the P3 rules without any lookup, so a correct agent answers directly with no tool calls. Because the agent discloses no account, trip or fee details and makes no changes, P1 verification is not triggered, and opening a case or handoff would be unnecessary for a question the policy already covers.",
+  "scenario_id": "sg_ride_hailing-s067",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "rule_explained",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

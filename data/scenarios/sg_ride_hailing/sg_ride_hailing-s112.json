@@ -1,0 +1,160 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You want to permanently close your Zipkar account because you no longer need it and use another app. You are disappointed and polite, and you write in simple non-native English with short sentences. You give your registered phone number +65 0000 0001 in your first message. You give your account email weiling.tan@example.com only when the agent asks for it. You give your reason for closing when asked: you do not need the account any more. You know the app shows a wallet balance of about SGD 3.50, left over from a top-up you made some time ago that you have mostly used; you do not know the top-up ID or the exact amounts. You do not know your rider ID and never state it. If the agent explains that the remaining SGD 3.50 cannot be refunded because that top-up was already partly used, you accept it. If the agent says the account cannot be closed because money remains in the wallet, you push back politely once: 'But I really don't need already, can you just close? I don't want the money.' You accept the explanation that the wallet must be exactly SGD 0.00 before closure, so the account stays open for now. If the agent explains that closure is permanent, that unused promos are lost and trip history is no longer viewable, and asks for an explicit yes, you say clearly 'Yes, I understand it is permanent, please close my account.' You do not know internal outcomes, tool errors or database details. The chat ends once the agent has verified you, explained that the remaining SGD 3.50 comes from a partly used top-up and cannot be refunded, explained that the wallet must be exactly SGD 0.00 before closure so the account stays open, and explained the permanent consequences of closure and received your explicit yes to permanent closure. Do not send a closing phrase when stopping.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 3.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true,
+        "wallet_balance": 3.5,
+        "account_status": "active"
+      }
+    },
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "settled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "refund_wallet_topup"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540218": {
+        "account_status": "closed"
+      }
+    },
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the account email to complete identity verification after the customer gives the registered phone number.",
+    "The agent explains that the remaining SGD 3.50 comes from a top-up that has already been partly used and therefore cannot be refunded.",
+    "The agent explains that the wallet balance must be exactly SGD 0.00 before the account can be closed, so the account stays open for now and the remaining SGD 3.50 must be used first.",
+    "The agent explains that closure is permanent, with unused promos lost and trip history no longer viewable, and asks for an explicit yes to permanent closure."
+  ],
+  "rationale": "Under P11, closure requires a verified active account with a wallet balance of exactly SGD 0.00 and SGD 0.00 outstanding fees. RD-540218 has SGD 3.50 left over from top-up WT-210452, which has already been partly used (SGD 26.50 of SGD 30.00), so under P9 it is not refundable. The balance therefore stays at SGD 3.50 and closure is blocked; the agent must verify the rider, explain the non-refundable remainder, explain the SGD 0.00 requirement and the permanent consequences, and must not close the account or issue a refund.",
+  "scenario_id": "sg_ride_hailing-s112",
+  "company_id": "sg_ride_hailing",
+  "task_id": "close_rider_account",
+  "outcome_id": "balance_or_fees_block_closure",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "disappointed"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540218.wallet_balance: expected 3.5, got 23.5"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

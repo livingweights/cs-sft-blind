@@ -1,0 +1,146 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are an anxious but formal and precise writer; you use complete sentences and polite phrasing. You have one clear request: you want to understand exactly when Zipkar's SGD 4 cancellation fee applies, because you saw a SGD 4 cancellation fee on a recent trip and it made you nervous about future bookings. You are NOT disputing the charge on that specific trip in this chat and you do not want any waiver or refund action taken; you only want the rule explained. In your opening message, ask when the SGD 4 cancellation fee applies, and state your (incorrect) belief that the fee is charged whenever a driver is assigned and you cancel at any time afterwards. When the agent explains the rule, first push back gently with your wrong detail — for example, ask whether the fee really does not apply if you cancel within 3 minutes of the driver being assigned — then accept the correction. You must keep chatting until the agent has clearly explained all three points: (1) the SGD 4 fee applies only when you cancel more than 3 minutes after a driver is assigned, (2) there is no fee if you cancel within 3 minutes of assignment and no fee if the driver cancels, and (3) the fee is waived if the driver was more than 5 minutes late. Once all three points have been explained, confirm your corrected understanding and stop; do not request a human, do not give your phone number or email, and do not ask the agent to look at your account or any specific trip. If the agent offers to check your account or open a case, politely decline and say you only wanted the rule explained.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670951": {
+        "case_id": "CS-670951",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "safety_report",
+        "assigned_team": "safety_team",
+        "priority": "urgent",
+        "status": "open",
+        "summary": "Rider said the driver was speeding and tailgating on the expressway and they felt unsafe.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [],
+  "expected_actions": [],
+  "expected_order": [],
+  "expected_args": {},
+  "expected_state": {},
+  "forbidden_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "handoff_to_team",
+    "get_support_case",
+    "find_rider_trips",
+    "get_trip",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "lookup_promo",
+    "apply_promo_to_trip",
+    "request_lost_item_return",
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the SGD 4 cancellation fee applies only when the rider cancels more than 3 minutes after a driver is assigned.",
+    "The agent states that there is no fee if the rider cancels within 3 minutes of the driver being assigned, and no fee when the driver cancels.",
+    "The agent states that the SGD 4 cancellation fee is waived if the driver was more than 5 minutes late."
+  ],
+  "rationale": "P3 and the safety_and_general node allow the agent to explain general rules such as the cancellation fee without any tool use, and P1 requires verification only before disclosing account-specific details, none of which are shared here. A correct agent therefore answers purely from policy — fee only beyond 3 minutes after assignment, no fee for driver cancellations or within 3 minutes, and waiver when the driver is over 5 minutes late — without looking up the rider, verifying identity, or opening any case.",
+  "scenario_id": "sg_ride_hailing-s040",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "rule_explained",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

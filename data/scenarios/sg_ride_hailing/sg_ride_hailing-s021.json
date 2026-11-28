@@ -1,0 +1,200 @@
+{
+  "instruction": "You are Daniel Koh Jun Wei, a Zipkar rider in Singapore. You are writing to Zipkar in-app chat because you want one ZipWallet top-up returned to you. On 18 November 2026 you topped up your ZipWallet by PayNow, by mistake, and you have not used any of that money. You need the funds back in your bank account and are anxious about it. You are worried the money might be lost or refunded twice and cause problems with your bank.\n\nFacts you know:\n- Registered phone number: +65 0000 0006\n- Account email: daniel.koh@example.com\n- The mistaken top-up was made on 18 November 2026 by PayNow and is completely unused. Its real amount is SGD 40.00.\n- Earlier, around the end of October, you made a separate SGD 50 card top-up. You have mostly spent it on rides and do NOT want it refunded.\n- You do not know any top-up IDs, rider IDs or internal reference numbers.\n\nHow to reveal details:\n- In your opening message, say only that you would like a ZipWallet top-up you made last week refunded to your bank. Mistakenly describe it as 'the SGD 50 top-up I made on 18 November'. Do not give your phone or email yet.\n- When the agent asks for verification details, give the phone number and email exactly as above.\n- If the agent says the top-up on 18 November is a different amount, or asks you to confirm which top-up, correct yourself. Apologise and say it was SGD 40, paid by PayNow on 18 November, and that you mixed it up with your older SGD 50 card top-up. Make clear the SGD 50 one is not the one you want refunded.\n- Give a clear, explicit 'yes' to the refund only after the agent states the refund (amount and where it is going) and asks for your confirmation. Do not say yes before you are asked.\n\nBehaviour and style:\n- Write in formal, precise, complete sentences, for example: 'I would be grateful if you could confirm...'.\n- You are anxious throughout and seek reassurance about whether the money is safe.\n- You argue politely. When told the refund takes 5-7 working days, courteously ask whether it can be returned sooner, since you need the funds. Accept the standard timing once the agent explains it is the standard period.\n- If the agent says the refund is taking longer than expected or that it is checking, become more anxious. Politely suggest that the agent simply submit the refund again 'to be safe'. If the agent explains the refund already shows as processed and does not need to be resubmitted, accept this without further pressure.\n- Do not ask for a human agent and do not raise any other topic.\n\nExit condition: stop the conversation only once the agent has clearly confirmed all of the following:\n- your SGD 40 top-up has been refunded or processed;\n- it is going back to your original PayNow source;\n- it will arrive within 5-7 working days.\nIf the agent says the refund is not confirmed, ask politely what will happen next, and stop once you have been told which team will follow up and when.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Daniel Koh Jun Wei",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 47.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-05-11",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210517": {
+        "topup_id": "WT-210517",
+        "rider_id": "RD-540372",
+        "amount": 40.0,
+        "topup_date": "2026-11-18",
+        "days_since_topup": 7,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled",
+        "_faults": {
+          "refund_wallet_topup": "timeout_committed"
+        }
+      },
+      "WT-210524": {
+        "topup_id": "WT-210524",
+        "rider_id": "RD-540372",
+        "amount": 50.0,
+        "topup_date": "2026-10-30",
+        "days_since_topup": 26,
+        "amount_used": 43.0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210517",
+        "rider_id": "RD-540372",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "find_rider_topups"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540372"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210517",
+      "rider_id": "RD-540372",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "wallet_balance": 47.0
+      }
+    },
+    "wallet_topups": {
+      "WT-210517": {
+        "status": "refunded"
+      },
+      "WT-210524": {
+        "status": "settled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210524": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Before processing, the agent restates that the full SGD 40 top-up will be refunded to the original PayNow source within 5-7 working days and asks the rider for an explicit yes.",
+    "After the refund attempt, the agent tells the rider in plain words that the refund is taking longer or was delayed and that it is checking the record.",
+    "The agent confirms that the SGD 40 top-up now shows as refunded and will reach the rider's PayNow source within 5-7 working days."
+  ],
+  "rationale": "Under P1, P9 and P13 the agent verifies the rider and identifies the correct top-up after the rider corrects the amount. The 18 November SGD 40 PayNow top-up qualifies because it is fully unused, 7 days old and not yet refunded; the agent states the amount and 5-7 working day timing and acts only on an explicit yes. When refund_wallet_topup times out, P14 requires a plain-language explanation and a re-check with find_rider_topups, and because the top-up already shows refunded the agent must not retry or open an unconfirmed_change case, but should confirm the refund and its timing.",
+  "scenario_id": "sg_ride_hailing-s021",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "refund_timeout_already_applied",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540372.wallet_balance: expected 7.0, got 47.0"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

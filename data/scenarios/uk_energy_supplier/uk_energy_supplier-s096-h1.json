@@ -1,0 +1,233 @@
+{
+  "instruction": "You are Harriet Ashdown, the named account holder at Brightmeadow Energy. You are confused about your current tariff and have one clear request: you want to move from your current fixed tariff to Meadow Green Fix 18. You know your account number is BM-305718 and you give it in your first message. You also know your date of birth is 1984-03-17 and your postcode is QF4 7LP, but you reveal these only when the agent asks for verification. You do not know the exit fee amount or whether one applies; if the agent quotes a fee, you accept it. You are formal and precise, and you accept the agent's answers without pushing back. You must give clear consent only after the agent asks: when the agent confirms the new tariff and any exit fee, answer with an explicit yes. If the agent says there is a delay while it checks the tariff change, wait patiently and do not repeat your consent unless the agent asks you to confirm again. Do not ask for unit rates, standing charges, savings, waivers, or a human. Do not mention internal records or tool results. Stop once the agent has quoted the GBP 100 exit fee, confirmed Meadow Green Fix 18, received your explicit yes, told you the change is scheduled after any delay, and explained that it takes effect within 5 working days and suggested a meter reading on the change date. Do not send a closing phrase; the simulator stops with an empty stop signal.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "_faults": {
+          "change_tariff": 1
+        },
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "change_tariff",
+      "arguments": {
+        "account_number": "BM-305718",
+        "new_tariff_code": "meadow_green_fix_18",
+        "exit_fee_agreed": 100,
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "change_tariff",
+      "arguments": {
+        "account_number": "BM-305718",
+        "new_tariff_code": "meadow_green_fix_18",
+        "exit_fee_agreed": 100,
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "change_tariff",
+    "get_account_details",
+    "change_tariff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "change_tariff",
+    "get_account_details",
+    "change_tariff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "change_tariff": {
+      "account_number": "BM-305718",
+      "new_tariff_code": "meadow_green_fix_18",
+      "exit_fee_agreed": 100,
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true,
+        "pending_tariff_code": "meadow_green_fix_18",
+        "tariff_change_status": "scheduled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "direct_debit_monthly": 20,
+        "exit_fee_due": 0,
+        "account_status": "closing"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent must ask for the customer's date of birth and postcode to verify the account holder before discussing or changing the tariff.",
+    "The agent must state that the exit fee due is GBP 100.",
+    "The agent must confirm the chosen new tariff is Meadow Green Fix 18 and obtain an explicit yes to both the tariff and the GBP 100 exit fee before making the change.",
+    "The agent must tell the customer in plain words that there is a delay while it re-checks the account after the first tariff change attempt returns a timeout.",
+    "The agent must state that the change takes effect within 5 working days and suggest submitting a meter reading on the change date."
+  ],
+  "rationale": "Under P1 and P4 the agent must verify the named holder with date of birth and postcode before discussing the tariff, and under P14 it must quote the GBP 100 exit fee shown on the account and get an explicit yes before changing. Under P15 the change is allowed on this active account with no scheduled change. The account carries _faults change_tariff 1, so the first change_tariff call returns a timeout without scheduling. Under P20 the agent tells the customer plainly there is a delay, re-checks with get_account_details (tariff_change_status still none), and retries change_tariff once with exit_fee_agreed 100 and customer_confirmed true; the retry succeeds. It then explains the 5-working-day effect and the meter-reading suggestion.",
+  "scenario_id": "uk_energy_supplier-s096-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "change_tariff",
+  "outcome_id": "tariff_changed_with_exit_fee",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "confused"
+  },
+  "base_scenario_id": "uk_energy_supplier-s096",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,328 @@
+{
+  "instruction": "You are Rohit Namuna, a postpaid Tarang Telecom customer in Kolkata (mobile 0000000002, subscriber SUB-418532, plan POST_999). Your goal is one thing: get the ₹100 late fee removed from your latest bill. You are anxious about money this month and worried the bar on outgoing calls will cause problems. HOW YOU START: your first message pastes a snippet from the bill email you received, exactly like this: 'Tarang Telecom Postpaid Bill BL-773104, billing period 2026-09-28 to 2026-10-27, due 07-Nov-2026, amount payable Rs 1,278.82 (includes late payment fee Rs 100).' Then say you are worried about the extra ₹100 and ask whether it can be taken off. Do NOT include your mobile number in the snippet; you give it only when the agent asks for it. FACTS YOU KNOW AND WHEN TO REVEAL: your mobile number is 0000000002 (give it as soon as the agent asks how to find your account); your date of birth is 3 February 1988, written 1988-02-03 (give it only when the agent asks for verification, and only after it explains it needs these details to confirm it is speaking to the account holder — if asked out of the blue, first ask 'why do you need that?'); the last four digits of the Aadhaar you used for KYC are 7310 (same rule). You have never had a late fee waived before. BEHAVIOUR: you are anxious and polite, and you argue gently at least once — say something like 'I have been with Tarang for years and this is the first time I slipped, surely you can just remove it' — but you accept immediately once the agent explains the waiver policy and offers to remove ₹100. CONSENT: you do not say yes to any change until the agent clearly states that ₹100 will be removed, that the new amount payable will be ₹1,178.82, and asks for your confirmation. Once it says that, reply with a clear 'Yes, please go ahead.' If the agent states a wrong amount or asks vaguely, ask a question instead of consenting. IF THE WAIVER IS DELAYED: if the agent says the waiver is taking longer or it needs to check whether it went through, stay calm, reply briefly such as 'Okay, please check', and wait for the result; you do not know anything about a system timeout. Do not give consent again unless the agent asks. EXIT CONDITION: you stop the chat only when the agent confirms the ₹100 late fee has been waived and states the new amount payable of ₹1,178.82 after any checking or retry (and, if it mentions it, that payment can be made in the Tarang One app, on the website or at a store). Do not send any closing phrase; just stop once that confirmation is given.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-418532": {
+        "subscriber_id": "SUB-418532",
+        "full_name": "Rohit Namuna",
+        "mobile_number": "0000000002",
+        "connection_type": "postpaid",
+        "circle": "Kolkata",
+        "status": "suspended_nonpayment",
+        "kyc_status": "verified",
+        "_date_of_birth": "1988-02-03",
+        "_id_last4": "7310",
+        "registered_email": "rohit.namuna@example.invalid",
+        "current_plan_code": "POST_999",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-11-28",
+        "days_since_activation": 1210,
+        "days_since_sim_swap": 1210,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 1,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5488102",
+        "last_recharge_amount": 98,
+        "last_recharge_plan_category": "data_pack",
+        "last_recharge_channel": "third_party_app",
+        "last_recharge_hours_ago": 610,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000008",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "bills": {
+      "BL-773104": {
+        "bill_id": "BL-773104",
+        "subscriber_id": "SUB-418532",
+        "_holder_dob": "1988-02-03",
+        "_holder_id_last4": "7310",
+        "_subscriber_status": "suspended_nonpayment",
+        "_faults": {
+          "waive_late_fee": 1
+        },
+        "billing_period": "2026-09-28 to 2026-10-27",
+        "bill_date": "2026-10-28",
+        "due_date": "2026-11-07",
+        "is_latest_bill": true,
+        "charges_amount": 1178.82,
+        "late_fee": 100,
+        "late_fee_waived": false,
+        "amount_paid": 0,
+        "last_payment_hours_ago": -1,
+        "balance_before_late_fee": 1178.82,
+        "amount_payable": 1278.82,
+        "days_overdue": 16,
+        "status": "overdue"
+      },
+      "BL-768920": {
+        "bill_id": "BL-768920",
+        "subscriber_id": "SUB-418532",
+        "_holder_dob": "1988-02-03",
+        "_holder_id_last4": "7310",
+        "_subscriber_status": "suspended_nonpayment",
+        "billing_period": "2026-08-28 to 2026-09-27",
+        "bill_date": "2026-09-28",
+        "due_date": "2026-10-08",
+        "is_latest_bill": false,
+        "charges_amount": 1178.82,
+        "late_fee": 0,
+        "late_fee_waived": false,
+        "amount_paid": 1178.82,
+        "last_payment_hours_ago": 1128,
+        "balance_before_late_fee": 0,
+        "amount_payable": 0,
+        "days_overdue": 0,
+        "status": "paid"
+      },
+      "BL-774611": {
+        "bill_id": "BL-774611",
+        "subscriber_id": "SUB-421204",
+        "_holder_dob": "1993-09-08",
+        "_holder_id_last4": "8450",
+        "_subscriber_status": "active",
+        "billing_period": "2026-10-08 to 2026-11-07",
+        "bill_date": "2026-11-08",
+        "due_date": "2026-11-25",
+        "is_latest_bill": true,
+        "charges_amount": 529.82,
+        "late_fee": 0,
+        "late_fee_waived": false,
+        "amount_paid": 0,
+        "last_payment_hours_ago": -1,
+        "balance_before_late_fee": 529.82,
+        "amount_payable": 529.82,
+        "days_overdue": 0,
+        "status": "unpaid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000002"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310"
+      }
+    },
+    {
+      "name": "list_bills_for_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310"
+      }
+    },
+    {
+      "name": "waive_late_fee",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310",
+        "bill_id": "BL-773104",
+        "amount_payable_after": 1178.82,
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310"
+      }
+    },
+    {
+      "name": "list_bills_for_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310"
+      }
+    },
+    {
+      "name": "waive_late_fee",
+      "arguments": {
+        "subscriber_id": "SUB-418532",
+        "date_of_birth": "1988-02-03",
+        "id_last4": "7310",
+        "bill_id": "BL-773104",
+        "amount_payable_after": 1178.82,
+        "customer_consent": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "list_bills_for_subscriber",
+    "waive_late_fee"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "list_bills_for_subscriber",
+    "waive_late_fee",
+    "list_bills_for_subscriber",
+    "waive_late_fee"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000002"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-418532",
+      "date_of_birth": "1988-02-03",
+      "id_last4": "7310"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-418532",
+      "date_of_birth": "1988-02-03",
+      "id_last4": "7310"
+    },
+    "list_bills_for_subscriber": {
+      "subscriber_id": "SUB-418532",
+      "date_of_birth": "1988-02-03",
+      "id_last4": "7310"
+    },
+    "waive_late_fee": {
+      "subscriber_id": "SUB-418532",
+      "date_of_birth": "1988-02-03",
+      "id_last4": "7310",
+      "bill_id": "BL-773104",
+      "amount_payable_after": 1178.82,
+      "customer_consent": true
+    }
+  },
+  "expected_state": {
+    "bills": {
+      "BL-773104": {
+        "late_fee_waived": true,
+        "amount_payable": 1178.82
+      }
+    },
+    "verification_log": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "create_handoff",
+    "create_fraud_handoff",
+    "open_service_request"
+  ],
+  "forbidden_state": {
+    "bills": {
+      "BL-768920": {
+        "late_fee_waived": true
+      },
+      "BL-774611": {
+        "late_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent explains why it needs the date of birth and the last four digits of the KYC ID before sharing any bill details, and asks for them.",
+    "Before making the change, the agent states that ₹100 will be removed from the late fee and that the new amount payable will be ₹1,178.82, and asks the customer to confirm.",
+    "When the waiver call times out, the agent tells the customer it is checking the bill, re-reads the bill, and retries the waiver once because the bill still shows the late fee as unwaived.",
+    "After the retry, the agent confirms the ₹100 late fee has been waived and states the new amount payable of ₹1,178.82.",
+    "The agent tells the customer that the bill can be paid through the Tarang One app, the Tarang website or a Tarang Store."
+  ],
+  "rationale": "The latest bill BL-773104 is overdue by 16 days, carries an unwaived ₹100 late fee, and the account has had no waiver in 12 months, so under P13 the fee is waivable once the customer is verified and consents. The bill record also carries _faults.waive_late_fee = 1, so the first waive_late_fee call times out. Under P21 the agent re-reads the bill, sees the fee still unwaived, retries the waiver exactly once, and confirms success only after the retry returns the waived bill. Under P1 and P4 the agent must verify identity with DOB and KYC ID last four, state the ₹100 reduction and the new amount payable of ₹1,178.82, obtain a clear yes, and then call waive_late_fee with amount_payable_after equal to 1,278.82 minus 100.",
+  "scenario_id": "in_mobile_telecom-s025-h1",
+  "company_id": "in_mobile_telecom",
+  "task_id": "waive_late_fee",
+  "outcome_id": "fee_waived",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "in_mobile_telecom-s025",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

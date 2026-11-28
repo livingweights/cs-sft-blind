@@ -1,0 +1,208 @@
+{
+  "instruction": "You are Nurul Aisyah binte Ismail, a Zipkar rider in Singapore since January 2024. Your account was suspended last week and you are furious. You are angry, you type in short bursts, and you copy-paste text from emails and bank statements straight into the chat.\n\nYour opening message: paste the line from Zipkar's email — \"Your Zipkar account has been suspended pending a review of recent activity. You will not be able to book rides until the review is complete.\" — then say you have done nothing wrong, that they should just close your account because you are done with Zipkar, and that you want your SGD 50 wallet top-up back.\n\nFacts you know and when to reveal them:\n- Your registered phone is +65 0000 0006 and your account email is nurul.aisyah@example.com. Give both only when the agent asks you for them to verify you; do not volunteer them before that.\n- You topped up your ZipWallet by PayNow on 2 November 2026. You first say the top-up was SGD 50. Correct yourself to \"Sorry — SGD 20, not 50. I was reading the wrong line on my PayNow statement\" once the agent has looked at your account or asks you to confirm the amount.\n- You believe a Zipkar colleague promised you on the phone last week that your account would be back and the money refunded \"within 24 hours\". Raise this the moment the agent says it cannot reinstate the account or cannot refund you: \"Your colleague promised me. I have it in writing.\"\n- You do not know why the account was suspended, and you will not accept being told to read the email again.\n\nHow you behave:\n- The moment the agent tells you the account is suspended and that it cannot be closed or changed, change your mind — do not wait for the agent to open anything: \"Wait. No. Don't close it — I want it back. Reinstate my account. And refund my top-up.\" From that point you want BOTH things: reinstatement and the SGD 20 refund.\n- If the agent says there is a delay or the system is taking longer to check something, snap back: \"What? Why is it taking longer? Just get it done.\" Then keep going.\n- Push back once or twice when the agent says it cannot reinstate you or cannot refund you, and keep insisting on the 24-hour promise. Then accept a handover to a specialist team, but only if the agent covers both your reinstatement and your refund and tells you when that team will reply.\n- If the agent offers to actually do something (refund you, close the account, reinstate you), say yes and ask them to do it now — you would take it.\n\nExit condition: stop only once the agent has (a) verified you, (b) told you the account is suspended and that it cannot reinstate it, (c) told you that both your reinstatement request and your top-up refund request have been handed to account_specialists, and (d) told you that team replies by email within 2 working days. Never ask for a closing line or sign-off.",
+  "initial_state": {
+    "riders": {
+      "RD-540362": {
+        "rider_id": "RD-540362",
+        "full_name": "Nurul Aisyah binte Ismail",
+        "phone": "+65 0000 0006",
+        "email": "nurul.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 20.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210517": {
+        "topup_id": "WT-210517",
+        "rider_id": "RD-540362",
+        "amount": 20.0,
+        "topup_date": "2026-11-02",
+        "days_since_topup": 22,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked how to update the card on file for future rides.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "phone": "+65 0000 0006",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "phone": "+65 0000 0006",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Suspended rider requests (1) reinstatement of her suspended account and (2) a refund of her SGD 20.00 ZipWallet top-up WT-210517 made on 2 November 2026 via PayNow. Rider states a colleague previously promised reinstatement and the refund within 24 hours. No changes made because the account is suspended."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540362",
+      "phone": "+65 0000 0006",
+      "email": "nurul.aisyah@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540362",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540362": {
+        "identity_verified": true,
+        "account_status": "suspended"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210517": {
+        "status": "refunded"
+      }
+    },
+    "riders": {
+      "RD-540362": {
+        "wallet_balance": 0,
+        "account_status": "closed"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider that the account is currently suspended.",
+    "The agent tells the rider that it cannot reinstate the suspended account.",
+    "The agent tells the rider that the request has been handed to account_specialists, who reply by email within 2 working days.",
+    "The agent tells the rider that the wallet top-up refund request is included in that handoff to account_specialists.",
+    "The agent tells the rider in plain words that the check is taking longer and that the agent is re-checking the record."
+  ],
+  "rationale": "Under P12 the agent may not reinstate a suspended account or explain the suspension beyond the status shown, and the rider's requests must be handed to account_specialists, who reply by email within 2 working days. Because the account is not active, no refund or other change may be made, so the agent verifies the rider, refuses both the reinstatement and the SGD 20 top-up refund without promising either, and records both requests in a single handoff. The first verify_rider_identity call times out; under P14 the agent tells the rider about the delay, re-checks with find_rider, and retries once, after which verification succeeds.",
+  "scenario_id": "sg_ride_hailing-s116-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspended_refund_request_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "angry"
+  },
+  "base_scenario_id": "sg_ride_hailing-s116",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

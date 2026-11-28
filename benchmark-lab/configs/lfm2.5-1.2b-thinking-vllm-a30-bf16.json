@@ -1,0 +1,18 @@
+{
+  "model": "LiquidAI/LFM2.5-1.2B-Thinking",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "timeout": 600,
+  "mode": "fc",
+  "checkpoint_revision": "fa4681e33c27d2861d1eacc9d29ccb68840344a0",
+  "quantization": "bf16 (unquantized safetensors)",
+  "parameters": "1.2B",
+  "hardware": "JarvisLabs A30 24GB container, IN2",
+  "server": "vllm==0.34.0, Python 3.12",
+  "server_args": "--revision fa4681e33c27d2861d1eacc9d29ccb68840344a0 --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser lfm2 --max-model-len 65536 --gpu-memory-utilization 0.85 --dtype bfloat16 --seed 0",
+  "tool_parser": "lfm2",
+  "chat_template": "model's bundled chat_template.jinja",
+  "thinking": "on (Thinking checkpoint)",
+  "notes": "Matched context and response caps, temperature, hardware and vLLM version for the tau3 text comparison. LFM2.5 uses its native tool-call parser."
+}

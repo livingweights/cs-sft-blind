@@ -1,0 +1,66 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/ie_saas/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Ledgerloom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add verification and role checks to `reissue_invoice_with_vat` (or replace it with a workspace-scoped re-issue tool): only a verified owner or billing admin may re-issue, the `vat_number` used must equal the workspace's current `vat_number` after it has been updated, and the VAT rate/amount must be recalculated for the correct treatment (including 0% EU reverse charge) rather than only stamping the number on the invoice.",
+        "Add category-specific role checks to `open_support_case` (or split it into dedicated tools): `data_export` must be owner-only; `invoice_query` should be owner or billing admin; `technical_fault` may be any verified role; and `priority_fee_accepted` must only be true when `export_speed=priority`.",
+        "Add a full-format param check to `update_vat_number.vat_number`: it must start with the supplied `vat_country_prefix`, use only letters/digits after the prefix, be 2–12 characters after the prefix, and Irish numbers must match `IE[0-9]{7}[A-Z]{1,2}`; reject spaces, punctuation and GB/non-EU numbers.",
+        "Change `verify_billing_contact` so it does not accept a caller-chosen `contact_role`; derive `verified_role` from an active `workspace_users` record (or add an equivalent check) and reject deactivated users.",
+        "Add one concise verification sentence to `billing_invoices_vat`, `seats_and_plans`, `cancellation_refunds`, `data_and_ownership` and `general_support`: only an active workspace user can be verified; never read out the billing email, invoice numbers or other users' emails; after two failed attempts stop and refer to the owner or billing admin without saying which detail failed.",
+        "Make `open_support_case.export_speed` and `priority_fee_accepted` optional/defaulted for non-export categories, or explicitly state in every node that opens `invoice_query`, `unconfirmed_change`, `technical_fault` or `general` cases that it must pass `export_speed=not_applicable` and `priority_fee_accepted=false`.",
+        "Add active owner users for WS-517204 and WS-730488, or change HO-70398 and CS-55031 to reference the existing billing admin; currently owner-only workflows for those workspaces cannot be completed and the summaries name owners who are not in `workspace_users`.",
+        "In `account_verification`, expand the ownership-transfer sentence to include P15 fully: a verified owner or billing admin may request it, an unverified request is still handed over, no approval is promised, and Account Ownership replies to the billing email within 2 working days."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Ledgerloom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make verification per-interaction: write tools currently authorize on the persistent workspace verified/verified_email fields, so an owner's verification in one conversation can authorize a different user or a later conversation without re-verification. Require the acting login email and the verification factors on each write/mutation call (or otherwise scope verification to the current interaction) and check them in that call; do not rely on a reusable workspace flag.",
+        "Replace update_vat_number's ineffective `gt` VAT check with enforceable format checks: the number must start with the selected EU prefix, have 2-12 letters/digits after it, contain no spaces or punctuation, and match the Irish IE[0-9]{7}[A-Z]{1,2} pattern; reject GB/non-EU prefixes.",
+        "Add verification/role checks to read tools: get_workspace returns amounts, VAT, refund eligibility and reissue state without a verified check, and get_invoice returns invoice details without a verified check or workspace_id parameter. Add a verified check to get_workspace (or split a minimal status lookup from the sensitive billing lookup) and add a workspace_id parameter to get_invoice checked against the invoice's workspace_id so an agent cannot read another workspace's invoice.",
+        "Make the two-failed-attempt verification rule runnable: with earlier tool results not visible in later turns and no session tracking, the agent cannot count failures across messages. Change it to stop and refer after a failed verification attempt (or otherwise remove the cross-turn attempt count) so the rule matches the runtime.",
+        "Allow unverified data-protection handoffs without a workspace ID: create_handoff requires workspace_id, so an individual asking about their own personal data or reporting suspected unauthorised access cannot be handed over if they do not know the workspace ID. Make workspace_id optional for data_protection handoffs or provide a general handoff path without adding a new tool.",
+        "Fix general_support timeout escalation: it says to hand over to Billing Operations if open_support_case is unconfirmed, even for technical faults. Hand technical_fault timeouts to Technical Support and billing/general timeouts to the appropriate team instead.",
+        "Make general_support's routing description distinct: 'anything else' overlaps every specialist node and can route seat/VAT/cancellation/refund/export/deletion/ownership requests to a node that cannot perform them. Exclude those specialist billing/account workflows from the description and instructions so the router sends them to the correct node.",
+        "Restate the full timeout rule in data_and_ownership: its timeout paragraph says not to retry cases/handoffs blindly but omits the required plain-language delay notice while re-checking the record and the 'retry at most once if not applied' rule. Add that rule for export writes, and for handoffs/cases state that they are not retried when status cannot be checked.",
+        "Make reissue_invoice_with_vat update or return the recalculated invoice: it currently updates only workspace fields, so get_invoice still shows the original VAT and amounts and the agent cannot confirm the new total. Update the invoice record or return the recalculated VAT and total.",
+        "Enforce the 60-day post-cancellation export window: request_standard_export and request_priority_export do not check workspace status or cancellation date, so they can log exports after the window. Add a cancellation/export deadline field and a check that the workspace is active/past_due/suspended/cancellation_scheduled or still within 60 days of cancellation."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Ledgerloom",
+      "format_errors": 1,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: node 'general_support' description must be at most 160 characters, has 213"
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Ledgerloom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Shorten the billing_invoices_vat node instructions to 3,200 characters or fewer; the current text exceeds the hard limit. Prefer moving VAT/reissue calculation details into tool checks rather than adding more prose.",
+        "Add an active-user check to get_invoice and reissue_invoice_with_vat: require login_email to be in the invoice record's active_user_emails as well as billing_role_emails, so a deactivated billing admin cannot pass verification.",
+        "Make reissue_invoice_with_vat verify that the supplied vat_number equals the workspace's current saved vat_number (for example via a workspace-linked field or parent check), so an invoice cannot be reissued with an arbitrary VAT number.",
+        "Make reissue_invoice_with_vat compute or validate recalculated_vat_eur and recalculated_total_eur from amount_ex_vat_eur and vat_rate_percent; do not accept arbitrary non-negative values.",
+        "Make refund_first_payment set export_window_open true and an export_deadline 60 days after the refund (or make the export tools compute that deadline from the cancellation date), so the post-refund 60-day export window is enforced.",
+        "Remove ownership-transfer handling from one of account_verification or data_and_ownership and keep it in a single node; update the other node's description and instructions so routing is unambiguous.",
+        "Restrict get_workspace_status so members receive only plan name and workspace status: remove billing_cycle and current_term_end from its returns or gate those fields to billing roles, aligning the tool with P3."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

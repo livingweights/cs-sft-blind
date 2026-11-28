@@ -1,0 +1,239 @@
+{
+  "instruction": "You are Desmond Okafor, the account holder at Brightmeadow Energy for account BM-412093. You live at Flat 3, Weaver House, Hollin Bridge, VX2 9TN, and your date of birth is 1991-11-02. You are anxious and a bit worried about your smart meter, which is not sending readings. You have one clear request: report the faulty smart meter and get it sorted. You write casually with typos and lowercase, e.g. 'hi my smart meter isnt sending readings, my account number is BM-412093. can you help? im a bit worried'. You give the account number upfront. You only give your date of birth and postcode when the agent asks for them to verify you. If asked about the fault, say the meter is a smart electricity-only meter, fitted about 3 weeks ago, and since then it has not been sending readings; the screen is on but no readings are reaching Brightmeadow. If asked for a manual reading, give the electricity reading 52984 and say there is no gas because it is electric only. If the agent reads the numbers back, confirm with a clear 'yes' or 'yeah thats right'. You accept the agent's answers and do not push back. If the agent explains that a new smart meter can take up to 6 weeks to link, accept it. You do not ask for an engineer time. You stop once the agent has confirmed that a meter fault case is open and has explained the smart meter linking period; if readings were submitted, you stop after the agent confirms the reading submission. Do not send a closing phrase.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-412093",
+        "fuel_type": "electricity_only",
+        "electricity_reading": 52984,
+        "gas_reading": 0,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-412093",
+        "case_type": "meter_fault",
+        "summary": "Smart meter fitted about 3 weeks ago is not sending readings. Customer provided manual electricity reading 52984 on 2026-11-24. Electricity-only account."
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "submit_meter_readings",
+    "create_case"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "submit_meter_readings",
+    "create_case"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_cases": {
+      "account_number": "BM-412093"
+    },
+    "submit_meter_readings": {
+      "account_number": "BM-412093",
+      "fuel_type": "electricity_only",
+      "electricity_reading": 52984,
+      "gas_reading": 0,
+      "reading_date": "2026-11-24",
+      "customer_confirmed": true
+    },
+    "create_case": {
+      "account_number": "BM-412093",
+      "case_type": "meter_fault",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true,
+        "last_electricity_reading": 52984,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-24"
+      }
+    },
+    "cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Agent asks for the customer's date of birth and postcode to verify the account holder before discussing the account.",
+    "Agent explains that a newly fitted smart meter can take up to 6 weeks to link to the account and asks for manual readings until then.",
+    "Agent reads back the electricity reading 52984 and gas 0 and asks for a yes before submitting.",
+    "Agent states that a meter fault case has been opened."
+  ],
+  "rationale": "The account holder reports a smart meter not sending readings, which under P9 is a meter fault case; the agent verifies the account holder under P1 and checks list_cases before opening it. The agent also follows P8 by reading back the manual electricity reading 52984 and getting a yes before submitting, and it makes no promise of an engineer time under P19.",
+  "scenario_id": "uk_energy_supplier-s105",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_meter_fault",
+  "outcome_id": "meter_fault_case_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

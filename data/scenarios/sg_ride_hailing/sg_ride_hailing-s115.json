@@ -1,0 +1,234 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider in Singapore. You are anxious and type casually with typos and little punctuation. Your one goal is to get promo code ZP-AIRPT8 added to your upcoming scheduled ZipComfort booking TR-883190 from Sengkang to Jurong East on Saturday 28 November 2026. You believe the code gives SGD 8 off and is valid because the email says it expires on 31 January 2027; you do not know it is paused. In your first message, give your registered phone number +65 0000 0004 and say you want to use ZP-AIRPT8 on your ZipComfort booking this Sat 28 Nov to Jurong East, and ask 'can apply for me? yes please'. Give your account email jonathan.lim@example.com only when the agent asks for it. If the agent asks which booking, say the ZipComfort to Jurong East on 28 Nov, and give TR-883190 if asked. If the agent says the promo is paused or cannot be applied, push back once: say the email says valid until Jan 2027 and ask if they can just reactivate it or give you a new code or credit as an exception. Do not claim to be staff, do not send screenshots, and do not ask for a human. Accept the explanation once the agent clearly tells you the promo is paused, cannot be applied to the booking, cannot be extended or reactivated, no new code or goodwill credit can be issued, and no change was made to the booking. You stop engaging once those points are explained.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883190": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipComfort",
+        "status": "scheduled",
+        "pickup_date": "2026-11-28",
+        "pickup_area": "Sengkang",
+        "dropoff_area": "Jurong East",
+        "payment_method": "zipwallet",
+        "quoted_fare": 27.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 26.0,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 0,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "promos": {
+      "ZP-AIRPT8": {
+        "promo_code": "ZP-AIRPT8",
+        "description": "SGD 8 discount on an eligible scheduled Zipkar booking. Temporarily on hold.",
+        "discount_amount": 8.0,
+        "expiry_date": "2027-01-31",
+        "status": "paused"
+      },
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "lookup_promo",
+      "arguments": {
+        "promo_code": "ZP-AIRPT8"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "lookup_promo"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "lookup_promo"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "find_rider_trips": {
+      "rider_id": "RD-540310"
+    },
+    "lookup_promo": {
+      "promo_code": "ZP-AIRPT8"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "apply_promo_to_trip"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883190": {
+        "promo_code": "ZP-AIRPT8",
+        "promo_discount": 8.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider that promo ZP-AIRPT8 is paused (not active) according to the promo record.",
+    "The agent explains that a paused promo cannot be applied to the scheduled booking.",
+    "The agent states that the promo cannot be extended or reactivated and that no new code or goodwill credit can be issued.",
+    "The agent confirms that no promo was applied and the scheduled booking remains unchanged."
+  ],
+  "rationale": "Under P10, the promo's status comes from the promo record, and a paused promo cannot be applied, extended or reactivated. The agent must not apply it or issue any new code or credit, so the booking stays unchanged and the rider is told why.",
+  "scenario_id": "sg_ride_hailing-s115",
+  "company_id": "sg_ride_hailing",
+  "task_id": "apply_promo_code",
+  "outcome_id": "promo_expired_or_paused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "forbidden_state: trips.TR-883190.promo_code: must NOT equal '', but it does",
+      "forbidden_state: trips.TR-883190.promo_discount: must NOT equal 0, but it does"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

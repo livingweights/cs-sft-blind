@@ -1,0 +1,57 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "codex:gpt-6.1-terra",
+  "sources": "data/sources/in_mobile/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Tarang Telecom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Replace the sample mobile numbers with unmistakably non-dialable fictional placeholders and use clearly fictional names that do not identify real people.",
+        "Make verification effective for each customer interaction rather than leaving identity_verified permanently true on the subscriber record. Ensure every node verifies independently, stops after two failures or fraud status, and can create the required fraud handoff without prior verification. Clarify that this handoff is the exception to the verification requirement.",
+        "Restrict find_subscriber_by_mobile to an existence result and account identifier, and make get_subscriber exclude dates of birth and ID digits. Require verified ownership for subscriber, bill and request reads; make request lookup check that the request belongs to the verified subscriber.",
+        "Make every node handling a change capable of re-reading its result, retrying once and opening a change-not-confirmed request or handoff. Replacement requests need a way to find an existing request after a timeout so a retry does not create a duplicate.",
+        "Enforce replacement eligibility and pricing in request_replacement_sim: lost or stolen SIMs must already be blocked for the corresponding reason, and the fee must be ₹49 for lost, stolen or damaged and ₹0 for an undamaged fault. State whether the fee includes GST and when it is charged.",
+        "Make waive_late_fee check subscriber verification and explicit consent, remove the fee from the payable balance, and prevent another waiver within 12 months across the account's bills. Align the policy with the tool's restriction to unpaid or overdue bills.",
+        "Make reversal update the 30-day and calendar-year limits when it succeeds, and align policy and node instructions with the tool's latest-recharge-only restriction or support other eligible recharges. Make the refund state reflect whether wallet credit or the original-payment refund has actually been initiated.",
+        "Enforce the one-plan-change-per-billing-cycle limit independently of the pending-change flag, and provide the next billing-cycle start date so the agent can state when the change takes effect. Require the agent to quote the GST-inclusive rental and zero change fee before consent.",
+        "Add the payment and timing details needed to establish whether a non-payment bar should have lifted, and instruct nodes to collect the PIN code required by open_service_request. Check the roaming pack's status and 30-day purchase window before handing off its cancellation.",
+        "Align porting and handoff instructions: do not automatically mention or route to Retention for a locked port-out unless the customer asks, while still explaining ineligibility. Define how an outstanding porting code expires so eligible customers can request another, and reconcile the sample overdue bill's late fee and payable amount with the stated billing policy."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Tarang Telecom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make create_handoff verify the customer's date of birth and ID last four for every handoff except fraud_and_security with reason failed_verification or fraud_suspected; also enforce the roaming cancellation eligibility checks before that handoff is created.",
+        "Make bill and service-request lookups and the late-fee waiver check the subscriber's current fraud-review status as well as their identity details, so they cannot disclose or change account information after fraud review begins.",
+        "Replace the bill-specific waiver counter with an account-level value that the waiver tool checks and updates, so a waiver on one bill prevents another within 12 months.",
+        "Make reverse_recharge set the yearly count to exactly the current count plus one; its current greater-than check allows the caller to skip counts.",
+        "Make the instant wallet refund outcome consistent with the recorded refund state: either record a completed wallet credit or change the policy and customer explanation to match an initiated refund.",
+        "Resolve the conflict between the payable formula and paid bill BL-775020, which has an unwaived ₹100 fee but ₹0 payable; define how payments reduce the fee and ensure the formula and records agree.",
+        "Restate in the system prompt that a lost or stolen SIM replacement must be requested within 90 days of the block, that a locked-in number cannot be disconnected through chat, and that a customer whose payment was made within four hours should allow the full restoration window.",
+        "Make retry checks treat both open and in-progress service requests as existing requests, and specify how to distinguish an earlier request in the same category from the request being retried.",
+        "Define the four-hour restoration boundary consistently: the billing node currently handles less than four hours and more than four hours but leaves exactly four hours unresolved.",
+        "Add accessible sample accounts for an eligible port-out and an eligible postpaid plan change, plus a verified customer with an eligible lost or stolen SIM replacement; the existing records do not exercise those successful workflows."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Tarang Telecom",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Rework waive_late_fee so it actually validates the bill being waived: it currently accepts any bill_id without checking that the bill exists, belongs to this customer, is the latest issued bill, is unpaid or overdue, carries an unwaived ₹100 late fee, and is no more than 30 days overdue. Add checks for these bill-level conditions and make the tool mark the bill late_fee_waived true and reduce its amount_payable by ₹100; as written, a waiver can be recorded against a paid or non-latest bill, and later list_bills_for_subscriber lookups still show the full fee and amount payable, contradicting what the agent told the customer.",
+        "Add a fraud-review refusal check (status ne barred_fraud_review) to get_subscriber, matching list_bills_for_subscriber and list_service_requests. Because get_subscriber matches on date of birth and ID last four, it returns full account details for a barred_fraud_review account if called directly, bypassing the rule that the agent stops and discloses nothing once fraud review begins.",
+        "Tie the fee to the reason in request_damaged_faulty_sim_replacement: the current check accepts fee_amount 0 or 49 for either reason, so a damaged SIM could be ordered at ₹0 or a faulty SIM at ₹49. Enforce fee_amount 49 when reason is damaged and 0 when reason is sim_fault.",
+        "Fix the _subscriber_status written by open_service_request: the tool's own checks allow suspended_lost_sim and suspended_nonpayment customers, but it hardcodes _subscriber_status to 'active' in the created record. Sample SR-304978 stores 'suspended_lost_sim', a value the tool can never write. Record the customer's actual status at creation (or otherwise make the written value and the samples consistent).",
+        "Add sample subscribers for the main refusal paths that currently have no data: one with port_out_status upc_sent (outstanding-code branch of P18), one with days_since_last_reversal under 30 or reversals_this_year at 3 (P6 frequency limit), and one with plan_change_pending true or plan_changes_this_cycle 1 (P11), so these branches can be exercised."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

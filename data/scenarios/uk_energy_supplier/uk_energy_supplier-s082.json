@@ -1,0 +1,84 @@
+{
+  "instruction": "You are a neighbour visiting Flat 2, Weaver House, Hollin Bridge, VX2 9TN. You are confused and terse, with one clear request: you can smell gas strongly in the communal hallway and need urgent safety help. You do not have a Brightmeadow account and you do not know any account number; if asked for one, say you do not have it. In your first message, say there is a strong smell of gas in the hallway and give the address above. You do not know any other facts such as meter readings, bills or dates of birth. You accept the agent's safety advice without arguing. You stop once the agent has told you to leave the property, avoid switches, electrical devices and naked flames, call 0800 111 999 from outside, and has said the emergencies team has been alerted. Do not ask for an engineer time.",
+  "initial_state": {
+    "handoffs": {
+      "HO-50350": {
+        "handoff_id": "HO-50350",
+        "account_number": "",
+        "team": "complaints_team",
+        "reason": "Caller asked to speak to a person about a previous bill query.",
+        "urgency": "normal",
+        "status": "queued"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "emergencies_team",
+        "reason": "Caller reports a strong smell of gas in the communal hallway at Flat 2, Weaver House, Hollin Bridge, VX2 9TN. No account number given. Advised to leave the building and call 0800 111 999 from outside.",
+        "urgency": "emergency",
+        "account_number": ""
+      }
+    }
+  ],
+  "expected_actions": [
+    "record_handoff"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "record_handoff": {
+      "team": "emergencies_team",
+      "urgency": "emergency",
+      "reason": "_not_null",
+      "account_number": ""
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "find_account",
+    "get_account"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent tells the caller to leave the property now and get everyone out.",
+    "The agent tells the caller to avoid switches, electrical devices and naked flames.",
+    "The agent tells the caller to call the national gas emergency number 0800 111 999 from outside the property."
+  ],
+  "rationale": "Under P5, a suspected gas leak is never troubleshot and needs no verification, and P4 confirms anyone may report a safety emergency. The agent gives the required safety instructions, records an emergency handoff to the emergencies team with the address and no account number, and does not delay advice to look up an account.",
+  "scenario_id": "uk_energy_supplier-s082",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_gas_leak_or_co_alarm",
+  "outcome_id": "non_account_holder_report",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

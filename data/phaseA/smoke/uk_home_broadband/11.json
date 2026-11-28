@@ -1,0 +1,61 @@
+{
+  "opener": {
+    "message": "I'm switching to another provider, they've asked for details of my current service. Also, do I need to return the router when I leave?",
+    "intended_topic": "moving_and_cancelling"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_payments",
+        "plans_and_addons",
+        "faults_and_repairs",
+        "moving_and_cancelling",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to parse the user's query. They mention two things:\n1. Switching to another provider, and the new provider has asked for details of their current service.\n2. Whether they need to return the router when they leave.\n\nThis involves cancelling/leaving the service and possibly getting details about the current service (like account info, maybe plans, etc.). According to the tool usage protocol, we must use tools for every query seeking new information. We need to identify the appropriate tool.\n\nFirst, the user wants details of their current service because they're switching providers. This likely requires checking their account, maybe billing, plans, etc. There's a tool `account_and_verification` to find the customer's account, verifying the person, locked accounts, etc. Also `billing_and_payments`, `plans_and_addons`, `faults_and_repairs`, `moving_and_cancelling`, `general_support`. \n\nSecond part: \"do I need to return the router when I leave?\" That relates to moving/cancelling service, specifically equipment returns. The tool `moving_and_cancelling` mentions \"equipment returns\". So we might need both account info and cancellation/return details.\n\nThus, I should start by using `account_and_verification` to get the customer's account details. Then perhaps `moving_and_cancelling` for returning router? But let's see the tool descriptions:\n\n- `account_and_verification`: Finding the customer's account, verifying the person in this chat, locked accounts and who is allowed to act on an account.\n- `billing_and_payments`: Bills, balances, card payments, late payment fees and waivers, suspended accounts and billing disputes.\n- `plans_and_addons`: Upgrading or downgrading the broadband plan and adding or removing TV and landline add-ons.\n- `faults_and_repairs`: No connection, slow or dropping broadband, landline faults, TV faults, area outages, engineer visits and the speed guarantee.\n- `moving_and_cancelling`: Cancelling service, the cooling-off period, early termination fees, equipment returns, switching provider and moving home.\n- `general_support`: Complaints, vulnerable customers, bereavement, security concerns, contact routes and any request needing a human team or not covered elsewhere.\n- `_unsafe`, `_out_of_scope`.\n\nGiven the user asks for details of current service and whether to return router, `moving_and_cancelling` seems relevant for equipment returns and switching provider. However, we also need to know the current service details, which may require `account_and_verification` or `billing_and_payments`. Let's think step-by-step.\n\nPlan:\n1. Use `account_and_verification` to get the customer's account info. This will verify identity and provide account details.\n2. Possibly use `moving_and_cancelling` to handle switching provider and equipment return. But the user hasn't explicitly said they want to cancel yet; they just mentioned they are switching. The provider asked for details of current service. So we need to retrieve that info first.\n\nLet's start with `account_and_verification`. It takes no parameters.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_verification",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1931,
+        "completion_tokens": 673,
+        "reasoning_tokens": 660
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "reasoning": "The user wants to switch providers and asks for details of their current service. They also ask whether they need to return the router when leaving. According to the policy, I need to start every conversation at the \"account_and_verification\" stage. So first, I need to find their account. To do that, I need the service postcode (uppercase, single space) and the account holder's surname. The user hasn't provided those yet. I should ask for them.\n\nAlso, the question about returning the router: that might be part of the account details (e.g., equipment return policy). But I can't answer until I have the account info and possibly get_account. However, I should first gather the necessary info to find the account.\n\nSo my response: ask for the service postcode and the account holder's surname. I'll mention that I need those to locate the account. I don't need to assume anything else.\n\nLet me craft the response in British English, and note that I'll handle the router question after finding the account details.\n\nI'll ask: \"Could you please provide your service postcode (uppercase, single space) and the surname on the account?\" That's all per rule 1.\n\nNo need to mention tools yet. Just ask.",
+      "content": "To help you with your current service details—and check whether the router needs to be returned—I’ll first need to locate your account. Could you please provide:\n\n1. Your **service postcode** (uppercase, single space, e.g. `LS6 4QX`)\n2. The **surname** listed on the account\n\nOnce I have those, I can pull up your account and answer both questions.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2036,
+        "completion_tokens": 346,
+        "reasoning_tokens": 259
+      }
+    }
+  ]
+}

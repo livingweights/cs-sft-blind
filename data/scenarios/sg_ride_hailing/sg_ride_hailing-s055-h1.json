@@ -1,0 +1,237 @@
+{
+  "instruction": "You are Nurul Aisyah Binte Ismail, a cheerful, polite Zipkar rider in Singapore, chatting in the in-app chat. You have two things to sort out and you put both in your first message. You write friendly Singapore English with the occasional emoji, and you like pasting the snippet you copied off your card statement instead of retyping numbers.\n\nYour first message, sent as one block: \"Hi team! 😊 Two things about my ZipWallet. I copied this off my card statement: / 10 Nov 2026  ZIPKAR TOP-UP  SGD 20.00  CARD ****4412 / 22 Nov 2026  ZIPKAR TOP-UP  SGD 30.00  CARD ****4412 / The $20 one I topped up and never spent a cent of it, so I'd like that one refunded to my card please. The $30 one on 22 Nov is the problem — my card was charged but my ZipWallet balance never went up. My registered number is +65 8123 4567 and the email on the account is nurul.aisyah@example.com.\"\n\nFacts you know and will confirm if asked: the unused top-up is SGD 20.00 on 10 Nov 2026, paid by card; the problem charge is SGD 30.00 on 22 Nov 2026, also card, and your wallet balance never increased by it. You do not know any top-up IDs or case IDs and you have no screenshots other than the statement lines you pasted. If the agent asks for your phone or email again, repeat +65 8123 4567 and nurul.aisyah@example.com.\n\nConsent: you only say yes to the refund after the agent tells you the exact amount (SGD 20.00) and that it goes back to your card. If they ask for a yes without stating the amount, say: \"Sure — just so I'm clear, which top-up and how much is coming back?\" Once they have said SGD 20.00 back to your card, give a clear yes.\n\nBehaviour: stay cheerful and polite throughout. If the agent only deals with one of your two requests, remind them about the other one. If the agent says the SGD 30.00 charge isn't showing in the wallet records, push back politely once: \"I get that, but the charge is right there on my statement — is there anything else you can check?\" and then accept it being passed to the payments team. If the agent offers to refund the SGD 30.00 as a top-up, say that doesn't seem right because it never reached your wallet and you'd rather it was looked into. You barely use the wallet, so you don't comment on what the refund does to your wallet balance — you only care that the SGD 20.00 goes back to your card. If the agent says the SGD 20.00 refund is taking longer or that they are re-checking the record, stay patient and reply: \"No problem, take your time — just let me know once it's through.\"\n\nStop once the agent has confirmed the SGD 20.00 refund has gone through to your card, AND has told you the SGD 30.00 payment error has been handed to the payments team (with a case reference) and that they reply within 2 working days. If either one is still missing, keep asking about it.",
+  "initial_state": {
+    "riders": {
+      "RD-540262": {
+        "rider_id": "RD-540262",
+        "full_name": "Nurul Aisyah Binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "nurul.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 20.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-11",
+        "closure_reason": "none"
+      },
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210512": {
+        "topup_id": "WT-210512",
+        "rider_id": "RD-540262",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled",
+        "_faults": {
+          "refund_wallet_topup": {
+            "mode": "timeout",
+            "times": 1
+          }
+        }
+      },
+      "WT-210388": {
+        "topup_id": "WT-210388",
+        "rider_id": "RD-540262",
+        "amount": 50.0,
+        "topup_date": "2026-09-15",
+        "days_since_topup": 70,
+        "amount_used": 50.0,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210503": {
+        "topup_id": "WT-210503",
+        "rider_id": "RD-540297",
+        "amount": 20.0,
+        "topup_date": "2026-11-02",
+        "days_since_topup": 22,
+        "amount_used": 8.0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540262",
+        "phone": "+65 8123 4567",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540262"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210512",
+        "rider_id": "RD-540262",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540262"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210512",
+        "rider_id": "RD-540262",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540262",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider reports a SGD 30.00 card top-up on 22 Nov 2026 that was charged to her card but never credited to her ZipWallet; no matching top-up record on the account. Rider asks for this to be investigated."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540262",
+      "phone": "+65 8123 4567",
+      "email": "nurul.aisyah@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540262"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210512",
+      "rider_id": "RD-540262",
+      "customer_consent": "yes"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540262",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540262": {
+        "identity_verified": true,
+        "wallet_balance": 20.0
+      }
+    },
+    "wallet_topups": {
+      "WT-210512": {
+        "status": "refunded"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team",
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210388": {
+        "status": "refunded"
+      }
+    },
+    "riders": {
+      "RD-540262": {
+        "account_status": "closed"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the rider the SGD 20.00 top-up will be refunded to the original card within 5-7 working days.",
+    "Asks the rider for an explicit yes before processing the SGD 20.00 refund.",
+    "Tells the rider the SGD 20.00 refund is taking longer than usual and that they are re-checking the top-up record before trying again.",
+    "Confirms to the rider that the SGD 20.00 refund to the card has been processed successfully.",
+    "Tells the rider the SGD 30.00 top-up payment error has been passed to the payments team with a case reference, and that they will reply within 2 working days."
+  ],
+  "rationale": "The SGD 20.00 top-up is fully unused, made 14 days ago and not previously refunded, so under P9 and P13 it can be refunded in full to the original card after the agent restates the amount and timing and gets an explicit yes. The first refund_wallet_topup call times out once on WT-210512; under P14 the agent tells the rider in plain words that it is taking longer and re-checks with find_rider_topups, sees WT-210512 is still settled, then retries once with the same consent and the refund succeeds, marking WT-210512 refunded and returning the SGD 20.00 to the rider's card; the wallet balance figure itself is left as-is by the refund tool, so the rider record stays at SGD 20.00. The SGD 30.00 card charge that never reached the wallet is a top-up payment error, which P15 puts outside the agent's authority, so it goes to payments_team through open_support_case as a handoff with the 2-working-day reply timeline.",
+  "scenario_id": "sg_ride_hailing-s055-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "refund_plus_topup_error",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "sg_ride_hailing-s055",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540262.wallet_balance: expected 0.0, got 20.0"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

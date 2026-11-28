@@ -1,0 +1,271 @@
+{
+  "instruction": "You are Marcus Teo, a Zipkar rider in Singapore. You are calm and easy-going, you type casually with typos, and you argue politely but never rudely. Your goal is one clear request: you want money back for trip TR-883204 because you feel the driver took a much longer route than the fare estimate. Facts you know: your rider account is RD-540412, your registered phone is +65 0000 0012, your account email is marcus.teo@example.com, the trip was on 2026-11-20 from Jurong East to Changi Business Park, the fare estimate was about SGD 15.00 and you were charged SGD 16.60, paid by card. In your very first message, give your account number, phone, email and trip ID all upfront in one casual message with typos, for example: \"hi, my acc is RD-540412, phone +65 0000 0012, email marcus.teo@example.com — trip TR-883204 on 20 nov, driver took a super long way round, i got charged 16.60 when it was quoted 15, want the diff back pls\". If the agent asks you to confirm any of these details or to confirm you want the refund, say yes. If the agent says the verification is taking longer, stay calm and reply casually that it's fine and you can wait. You do NOT know the exact percentage by which the route was longer — only the agent's tools know that. When the agent explains the trip is not eligible, politely push back once or twice, e.g. that the route definitely felt longer and SGD 1.60 is not much to ask, and ask if they can make an exception or check again. Do not threaten or demand escalation. If the agent clearly and kindly explains that the route was not more than 20% longer than quoted so no refund can be given and that the rule cannot be overridden, accept it gracefully with a short casual reply. Exit condition: the agent has told you the actual route was under the 20% threshold (about 12.5% longer) and that the trip therefore does not qualify for a route refund, and you have acknowledged this.",
+  "initial_state": {
+    "riders": {
+      "RD-540412": {
+        "rider_id": "RD-540412",
+        "full_name": "Marcus Teo",
+        "phone": "+65 0000 0012",
+        "email": "marcus.teo@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.2,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-06",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540412",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "Changi Business Park",
+        "payment_method": "card",
+        "quoted_fare": 15.0,
+        "charged_fare": 16.6,
+        "fare_difference": 1.6,
+        "quoted_distance_km": 20.8,
+        "actual_distance_km": 23.4,
+        "route_excess_percent": 12.5,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883211": {
+        "trip_id": "TR-883211",
+        "rider_id": "RD-540412",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-12",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Buona Vista",
+        "payment_method": "zipwallet",
+        "quoted_fare": 9.8,
+        "charged_fare": 9.8,
+        "fare_difference": 0,
+        "quoted_distance_km": 6.2,
+        "actual_distance_km": 6.2,
+        "route_excess_percent": 0,
+        "days_since_trip": 12,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0012"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "phone": "+65 0000 0012",
+        "email": "marcus.teo@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0012"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "phone": "+65 0000 0012",
+        "email": "marcus.teo@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540412"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0012"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540412",
+      "phone": "+65 0000 0012",
+      "email": "marcus.teo@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540412"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540412": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "charged_fare": 16.6
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "route_refund_issued": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider in plain words that the verification is taking longer and that they are checking the record.",
+    "The agent re-checks the record and retries the verification once, then confirms the account is verified.",
+    "The agent tells the rider that the trip's actual route was about 12.5% longer than the quoted route, which is under the 20% threshold.",
+    "The agent explains that because the route was not more than 20% longer than quoted, the trip does not qualify for a route refund.",
+    "When the rider asks for an exception, the agent states that this rule cannot be overridden, while remaining polite."
+  ],
+  "rationale": "Under P14, verify_rider_identity times out once on RD-540412, so the agent tells the rider in plain words that verification is taking longer, re-checks with find_rider, and retries verify_rider_identity once; the retry succeeds and identity_verified becomes true. Under P6, TR-883204 shows route_excess_percent 12.5, which is not above 20, so the agent explains the ineligibility kindly and makes no refund. The agent looks up the trip after verification, never calls refund_route_difference, and does not override the threshold when the rider politely pushes back.",
+  "scenario_id": "sg_ride_hailing-s034-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "under_20_percent",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "calm"
+  },
+  "base_scenario_id": "sg_ride_hailing-s034",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

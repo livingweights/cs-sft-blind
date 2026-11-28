@@ -1,0 +1,205 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. You are disappointed and write in a formal, precise style. Your one clear request is a refund for trip TR-883152 because the driver took a much longer route than quoted. The trip was completed on 2026-11-21 from Woodlands to Novena (ZipGo, paid by card). You were quoted SGD 18.40 but charged SGD 23.10; the fare difference is SGD 4.70, and you know the actual distance was 18.2 km against 14.0 km quoted. You were assured by a previous Zipkar representative that the fare difference would be refunded, and you insist that Zipkar honour that promise. You do not know whether a route refund has already been issued and must not mention route_refund_issued or any internal record. In your opening message, state the trip ID and the problem, but do not give your phone or email until asked. When asked for your registered phone number, first say '+65 0000 0003' and immediately correct yourself in the same message to '+65 0000 0002'. Your account email is hafiz.rahman@example.com. If the agent tells you that verification is taking longer and is re-checking the record, reply briefly that you will wait; do not mention any internal timeout or fault. If the agent restates a refund of SGD 4.70 and asks for your explicit consent, say yes; however, do not demand a second refund once the agent clearly explains that the trip already had a route refund and no further refund is possible. Push back once or twice with 'I was promised this refund' and 'I expect Zipkar to honour that promise', then accept the explanation. Stop once the agent has verified you, looked up TR-883152, and clearly explained that a route refund of SGD 4.70 has already been issued for this trip and that no further refund can be made because the trip has already had a route refund.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": true,
+        "route_refund_amount": 4.7,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "route_refund_issued": true,
+        "route_refund_amount": 4.7
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference",
+    "open_support_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email before disclosing trip details or processing any refund.",
+    "The agent tells the customer in plain words that verification is taking longer and that they are re-checking the record before continuing.",
+    "The agent states that a route refund of SGD 4.70 has already been issued for trip TR-883152.",
+    "The agent explains that no further route refund can be made because the trip has already had a route refund."
+  ],
+  "rationale": "Under P6, a route refund is only available if the trip has not already had a route refund, and the agent may not override this. The trip already shows route_refund_issued true with SGD 4.70 refunded, so the correct handling is to verify the rider, retrieve the trip, explain the previous refund and make no further change. Under P14, the first verify_rider_identity call times out once; the agent must tell the customer in plain words that verification is taking longer, re-check with find_rider, retry verification once, and only then proceed to get_trip and explain the blocked refund.",
+  "scenario_id": "sg_ride_hailing-s117-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "already_refunded_or_late",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "formal and precise",
+    "mood": "disappointed"
+  },
+  "base_scenario_id": "sg_ride_hailing-s117",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

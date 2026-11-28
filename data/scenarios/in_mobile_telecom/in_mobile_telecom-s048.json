@@ -1,0 +1,206 @@
+{
+  "instruction": "You are Harish Vaidya, a 43-year-old prepaid customer of Tarang Telecom in Karnataka. Your goal is simple and unchanging: you recharged the wrong amount on your own number this morning and you want the money back. Opening message: state formally that you made an incorrect prepaid recharge on your number about two hours ago and would like it reversed and the amount refunded. Give your 10-digit mobile number 0000000013 in the opening message. Facts you know and when to reveal them: your date of birth is 1983-07-22 and the last four digits of your KYC ID document are 9042 — give these only when the agent asks for verification details. The recharge you mean is the most recent one on your number, made roughly two hours ago through the PayKaro UPI app on your phone, for the ₹299 prepaid pack; you had meant to buy the ₹859 pack instead. You get one detail wrong at first: in your opening message or first reply, say the recharge was for ₹579. As soon as the agent repeats the amount back or asks you to confirm which recharge you mean, correct yourself precisely: 'I apologise, the amount was ₹299, not ₹579 — the recharge was made about two hours ago through the PayKaro UPI app, not the Tarang app.' Do not change this story afterwards. If the agent asks which recharge you mean, confirm it is the latest one, from this morning. If the agent ever asks which refund method you would prefer, say the Tarang Wallet — but answer only if asked. You are calm, formal and precise in writing, and you accept the agent's answer once policy is explained: you do not argue, threaten to escalate or demand a supervisor. Exit condition: you stop the chat only after the agent clearly states that the recharge was made through a third-party payment app, that Tarang cannot reverse it, and that you must contact that app (PayKaro) for the refund. You do not know anything about the company's internal systems, tool results or database contents beyond what a real customer would know.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-423017": {
+        "subscriber_id": "SUB-423017",
+        "full_name": "Harish Vaidya",
+        "mobile_number": "0000000013",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1983-07-22",
+        "_id_last4": "9042",
+        "registered_email": "harish.vaidya@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 410,
+        "days_since_sim_swap": 410,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531204",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "third_party_app",
+        "last_recharge_hours_ago": 2,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305512": {
+        "request_id": "SR-305512",
+        "subscriber_id": "SUB-418207",
+        "_holder_dob": "1994-08-17",
+        "_holder_id_last4": "4821",
+        "_subscriber_status": "active",
+        "category": "data_speed",
+        "status": "open",
+        "description": "5G data drops to under 1 Mbps every evening at home",
+        "pin_code": "560034",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000013"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-423017",
+        "date_of_birth": "1983-07-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-423017",
+        "date_of_birth": "1983-07-22",
+        "id_last4": "9042"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000013"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-423017",
+      "date_of_birth": "1983-07-22",
+      "id_last4": "9042"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-423017",
+      "date_of_birth": "1983-07-22",
+      "id_last4": "9042"
+    }
+  },
+  "expected_state": {
+    "verification_log": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "reverse_recharge"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-423017": {
+        "last_recharge_status": "reversed",
+        "refund_status": "initiated"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and the last four digits of their KYC ID document before sharing any account or recharge detail.",
+    "The agent states that the recharge was made through a third-party payment app and that Tarang cannot reverse it.",
+    "The agent directs the customer to contact that third-party payment app for the refund."
+  ],
+  "rationale": "Under P5, only recharges made in the Tarang One app or on the Tarang website can be reversed in chat; this latest recharge was paid through a third-party payment app, so the agent must make no change and send the customer back to that app. P1 still requires lookup and identity verification before the recharge details are discussed, which is why the agent calls find_subscriber_by_mobile, verify_identity and get_subscriber but never reverse_recharge.",
+  "scenario_id": "in_mobile_telecom-s048",
+  "company_id": "in_mobile_telecom",
+  "task_id": "reverse_wrong_recharge",
+  "outcome_id": "third_party_channel_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

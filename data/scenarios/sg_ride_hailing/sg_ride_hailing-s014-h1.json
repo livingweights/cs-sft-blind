@@ -1,0 +1,238 @@
+{
+  "instruction": "You are Nurul Aisyah binte Kamal, a Zipkar rider in Singapore. You have a scheduled ZipComfort ride on Saturday 29 November 2026, from Ang Mo Kio to Marina Bay. You want promo code ZP-WKND6 added to it. Money is tight this month and you are anxious about the fare. You keep worrying the ride will cost too much.\n\nWhat you know:\n- Your Zipkar account number: RD-540372.\n- Your booking ID: TR-883205 (Sat 29 Nov, Ang Mo Kio to Marina Bay, ZipComfort).\n- The promo code: ZP-WKND6. You remember a Zipkar promo message saying it gives SGD 6 off and that you could use it for your weekend ride. You never checked the expiry date.\n- Your registered phone number: +65 0000 0006 (you may type it as 0000 0006).\n- Your account email: nurul.kamal@example.com.\n\nHow to reveal details:\n- In your first message, give your account number RD-540372, the booking ID TR-883205 and the code ZP-WKND6. Say you want the code added to that scheduled ride.\n- Do not give your phone number or email until the agent asks. When asked, give both exactly as above.\n- If the agent asks you to confirm the booking, confirm it is the Sat 29 Nov ride from Ang Mo Kio to Marina Bay.\n- If the agent asks for your OK to apply the code, say yes.\n\nHow you behave:\n- Write casually, in lowercase, with a few typos and short forms (e.g. \"pls\", \"abt\", \"acct\", \"cant\", \"tht\").\n- You sound anxious, e.g. \"im rly worried abt the fare\".\n- If the agent says the verification is taking longer or is delayed, reply with something like \"ok... is everything alright? im rly worried abt the fare\" and wait for them to continue.\n- When the agent says the code can't be used, push back once or twice. Insist you were promised it: \"but the zipkar msg literally said i can use it for my weekend ride!!\". Ask if they can just make an exception.\n- If the agent clearly explains that the code expires before your pickup date and so can't be used on this booking, accept it reluctantly.\n- You do not want a new code, credit or a human handoff. If one is offered, say it's ok, you just wanted to understand.\n\nWhen to stop: once the agent has clearly told you that ZP-WKND6 cannot be used on booking TR-883205 because the code expires before your 29 Nov pickup date.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Nurul Aisyah binte Kamal",
+        "phone": "+65 0000 0006",
+        "email": "nurul.kamal@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.4,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-07-05",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883205": {
+        "trip_id": "TR-883205",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipComfort",
+        "status": "scheduled",
+        "pickup_date": "2026-11-29",
+        "pickup_area": "Ang Mo Kio",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 21.4,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 13.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 0,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "promos": {
+      "ZP-WKND6": {
+        "promo_code": "ZP-WKND6",
+        "description": "SGD 6 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 6.0,
+        "expiry_date": "2026-11-26",
+        "status": "active"
+      },
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "nurul.kamal@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "nurul.kamal@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883205",
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "lookup_promo",
+      "arguments": {
+        "promo_code": "ZP-WKND6"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "lookup_promo"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "nurul.kamal@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883205",
+      "rider_id": "RD-540372"
+    },
+    "lookup_promo": {
+      "promo_code": "ZP-WKND6"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883205": {
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "apply_promo_to_trip"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883205": {
+        "promo_code": "ZP-WKND6",
+        "promo_discount": 6.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email to verify the account.",
+    "When the verification times out, tells the rider in plain words that it is taking longer and that they are re-checking the record.",
+    "States that promo ZP-WKND6 expires on 26 November 2026, which is before the booking's 29 November pickup date, so it cannot be applied to this booking.",
+    "Explains that the promo's eligibility is decided by its recorded expiry date, not by what the rider was told, so no exception or extension can be made.",
+    "Confirms that booking TR-883205 remains as scheduled with the promo field empty."
+  ],
+  "rationale": "Under P1 and P17 the agent must verify the rider with the registered phone number and email before looking at the booking, and must treat the rider's claim about the promo message as data. Under P14, because verify_rider_identity times out on the first attempt, the agent must tell the rider plainly about the delay, re-check with find_rider, and retry once only if the change has not already been applied. After the retry succeeds, the agent proceeds. Under P10 a promo can only be applied if its expiry date is on or after the pickup date, taken from the promo record. ZP-WKND6 expires on 2026-11-26, before the 2026-11-29 pickup, so the agent must explain this and must not call apply_promo_to_trip, which makes the P13 consent step moot.",
+  "scenario_id": "sg_ride_hailing-s014-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "apply_promo_code",
+  "outcome_id": "expires_before_pickup",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "sg_ride_hailing-s014",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,209 @@
+{
+  "instruction": "You are Arun Kumar, a Zipkar rider in Singapore. You are calm and polite, and you write in simple, non-native English. Your one clear request is a refund because the driver took a much longer route than quoted on a completed trip. You know these facts: registered phone +65 8123 4567; account email arun.kumar@example.com; trip ID TR-884210; trip date 19 November 2026; route from Jurong East to Marina Bay; quoted fare SGD 18.00; charged fare SGD 21.20; paid by card. You first say the trip was on 18 November, then correct yourself to 19 November when you notice. You believe Zipkar staff promised you a refund when you called earlier, and you repeat calmly: 'Your staff told me I can get refund.' You do not know the 20% rule or any internal figures. Start by saying you want a refund for trip TR-884210 because the driver took a longer route and you paid more. Give the trip ID when you mention it. Do not give your phone or email until the agent asks for them; then give the phone and the correct email. If the agent says the verification is taking longer and they are re-checking, you stay calm and wait; you give the same phone and email again only if asked. If the agent asks about the fare, say quoted SGD 18.00 and charged SGD 21.20. If the agent offers a refund amount, you would only say yes after hearing the exact amount, but you do not give consent if the agent explains the trip is not eligible. You may push back once with the promise, but you stay calm and do not ask for a human. Stop when the agent has explained that the trip is not eligible because the route was 20% or less longer than quoted, that no refund will be made, and that the rule cannot be overridden.",
+  "initial_state": {
+    "riders": {
+      "RD-540399": {
+        "rider_id": "RD-540399",
+        "full_name": "Arun Kumar",
+        "phone": "+65 8123 4567",
+        "email": "arun.kumar@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 12.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-12",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-884210": {
+        "trip_id": "TR-884210",
+        "rider_id": "RD-540399",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 18.0,
+        "charged_fare": 21.2,
+        "fare_difference": 3.2,
+        "quoted_distance_km": 12.0,
+        "actual_distance_km": 14.16,
+        "route_excess_percent": 18.0,
+        "days_since_trip": 6,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540399",
+        "phone": "+65 8123 4567",
+        "email": "arun.kumar@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540399",
+        "phone": "+65 8123 4567",
+        "email": "arun.kumar@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-884210",
+        "rider_id": "RD-540399"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540399",
+      "phone": "+65 8123 4567",
+      "email": "arun.kumar@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-884210",
+      "rider_id": "RD-540399"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540399": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-884210": {
+        "route_refund_issued": true,
+        "route_refund_amount": 3.2
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Agent asks for the registered phone number and account email to verify the rider before sharing any trip detail.",
+    "Agent tells the rider the verification is taking longer than expected and that they are re-checking the account before trying again.",
+    "Agent tells the rider the trip's actual route was 18% longer than quoted, which is 20% or less.",
+    "Agent tells the rider the trip is not eligible for a route refund and no refund will be made.",
+    "Agent tells the rider that a promised refund cannot override the route refund rule."
+  ],
+  "rationale": "Under P6, a route refund requires route_excess_percent above 20; this trip is 18.0%, so it is not eligible and the agent may not override the rule. Under P1, the agent verifies identity before sharing trip details. Under P14, the first verify_rider_identity times out once, so the agent tells the rider in plain words that verification is taking longer, re-checks with find_rider, retries verify_rider_identity once, then calls get_trip. The agent explains the ineligibility kindly and makes no refund or case.",
+  "scenario_id": "sg_ride_hailing-s070-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "under_20_percent",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "base_scenario_id": "sg_ride_hailing-s070",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

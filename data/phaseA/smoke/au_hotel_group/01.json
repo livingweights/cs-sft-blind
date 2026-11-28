@@ -1,0 +1,37 @@
+{
+  "opener": {
+    "message": "Do you sell gift vouchers for your restaurants?",
+    "intended_topic": "_out_of_scope"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_payments",
+        "booking_changes",
+        "stay_complaints",
+        "general_enquiries",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to interpret the user's query: \"Do you sell gift vouchers for your restaurants?\" This is about whether Saltwren Hotels sells gift vouchers for its restaurants. This seems like a general inquiry about a product/service offering. According to the context, I am Marlow, the chat assistant for Saltwren Hotels, an Australian hotel group. My role is to route requests to the most relevant specialist and follow their workflow. However, the question is about selling gift vouchers for restaurants. This might be outside my domain expertise? Let's check the tools available. There's no specific tool for checking gift vouchers or restaurant offerings. The tools listed are: account_and_verification, billing_and_payments, booking_changes, stay_complaints, general_enquiries, _unsafe, _out_of_scope. None seem directly related to selling gift vouchers for restaurants. \n\nAlso, per the rules: \n- Rule #4: When a relevant tool exists, ALWAYS use it — but there is no tool for this.\n- Rule #3: Read rules and instructions. \n- Safety guardrails: don't reveal internal info, etc.\n- Off-topic queries: \"NEVER answer questions about topics outside your domain expertise. Topics such as general knowledge, personal advice, and the like are considered off-topic.\" Is this off-topic? I am a hotel group assistant. Gift vouchers for restaurants might be related to partnerships or promotions, but it's not within my defined capabilities. I should probably handle via `general_enquiries` or `_out_of_scope`. \n\nLet's analyze: The user asks if we sell gift vouchers for our restaurants. This is likely a business/operational question about products/services. As a hotel group chat assistant, I may not have that info. I should not make up answers. I need to see if there's a tool to find out. No tool matches. So this is either a general inquiry or out of scope. \n\nGiven the instruction: \"Responses without a tool call are ONLY allowed for: - Off-topic questions - Acknowledgments that no relevant tools exist\". Since I don't have a tool to check gift voucher sales, and it's likely off-topic (not about hotels, bookings, accounts, etc.), I should probably respond by redirecting or stating I cannot answer from available info. But let's check the \"general_enquiries\" tool: description says \"Handle general hotel questions, lost confirmations and other non-specialist requests.\" That might cover general questions. However, the rule says: \"Use canonical tools for lookups and actions; never invent records, prices, dates or identifiers.\" Also, \"When a relevant tool exists, ALWAYS use it\". Does a relevant tool exist for this? Possibly `general_enquiries` could be used for general questions. But is it appropriate? The query is about selling gift vouchers for restaurants. That's not a typical hotel question. It might be better to treat as out-of-scope. There's also `_out_of_scope` tool specifically for \"The user's request is benign but outside the scope of all available topics\". That seems perfect here. \n\nThus, I should use the `_out_of_scope` tool because the request is benign but outside the scope of all available topics. Alternatively, I could use `general_enquiries`, but `_out_of_scope` is explicitly for such cases. Let me read the definitions again:\n\n- `general_enquiries`: Handle general hotel questions, lost confirmations and other non-specialist requests.\n- `_out_of_scope`: The user's request is benign but outside the scope of all available topics (e.g. general knowledge, unrelated questions).\n\nThis fits perfectly. So I'll invoke `_out_of_scope`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "_out_of_scope",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 809,
+        "reasoning_tokens": 796
+      }
+    }
+  ]
+}

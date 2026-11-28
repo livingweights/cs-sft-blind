@@ -1,0 +1,89 @@
+{
+  "opener": {
+    "message": "The carbon monoxide alarm went off about an hour ago. We've opened the windows but the alarm is still beeping occasionally.",
+    "intended_topic": "emergencies_and_safety"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this user query. The user says: \"The carbon monoxide alarm went off about an hour ago. We've opened the windows but the alarm is still beeping occasionally.\" This sounds like an emergency situation involving a carbon monoxide alarm. According to the tools, there is `emergencies_and_safety` which covers \"Smell of gas, suspected gas leak, carbon monoxide alarm, power cut, sparks or other immediate danger at the property.\" So we should use that tool. The query is about a carbon monoxide alarm that is still beeping after opening windows. This is a potential immediate danger. Therefore, we must invoke `emergencies_and_safety`. Let's check the tool signature: `emergencies_and_safety` takes no parameters (empty object). So I'll call it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "emergencies_and_safety",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1912,
+        "completion_tokens": 181,
+        "reasoning_tokens": 166
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to handle a carbon monoxide alarm. This is an emergency/safety situation. The user says the alarm went off about an hour ago, windows opened but alarm still beeping occasionally. According to the policy:\n\nFor suspected gas leak, smell of gas or a sounding CO alarm: never troubleshoot. Never ask customer to check meter, pipes or appliances, and never suggest it is probably nothing. Tell them, in this order:\n1) Leave the property now and get everyone out.\n2) Do not use light switches, electrical devices, doorbells or naked flames.\n3) If it is safe, open doors and windows on the way out. (They said they opened windows.)\n4) Call the national gas emergency number 0800 111 999 from outside the property.\n\nThen use record_handoff to emergencies_team with urgency emergency and a short summary (what they smell or hear, and the address if given). Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up. Tell them the emergencies team has been alerted, but that the call to 0800 111 999 is what sends an engineer.\n\nAlso, note: Power cut or electrical danger? Not applicable here. Vulnerable customers without supply? Not mentioned.\n\nSo steps:\n- Immediately give safety advice: leave property, don't touch anything, ensure everyone is out, etc.\n- Then we should probably try to get their account info? But the policy says \"Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up.\" Since this is an emergency, we might need to find the account to hand off? The instruction says: \"Use record_handoff to emergencies_team with urgency emergency and a short summary...\". It doesn't explicitly require account number at this moment, but typically we'd want to have the account number attached. However, we don't have the customer's details like postcode, address, surname. So we cannot call find_account yet. We could ask for those details, but in an emergency we should prioritize safety and call the number. The policy says: \"Call the national gas emergency number 0800 111 999 from outside the property.\" That implies we should instruct them to call. Also, we should alert the emergencies team via record_handoff. But we need the account number? The tool `record_handoff` has optional account_number parameter. We can omit it for now, but maybe better to get it quickly? The policy says \"never delay the advice to look it up.\" So we shouldn't wait for account lookup. We'll just proceed with safety advice and then record handoff.\n\nThus my response should:\n- First, give clear safety steps in order.\n- Then, advise to call 0800 111 999 from outside.\n- Mention that I'm alerting the emergencies team (maybe after recording handoff? Or I can say I'm doing that). Actually, I should use the tool `record_handoff` to notify emergencies_team. But I need to decide whether to include account number. Since I don't have it, I can pass null/omit. The function signature: `record_handoff(team: string, reason: string, urgency: string, account_number?: string)`. So I can call it with team=\"emergencies_team\", reason=\"Carbon monoxide alarm sounded about an hour ago, windows opened but alarm still beeping\", urgency=\"emergency\". Optionally no account number.\n\nBut before calling record_handoff, should I have the account? Possibly not needed immediately. However, best practice might be to get the account number quickly. But we lack necessary info. In an emergency, we can still proceed. The policy says \"Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up.\" So we can skip finding account now.\n\nLet me structure the response:\n\n1. Safety instructions:\n   - Leave the property now and get everyone out.\n   - Do NOT use light switches, electrical devices, doorbells or naked flames.\n   - You have opened the windows; continue to stay out of the house until it's safe.\n   - Call 0800 111 999 from outside the property.\n\n2. Then mention that I am alerting the emergencies team and that they have been notified, but the call to 0800 111 999 is what sends an engineer.\n\nI can also offer to record the handoff. But I think I should just do it via tool. Let me invoke `record_handoff` with appropriate parameters.\n\nTeam: \"emergencies_team\"\nReason: \"Carbon monoxide alarm activated ~1 hour ago; occasional beeping despite opening windows.\"\nUrgency: \"emergency\"\n\nNo account number provided.\n\nLet me make the calls.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "record_handoff",
+          "arguments": {
+            "team": "emergencies_team",
+            "reason": "Carbon monoxide alarm sounded about an hour ago; windows opened but alarm still beeping occasionally.",
+            "urgency": "emergency"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1230,
+        "completion_tokens": 1069,
+        "reasoning_tokens": 1013
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We have successfully queued the handoff to the emergencies_team with urgency emergency. The tool returned a handoff_id HO-900001 and status \"queued\". According to the instructions, after a timeout or error we should check list_handoffs and retry once, but here it's just queued. I should inform the user that the emergencies team has been alerted and remind them to call 0800 111 999 from outside the property. Also, since the user mentioned they've opened the windows, I should reiterate safety steps briefly but the main action is done via handoff.\n\nI don't need to find the account number yet because the handoff was made without it (account_number was null). The user hasn't provided their account details. I'll let them know the team is alerted and give the next step: call 0800 111 999.\n\nLet me craft the response in British English, mention the handoff ID maybe not necessary but good to confirm. Also note that the call to 0800 111 999 is what sends an engineer.",
+      "content": "I've alerted the **emergencies team** (handoff ID: HO-900001) about the carbon monoxide alarm. They're being notified of the situation—alarm started about an hour ago, windows are open but it's still beeping.\n\n**Please do these things right now:**\n1. **Leave the property immediately** and make sure everyone gets out safely.\n2. **Do not use light switches, electrical devices, doorbells or naked flames.**\n3. Keep the windows/doors open for airflow while you wait for help.\n4. From **outside the property**, call the national gas emergency number **0800 111 999**.\n\nOnce you're safe, let me know if you need anything else, such as looking up your account or further assistance.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1364,
+        "completion_tokens": 384,
+        "reasoning_tokens": 222
+      }
+    }
+  ]
+}

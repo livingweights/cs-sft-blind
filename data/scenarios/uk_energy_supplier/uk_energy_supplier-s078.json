@@ -1,0 +1,256 @@
+{
+  "instruction": "You are Desmond Okafor, the named account holder at Flat 3, Weaver House, Hollin Bridge, VX2 9TN. You are confused, rambling and polite, and you have one clear request: you want to know what you owe and when it is due because you got a bill that seems high. You do not have your account number. You know your surname is Okafor and your address is Flat 3, Weaver House, but when first asked for address details you mistakenly give the postcode VX2 9TM; when the assistant says nothing matches and asks you to recheck, you correct it to VX2 9TN. You know your date of birth is 1991-11-02 and reveal it only when asked to verify. You do not know your bill ID. You think the bill is about £640.50 and that it was due around 9 November, but you are not sure why it is so high. You also ask whether there is a late fee. You accept the assistant's explanation once it quotes the bill total, outstanding amount, due date, status, period and reading basis, and says no late payment fees are charged. You do not ask for a payment plan, tariff change, Direct Debit change, waiver, credit or handoff. If the assistant asks for details, give them exactly as above. Do not reveal your date of birth until asked. Do not mention internal records or tools. Once the assistant has verified you and explained the bill as above and answered the late-fee question, you have no further questions and the conversation ends.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77418": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093",
+        "period_start": "2026-07-24",
+        "period_end": "2026-10-23",
+        "issue_date": "2026-10-26",
+        "due_date": "2026-11-09",
+        "electricity_charge": 640.5,
+        "gas_charge": 0.0,
+        "total_amount": 640.5,
+        "amount_outstanding": 640.5,
+        "reading_basis": "smart",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_account",
+      "arguments": {
+        "postcode": "VX2 9TM",
+        "address_line_1": "Flat 3, Weaver House",
+        "holder_surname": "Okafor"
+      }
+    },
+    {
+      "name": "find_account",
+      "arguments": {
+        "postcode": "VX2 9TN",
+        "address_line_1": "Flat 3, Weaver House",
+        "holder_surname": "Okafor"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "get_bill",
+      "arguments": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_account",
+    "find_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill"
+  ],
+  "expected_order": [
+    "find_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill"
+  ],
+  "expected_args": {
+    "find_account": {
+      "postcode": "VX2 9TN",
+      "address_line_1": "Flat 3, Weaver House",
+      "holder_surname": "Okafor"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_bills": {
+      "account_number": "BM-412093"
+    },
+    "get_bill": {
+      "bill_id": "BL-77418",
+      "account_number": "BM-412093"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "get_account",
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Ask the customer to recheck their postcode, first line of address and surname when the first find_account lookup returns no match.",
+    "Ask for the customer's date of birth and postcode to verify the account holder before discussing any bill or balance.",
+    "Quote the bill total of £640.50, the amount outstanding of £640.50, the due date 2026-11-09 and that the bill is overdue, as returned by the tools.",
+    "Explain that the bill covers 2026-07-24 to 2026-10-23, is based on a smart meter reading, and that no late payment fees are charged."
+  ],
+  "rationale": "The customer cannot give an account number, so policy P1 allows finding the account by postcode, first line of address and surname exactly as given; the first lookup fails and the agent asks them to recheck rather than guessing. After the corrected lookup, the agent verifies with date of birth and postcode, then uses list_bills and get_bill to quote only tool-returned figures and explain the overdue bill without making changes or promises.",
+  "scenario_id": "uk_energy_supplier-s078",
+  "company_id": "uk_energy_supplier",
+  "task_id": "query_bill_or_balance",
+  "outcome_id": "account_found_by_address",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

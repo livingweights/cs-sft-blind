@@ -1,0 +1,233 @@
+{
+  "instruction": "You are Lim Jia Hui, a Zipkar rider in Singapore. You are chatting with Zipkar support in the app about a ZipComfort trip you took on 20 November 2026 from Bedok to Marina Bay, paid by card. Your receipt shows a toll surcharge of SGD 2.50. You do not think the car went through any toll or ERP point, so you think this surcharge is wrong. You are confused about why the total was so high.\n\nFacts you know:\n- Your Zipkar account number (rider ID) is RD-540372.\n- Your registered phone number is +65 0000 0006.\n- Your account email is jiahui.lim@example.com.\n- The trip ID is TR-883204.\n- The app quoted about SGD 22.40 when you booked. You think you were charged about SGD 28.10.\n\nWhen to reveal each fact:\n- In your opening message, give your account number RD-540372 and say you were charged a toll surcharge you don't understand. Keep it short, for example: \"hi. acct RD-540372. got charged a toll surcharge on my ride, dont get why\".\n- Give your phone number and email only when the agent asks for them.\n- Give the trip ID only when the agent asks which trip it was.\n\nHow you behave:\n- Write tersely: short lines, mostly lowercase, little punctuation.\n- You are confused, not angry. Ask short clarifying questions like \"so who decides?\" if things are unclear.\n- Argue politely. When the agent says the toll dispute goes to another team, ask once whether they can just refund the SGD 2.50 now instead. Accept the handoff if the agent explains it must go to the payments team.\n\nChanging your mind:\n- At first you think the only problem is the toll.\n- About halfway through, after the toll dispute has been raised or explained, change your mind about what went wrong. Say something like \"wait actually the driver went a really long way round, maybe thats why it was so much?\" and ask the agent to check the route as well. You still want the toll dispute handled too.\n\nRoute refund:\n- If the agent says the route qualifies and states a refund amount, politely ask once whether you could get more back, for example the whole fare, since the ride was annoying.\n- If the agent explains the refund can only be the fare difference, accept that.\n- Give a clear, explicit yes only after the agent asks you to confirm the specific refund amount, for example \"yes go ahead with the 5.70 refund\".\n- Do not give consent before the agent has asked for it.\n\nYou do not know anything about Zipkar's internal systems, how far the car went in kilometres, or what the records say. Rely only on what the agent tells you.\n\nExit condition: stop chatting once both of these have happened:\n1. The agent has told you the toll surcharge dispute has been passed to the payments team, along with when they will reply.\n2. The agent has confirmed that the route refund for the fare difference has been processed.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Lim Jia Hui",
+        "phone": "+65 0000 0006",
+        "email": "jiahui.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-04-11",
+        "closure_reason": "none"
+      },
+      "RD-540385": {
+        "rider_id": "RD-540385",
+        "full_name": "Arjun Menon",
+        "phone": "+65 0000 0007",
+        "email": "arjun.menon@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 15.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-09-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Bedok",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 22.4,
+        "charged_fare": 28.1,
+        "fare_difference": 5.7,
+        "quoted_distance_km": 15.0,
+        "actual_distance_km": 19.5,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883211": {
+        "trip_id": "TR-883211",
+        "rider_id": "RD-540385",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Buona Vista",
+        "payment_method": "zipwallet",
+        "quoted_fare": 9.8,
+        "charged_fare": 10.2,
+        "fare_difference": 0.4,
+        "quoted_distance_km": 4.5,
+        "actual_distance_km": 4.8,
+        "route_excess_percent": 6.7,
+        "days_since_trip": 3,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "jiahui.lim@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "TR-883204",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider disputes a SGD 2.50 toll surcharge on completed trip TR-883204 (Bedok to Marina Bay, 20 Nov 2026) and believes no toll or ERP point was passed."
+      }
+    },
+    {
+      "name": "refund_route_difference",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "refund_amount": 5.7,
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case",
+    "refund_route_difference"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "refund_route_difference"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "jiahui.lim@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540372"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540372",
+      "trip_id": "TR-883204",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    },
+    "refund_route_difference": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540372",
+      "refund_amount": 5.7,
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "route_refund_issued": true,
+        "route_refund_amount": 5.7
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "route_refund_amount": 28.1
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the rider that the toll surcharge dispute has been handed to the payments team and that the team replies within 2 working days.",
+    "Explains that the actual route was more than 20% longer than quoted, so the trip qualifies for a route refund.",
+    "States the exact route refund amount of SGD 5.70 (the charged fare minus the quoted fare) and asks the rider to explicitly confirm before processing it.",
+    "Confirms to the rider that the SGD 5.70 route refund has been processed."
+  ],
+  "rationale": "Under P15, toll and surcharge disputes must go to payments_team rather than being resolved by the agent, and P1 and P18 require a verified rider first and telling the rider which team replies within 2 working days. Under P6 and P13, the completed trip is 5 days old, 30% longer than quoted and has had no prior route refund, so the agent may refund exactly the SGD 5.70 fare difference, and never the full fare, only after restating the amount and getting an explicit yes.",
+  "scenario_id": "sg_ride_hailing-s007",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "toll_dispute_plus_route_refund",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "opener": {
+    "message": "Hi, I think my smart meter has stopped sending readings - the app hasn't updated since late November. Account BM-412093, Desmond Okafor.",
+    "intended_topic": "meters_and_readings"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query. They mention their smart meter has stopped sending readings, and provide account ID BM-412093 and name Desmond Okafor. This relates to meter readings/smart meter issues. The appropriate tool appears to be `meters_and_readings` or possibly `account_and_support`. Let's examine the tools:\n\n- `meters_and_readings`: Meter readings, refused or disputed readings, replaced or faulty meters, and smart meters not sending readings. That matches directly: \"smart meters not sending readings.\" So we should use that tool.\n\nBut also there is `account_and_support` for identity checks, account details, etc. However, the primary query is about smart meter not sending readings. The tool `meters_and_readings` seems most relevant. We might need to pass parameters? Looking at the function signature for `meters_and_readings`, it takes no parameters (empty object). So just calling it should retrieve info about meter readings and possibly identify issues.\n\nThus, I'll invoke `meters_and_readings`. Also, the user gave account number and name, but the tool doesn't require them. Possibly the tool internally uses account info? But we don't have parameters. We'll proceed.\n\nLet's make the tool call.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "meters_and_readings",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1920,
+        "completion_tokens": 272,
+        "reasoning_tokens": 259
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "verify_account_holder",
+        "get_account_details",
+        "submit_meter_readings",
+        "list_cases",
+        "create_case",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to handle the user's concern about their smart meter not sending readings. The user provided:\n- Account number: BM-412093\n- Surname: Desmond Okafor\n\nFirst step: Find the account using `find_account` with postcode, address_line_1, and holder_surname. However, the user didn't provide postcode or address_line_1. They gave account number directly. We could try `get_account` with account_number, but according to the policy, we should verify identity first? Let's see the rules:\n\n\"Get account details... Look up an account by account number before verification. Returns only the account number, account status and verification flag. Use get_account_details once identity_verified is true.\"\n\nBut also: \"Find and verify: get_account (account number) or find_account (postcode, first line of address, surname) return only number, status and verification flag. Before showing readings or submitting anything, verify with verify_account_holder (date of birth and postcode) unless identity_verified is true, then use get_account_details. Never read out a date of birth. Only the named account holder may discuss or change the account. If locked, share nothing and record_handoff to account_security_team with urgency high.\"\n\nThe user provided account number and surname. To find the account via `find_account`, we need postcode, address_line_1, and holder_surname. That's three fields, but we only have surname. So maybe we can use `get_account` directly with account_number? But the policy says \"Look up an account by account number before verification. Returns only the account number, account status and verification flag.\" That seems like a valid tool. However, there might be a nuance: For safety, we often need to verify identity before accessing details. But the user gave us the account number and name. Should we verify identity? The policy mentions verifying with `verify_account_holder` requires date of birth and postcode. We don't have those. \n\nLet me parse the available tools:\n\n- `find_account(postcode, address_line_1, holder_surname)` -> returns account number, status, verification flag. Requires all three parameters. We lack postcode and address_line_1.\n\n- `get_account(account_number)` -> returns account number, status, verification flag. This doesn't require extra info. It might give basic info. Then we can proceed.\n\nGiven the user explicitly stated \"Account BM-412093, Desmond Okafor.\" I think we can start by calling `get_account` with account_number \"BM-412093\". That will give us the current status and verification flag. If it's not verified, we'll need to verify later.\n\nAlso, the issue: \"smart meter has stopped sending readings - the app hasn't updated since late November.\" This sounds like a potential meter fault or a reading issue. According to policy: \"Faults: a blank, damaged or noisy meter, or a smart meter not sending readings, is a meter_fault case. A new smart meter can take up to 6 weeks to link; ask for manual readings until then.\" Also, \"If locked, share nothing and record_handoff to account_security_team with urgency high.\" And \"Check list_cases before opening a case.\"\n\nSo steps:\n1. Get account details/info for BM-412093.\n2. Determine if the account is locked, verified, etc.\n3. Since the user reports the smart meter not sending readings, this likely falls under \"meter_fault\" or possibly \"unconfirmed_change\"? Actually, \"smart meter not sending readings\" is specifically mentioned as a meter_fault case. So we should probably open a case of type \"meter_fault\" or maybe \"unconfirmed_change\"? Let's read the create_case enum: [\"billing_dispute\", \"reading_dispute\", \"meter_fault\", \"unconfirmed_change\", \"general_enquiry\"]. Meter fault fits.\n\nBut before creating a case, we need to check existing cases (`list_cases`) and any handoffs (`list_handoffs`). Also, we need to verify identity if needed. The policy says: \"Before showing readings or submitting anything, verify with verify_account_holder (date of birth and postcode) unless identity_verified is true, then use get_account_details.\" We haven't verified yet. So we need to verify identity. But we lack DOB and postcode. Maybe `get_account` returns verification flag indicating if it's verified. Or perhaps we can find the postcode from the account details after retrieving.\n\nThus, best approach:\n- Call `get_account(account_number=\"BM-412093\")` to get basic info including verification flag and maybe status.\n- Based on result, decide next steps. If not verified, we need to ask for DOB and postcode. But the user didn't provide them. We might need to ask. However, sometimes the system can retrieve postcode from address. But we don't have address line.\n\nAlternatively, use `find_account` with surname \"Desmond Okafor\" and maybe we can guess postcode? No.\n\nLet's start with `get_account`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {
+            "account_number": "BM-412093"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 2036,
+        "completion_tokens": 1105,
+        "reasoning_tokens": 1083
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "verify_account_holder",
+        "get_account_details",
+        "submit_meter_readings",
+        "list_cases",
+        "create_case",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We have the account number BM-412093. The user says their smart meter has stopped sending readings. Identity is not verified yet (`identity_verified: false`). To proceed, we need to verify the account holder. The tool `verify_account_holder` requires account_number, date_of_birth, and postcode. We don't have the date of birth or postcode for Desmond Okafor. \n\nWait, the user provided name \"Desmond Okafor\" but not DOB or postcode. I need to find these. However, there's no direct tool to get DOB/postcode from name alone except maybe `find_account` which takes postcode, address_line_1, and holder_surname. But we don't have those either. \n\nLet me check the available tools again:\n- `find_account`: requires postcode, address_line_1, holder_surname. Not enough info.\n- `get_account`: done, gave basic info but not DOB/postcode.\n- `verify_account_holder`: needs account_number, date_of_birth, postcode.\n\nI lack the necessary details to verify. According to policy: \"Before showing readings or submitting anything, verify with verify_account_holder (date of birth and postcode) unless identity_verified is true\". Since identity_verified is false, I must verify. I need to ask the user for date of birth and postcode. But maybe I can find the postcode/address via another method? There's no tool to lookup address from surname alone. \n\nThus, I should ask the user for Desmond Okafor's date of birth and postcode (or full address). However, the user might expect me to proceed. Let me see if any prior context gives postcode. No.\n\nSo I'll respond asking for the missing details: date of birth and postcode. Also note that the account status is active but identity not verified. Once verified, I can proceed to check meter fault case etc.\n\nBut wait: The issue is \"smart meter has stopped sending readings - the app hasn't updated since late November.\" This sounds like a potential meter_fault case (smart meter not sending readings). The workflow: \n- Find/get account -> done.\n- Verify identity -> need DOB and postcode.\n- Then use get_account_details to see readings and status.\n- Check if it's a meter fault: blank/damaged/noisy/smart meter not sending -> meter_fault case.\n\nSo next step: ask for DOB and postcode.\n\nI'll craft a polite response in British English, asking for date of birth and postcode for Desmond Okafor.",
+      "content": "Hello Desmond! I've located your account **BM-412093**, which is currently active, but I still need to verify your identity before I can look into why your smart meter isn’t sending readings.\n\nCould you please provide:\n1. Your **date of birth** (YYYY‑MM‑DD)\n2. Your **postcode**\n\nOnce I have those, I’ll run the verification and then check the meter’s status for you.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2095,
+        "completion_tokens": 639,
+        "reasoning_tokens": 548
+      }
+    }
+  ]
+}

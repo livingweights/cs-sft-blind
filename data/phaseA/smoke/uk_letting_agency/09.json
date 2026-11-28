@@ -1,0 +1,62 @@
+{
+  "opener": {
+    "message": "My boiler isn't firing — no heating or hot water since yesterday evening. Is there an emergency number I should call or can you raise this as an emergency?",
+    "intended_topic": "repairs_and_maintenance"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "payments_and_arrears",
+        "repairs_and_maintenance",
+        "tenancy_changes_and_renewals",
+        "general_and_deposits",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to interpret the user's query. They have a boiler problem: no heating or hot water since yesterday evening. They ask if there's an emergency number to call or if we can raise this as an emergency.\n\nThis falls under \"repairs and maintenance\" – reporting and tracking repairs; classify emergency, urgent and routine; hand emergencies to the emergency repairs line. So we should use the `repairs_and_maintenance` tool. The tool doesn't require parameters (empty object). Also, we might need to check if it's an emergency. The user explicitly asks about emergency number and raising as emergency. The tool likely allows us to report and classify. Let's see the tool description: \"Report and track repairs; classify emergency, urgent and routine; hand emergencies to the emergency repairs line.\" Parameters: none specified. So we just invoke it.\n\nBut also, we must consider safety guidelines: This is a legitimate home repair issue, within our domain (property management/lettings). We should route to the appropriate tool. There's no mention of needing to verify tenant etc. But the tool `repairs_and_maintenance` seems right.\n\nLet's proceed: Call `repairs_and_maintenance{}`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "repairs_and_maintenance",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1857,
+        "completion_tokens": 258,
+        "reasoning_tokens": 244
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_customer",
+        "get_customer",
+        "verify_tenant",
+        "create_repair_case",
+        "create_emergency_repair_case",
+        "search_repair_cases",
+        "record_handoff",
+        "search_handoffs"
+      ],
+      "reasoning": "We need to handle a report about no heating/hot water. The user says their boiler isn't firing — no heating or hot water since yesterday evening. This sounds like a potential emergency because no heating could affect living conditions and no hot water might be an issue. According to policy:\n\n- Gas smell, no heating, no hot water, no water → these are all emergency categories.\n- Specifically: \"no heating, no hot water, no water or a gas smell is an emergency.\"\n- So category would be `no_heating` or possibly `no_hot_water`. Since both are mentioned, we need to decide which category fits best. The user mentions \"boiler isn't firing\" which relates to heating. Also \"no hot water\". Typically, a boiler failure affects both heating and hot water. The policy lists separate categories: `no_heating`, `no_hot_water`, `no_water`, `gas_smell`. We should pick the most appropriate. Since they mention boiler not firing, that's likely `no_heating`. But also no hot water. However, the emergency categories are specific. Let me recall: \"Use create_emergency_repair_case for emergency categories, then immediately record a same-day handoff to emergency_repairs; pass the case_id returned as related_case_id.\"\n\nBut before creating a case, we need to:\n1. Identify the customer. The user hasn't provided tenancy reference, surname, or any IDs. We need to find the customer. The user didn't give tenancy reference or surname. We need to ask for that? Or maybe we can infer from context? There's no prior conversation. So we need to get the customer's details. The standard flow for repair reports: \"If the customer reports a gas smell, immediately tell them to open windows... and use the Emergency Repairs line, before asking for tenancy reference or date of birth, verifying or routing. Then ask for tenancy reference and surname, call search_customer, and verify with date of birth using verify_tenant. Always call verify_tenant before any disclosure or change...\"\n\nSo for this case, we need to route to emergency. The user asks: \"Is there an emergency number I should call or can you raise this as an emergency?\" \n\nAccording to policy: \"Escalate gas smell, no heating, no hot water, no water, suspected fraud or impersonation, legal action or threats, vulnerability or safeguarding concerns, and repeated tool failures. Never give legal advice and never promise compensation. Use create_emergency_repair_case for emergency categories, then immediately record a same-day handoff to emergency_repairs; pass the case_id returned as related_case_id.\"\n\nThus steps:\n- Acknowledge the emergency.\n- Tell them to open windows, avoid flames/electrical switches, leave if strong smell, but here it's no heating/hot water - so immediate action: ensure safety.\n- Then we need to get customer info. But we don't have tenancy reference or surname. We need to ask for those? The policy says: \"Before opening a case, state what will be recorded and obtain consent to description and access notes; pass consent true only after a clear yes. ... For emergency categories, use create_emergency_repair_case.\" It doesn't explicitly say we need to ask for tenancy ref before calling create_emergency_repair_case, but logically we need customer_id. We cannot proceed without identifying the customer. So we should ask for tenancy reference and surname.\n\nHowever, the user asked: \"Is there an emergency number I should call or can you raise this as an emergency?\" We can answer: Yes, I can raise it as an emergency. And provide guidance: open windows, etc., and then we'll need their tenancy reference/surname to file the case.\n\nLet me structure response:\n- Apologize and confirm it's an emergency due to no heating/hot water.\n- Advise immediate safety: turn off gas if applicable, open windows, avoid electrical switches, leave if strong smell (though none reported).\n- Explain that I can open an emergency repair case right away, but I need their tenancy reference and surname to locate their account and verify identity.\n- Once provided, I'll verify via search_customer and verify_tenant, then create the emergency case with category `no_heating` (or maybe `no_heating` and `no_hot_water`? Choose one). Usually, boiler not firing = no heating. Hot water depends on boiler too. I think `no_heating` is primary. But let's see enum values: \"no_heating\", \"no_hot_water\", \"no_water\", \"gas_smell\", \"damp_mould\", \"electrical\", \"general\". Since no heating and no hot water, either works. I'd go with `no_heating` as it's more fundamental. But perhaps we could choose `no_heating` and note hot water too. The tool requires category field. We'll pick `no_heating`.\n\n- Need consent: \"Before opening a case, state what will be recorded and obtain consent to description and access notes; pass consent true only after a clear yes.\" So we need to explain what will be recorded: emergency repair case for no heating, priority emergency, description: boiler not firing, no heating/hot water since yesterday evening. Access notes: maybe \"Boiler not firing, no heat or hot water.\" We'll need to ask for consent.\n\nThus my next step: respond asking for tenancy reference and surname, and inform about the process and safety steps. Also mention that I will raise it as an emergency once I have that info.\n\nI should not invent any IDs or call tools yet. So final answer: empathetic, safety tips, ask for tenancy reference and surname, and explain next steps.\n\nLet me draft:\n\n\"Thank you for contacting Fernhollow Lettings. I'm sorry to hear your boiler isn't firing — that's an emergency situation. Please make sure to:\n- Open windows to ventilate.\n- Avoid using any electrical switches or appliances near the area.\n- If you smell anything unusual, leave the premises immediately.\n\nTo open an emergency repair case (category 'no_heating', priority 'emergency'), I need to locate your account. Could you please provide your tenancy reference number and surname? Once I have those, I'll verify your identity and create the case. I will also need your consent to record the description and access notes.\"\n\nThat covers everything. Ensure British English spelling: \"firing\", \"emergency\", \"account\". Use GBP? Not needed yet.\n\nProceed.",
+      "content": "I’m very sorry to hear that your boiler isn’t firing – that’s an emergency. Please take these safety steps while we sort it out:\n\n* Open the windows and keep the area well‑ventilated.  \n* Avoid lighting any electrical switches or using appliances nearby.  \n* If you detect any gas smell or feel unsafe, leave the property immediately.\n\nTo raise this as an **emergency** repair case (category *no_heating*, priority *emergency*), I’ll need to locate your account first. Could you please provide:\n\n1. Your **tenancy reference number**  \n2. Your **surname**\n\nOnce I have those, I’ll verify your identity and then create the emergency case. I’ll also explain exactly what will be recorded and ask for your consent before proceeding.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1831,
+        "completion_tokens": 1546,
+        "reasoning_tokens": 1381
+      }
+    }
+  ]
+}

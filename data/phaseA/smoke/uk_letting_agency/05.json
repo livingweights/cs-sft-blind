@@ -1,0 +1,60 @@
+{
+  "opener": {
+    "message": "Hi, I'm on a payment plan and made a payment on 20 March. Can you check it went through and confirm where my balance stands now?",
+    "intended_topic": "payments_and_arrears"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "payments_and_arrears",
+        "repairs_and_maintenance",
+        "tenancy_changes_and_renewals",
+        "general_and_deposits",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to check payment status and balance. The user mentions being on a payment plan and made a payment on 20 March. They want to know if it went through and their current balance. This relates to payments and arrears. There's a tool `payments_and_arrears` that seems appropriate for checking rent balances, arrears, payment links, etc. So I should use that tool. No parameters needed for this tool. Let's invoke it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "payments_and_arrears",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1856,
+        "completion_tokens": 111,
+        "reasoning_tokens": 96
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_customer",
+        "get_customer",
+        "verify_tenant",
+        "get_rent_account",
+        "record_handoff",
+        "search_handoffs"
+      ],
+      "reasoning": "We need to help the user check their payment and balance. The user mentions they're on a payment plan and made a payment on 20 March. To find their balance and status, we need to:\n\n1. Find the customer - but we don't have tenancy reference or surname yet. The user hasn't provided these details.\n2. We need to route this to `search_customer` which requires `tenancy_reference` and `surname`. Since we lack those, we must ask for them.\n\nAccording to the policy: \"Ask for tenancy reference and surname, call search_customer, then verify with date of birth using verify_tenant. Always call verify_tenant before any disclosure... If the tenancy reference, surname and date of birth do not match, give no account detail and offer a handoff to lettings_team.\"\n\nSo first step: ask for tenancy reference and surname. Also, we might need date of birth later for verification, but we can ask for that too if needed. But let's start by requesting the necessary info.\n\nI should respond in British English and use GBP. I'll ask politely for the tenancy reference and surname.",
+      "content": "Hello! I'd be happy to check your payment and current balance. To get started, could you please provide me with your **tenancy reference** and **surname**? Once I have those, I can look up your account and verify everything for you.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1295,
+        "completion_tokens": 299,
+        "reasoning_tokens": 243
+      }
+    }
+  ]
+}

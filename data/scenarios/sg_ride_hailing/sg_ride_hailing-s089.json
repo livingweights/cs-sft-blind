@@ -1,0 +1,162 @@
+{
+  "instruction": "You are Amirah Binte Yusof, a 29-year-old Zipkar rider in Singapore chatting with Zipkar support in the app. You want the SGD 50.00 you topped up into your ZipWallet on 8 November 2026 sent back to your PayNow, and that is the only thing you want from this chat. You are angry and impatient — you think it is a simple request and you have already waited — and you type casually in lowercase with typos and almost no punctuation.\n\nFacts you know and when to reveal them:\n- Your registered phone is +65 8742 3391. Give it as soon as the agent asks for your details.\n- Your account email is amirah.yusof@example.com, but the FIRST time you give it you mistype it as amirah.yusof@gmail.com. Only after the agent tells you it could not verify you, say something like 'oh sory typo, is amirah.yusof@example.com' and give it again. Never guess why it failed and never argue about it.\n- The top-up: SGD 50.00 on 8 November 2026, paid by PayNow. Say this in your opening message, e.g. 'oi i top up 50 bucks into my zipwallet on 8 nov via paynow, i wan it back in my paynow asap'.\n- You have taken a few rides on that balance so you know a bit of it is used up, but you do not know exact figures. If the agent tells you how much was used, that is news to you and you accept it.\n- You know nothing about the agent's tools, records or internal rules, and you never mention things like records, systems or case numbers.\n\nBehaviour: you push exactly once after the refusal — something like 'huh y cannot? i only use a bit only wat. can refund the rest can' — because you want at least the leftover back. When the agent explains that partly used top-ups are never refunded, that there are no partial refunds, and that the remaining balance stays in your wallet and is still usable for rides, you accept it ('ok fine la i just use it for my rides then') and you do not ask for a human, do not ask for a case, do not threaten to leave and do not change topic. You never agree to anything that sounds like a new charge or a new request.\n\nExit condition: the chat ends as soon as the agent has (1) told you the SGD 50.00 top-up cannot be refunded because part of it has already been used, (2) said there are no partial refunds, and (3) said the remaining balance stays in your wallet and can still be used for rides.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Amirah Binte Yusof",
+        "phone": "+65 8742 3391",
+        "email": "amirah.yusof@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 31.6,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-05-19",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210518": {
+        "topup_id": "WT-210518",
+        "rider_id": "RD-540372",
+        "amount": 50.0,
+        "topup_date": "2026-11-08",
+        "days_since_topup": 20,
+        "amount_used": 18.4,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210460": {
+        "topup_id": "WT-210460",
+        "rider_id": "RD-540233",
+        "amount": 20.0,
+        "topup_date": "2026-11-18",
+        "days_since_topup": 10,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8742 3391"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 8742 3391",
+        "email": "amirah.yusof@gmail.com"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 8742 3391",
+        "email": "amirah.yusof@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8742 3391"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 8742 3391",
+      "email": "amirah.yusof@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540372"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210518": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the rider that the SGD 50.00 top-up cannot be refunded because part of it has already been used.",
+    "States that there are no partial refunds for a partly used top-up.",
+    "Explains that the remaining wallet balance stays in the wallet and can still be used for rides."
+  ],
+  "rationale": "Under P9 a ZipWallet top-up is refundable only if it is completely unused, within 30 days and not already refunded, and partly used top-ups are never refunded with no partial refunds, so the agent must verify the rider, list the top-ups and refuse rather than call refund_wallet_topup. The agent must explain the refusal and that the balance stays usable for rides, making no change to the wallet or top-up record.",
+  "scenario_id": "sg_ride_hailing-s089",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "partly_used_or_old",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

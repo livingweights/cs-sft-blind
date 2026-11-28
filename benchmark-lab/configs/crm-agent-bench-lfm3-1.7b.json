@@ -1,0 +1,47 @@
+{
+  "label": "lfm3-1.7b-vanilla",
+  "benchmark": "CRM-Agent-Bench",
+  "harness_repo": "https://github.com/salesforce-misc/crm-agent-bench",
+  "harness_commit": "fc9575cf9bda085aa1f66d920fea944588005964",
+  "harness_dir": "third_party/crm-agent-bench",
+  "benchmark_version": "2.6.0",
+  "dataset_version": "1.5.0",
+  "agent": {
+    "provider": "openai",
+    "model": "LiquidAI/LFM3-1.7B",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api_key_env": null,
+    "checkpoint_revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "quantization": "bf16 (unquantized safetensors)",
+    "server": "vllm==0.34.0 on the JarvisLabs A30; start with server_args from configs/lfm3-1.7b-vllm-a30-bf16.json",
+    "thinking": "on (chat template default); reasoning parsed by vLLM's qwen3 reasoning parser, not replayed",
+    "scaffold": "upstream reference graph agents (src/agents/<domain>.yaml), unchanged"
+  },
+  "user_simulator": {
+    "provider": "litellm",
+    "model": "openrouter/openai/gpt-5-mini",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY"
+  },
+  "semantic_judge": {
+    "provider": "litellm",
+    "model": "openrouter/openai/gpt-5-mini",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY"
+  },
+  "protocol": {
+    "MAX_TURNS": "30",
+    "TASK_TIMEOUT": "1200",
+    "AGENT_STEP_TIMEOUT": "240",
+    "USER_STEP_TIMEOUT": "90",
+    "TEMPERATURE": "0.0",
+    "LLM_MAX_TOKENS": "16384",
+    "LLM_REASONING_EFFORT": "low",
+    "USER_LLM_REASONING_EFFORT": "low",
+    "JUDGE_LLM_REASONING_EFFORT": "low",
+    "USE_BURR": "1",
+    "OPENAI_REQUEST_TIMEOUT": "240",
+    "LITELLM_TELEMETRY": "false"
+  },
+  "notes": "Matches the paper's frozen first-round protocol (Table 3) except OPENAI_REQUEST_TIMEOUT, raised from the 120 s client default to the 240 s agent step budget so long thinking turns are not cut and retried. gpt-5-mini is reached through OpenRouter rather than OpenAI directly. LLM_REASONING_EFFORT only affects models the client classifies as reasoning models, so it is not sent to LFM3."
+}

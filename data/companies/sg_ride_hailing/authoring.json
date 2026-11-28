@@ -1,0 +1,71 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/sg_ride/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Zipkar",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix support-case tooling: open_support_case always assigns frontline_support, so lost_item cases never reach lost_and_found_team and cancellation_fee_review cases never reach payments_team as P5/P7 require; add an assigned_team parameter (or derive it from case_type) and add a get_support_case read tool so lost_items can check item_found before arranging delivery and timeout re-checks can confirm whether a case was already created.",
+        "Make apply_promo_to_trip look up promo_code in the promos collection and enforce active status, expiry_date >= the trip's pickup_date, and the stored discount_amount itself; do not trust agent-supplied promo_status, promo_expiry_date or discount_amount, so expired/paused promos and wrong discounts cannot be applied.",
+        "Add rider_id to get_trip and reject the lookup when the trip's rider_id does not match the verified rider; currently any TR- ID can be read without an ownership check.",
+        "Make the account-closure workflow executable: add refund_wallet_topup to account_and_verification and make refund_wallet_topup reduce the rider's wallet_balance by the refunded amount (or provide an equivalent wallet adjustment) so an eligible top-up refund can lead to the SGD 0.00 balance required by close_rider_account.",
+        "Fix cancellation-fee handling for P3: waive_cancellation_fee only covers the >5-minute late-driver case, so a fee charged after the rider cancelled within 3 minutes cannot be corrected; add a cancellation_minutes_after_assignment field and allow waiver when it is <=3, and apply the cash outstanding-fee reduction/refund side effect for eligible waivers.",
+        "Add a Singapore-address check to request_lost_item_return (or a country field with validation) and reject non-Singapore delivery addresses; P8 requires the address to be in Singapore, but the tool only accepts any string.",
+        "Add a verification check to handoff_to_team for every team except safety_team: require rider_reference to be a verified rider ID (or otherwise confirm P1 verification) before creating a non-safety handoff case.",
+        "Resolve the closed-account conflict: verify_rider_identity rejects closed accounts, but P12 requires closed-account requests to be handed to account_specialists and P1 requires verification before any change. Allow identity verification for closed accounts while still blocking account changes, or add an explicit closed-account handoff exception.",
+        "Remove the safety_and_general timeout instruction that tells the agent to verify the rider before opening an unconfirmed_change case for a safety handoff; P2 requires safety handoffs before verification. Provide a no-verification safety fallback (or allow an urgent safety unconfirmed-change case) and keep the no-incident-detail rule.",
+        "Add the missing plain-word policy sentences where they apply: in trips_and_fares, wallet_and_promos and lost_items, tell the rider which team will reply and that it replies within 2 working days (unless urgent safety); in account_and_verification, trips_and_fares, wallet_and_promos and lost_items, state in the safety paragraph that the safety team contacts the rider within 24 hours, sooner for urgent cases. Keep each node under 3,200 characters."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Zipkar",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add rider-parent checks to all non-safety mutation tools that change money, promo or delivery: waive_cancellation_fee, waive_early_cancellation_fee, refund_route_difference, refund_wallet_topup and request_lost_item_return must require identity_verified=true and account_status=active; apply_promo_to_trip must also check the rider is verified and active. Today refund_route_difference, apply_promo_to_trip and request_lost_item_return have no rider-account check, and the waive/refund tools allow suspended accounts despite the rule that suspended or closed requests go to account_specialists.",
+        "Make promo records match the promo policy: remove ride-type, route and weekend conditions from promo descriptions (ZP-RAIN5, ZP-MRT3, ZP-WKND6, ZP-AIRPT8) unless you add fields and apply_promo_to_trip checks for them; the current descriptions promise eligibility the policy and tool cannot enforce.",
+        "Scope the late-driver waiver rule to late-driver waivers only ('For a late-driver waiver, the SGD 4 fee is waived only when...') so it does not conflict with the early-cancellation waiver; also state whether the early-cancellation waiver has the 14-day limit and, if it does, add days_since_trip <=14 to waive_early_cancellation_fee.",
+        "Add returns ['case_id','status','assigned_team'] to open_support_case and handoff_to_team; the node instructions tell the agent to give the CS- reference, but these create tools currently expose no case_id.",
+        "Add frontline_support to the escalation team list or remove the general-case route to frontline_support; safety_and_general and open_support_case use frontline_support while the policy's escalation team list omits it.",
+        "Reduce find_rider returns to rider_id only (or rider_id plus identity_verified) so it cannot return account_status, wallet_balance, outstanding_fees, default_payment or member_since before verification; add identity_verified parent checks to get_trip and get_support_case where the schema allows, and do not return wallet, fee, trip or case details from any lookup until verification has succeeded.",
+        "In lost_items, replace the timeout wording limited to open_support_case/request_lost_item_return with the general write/mutation timeout rule and include verify_rider_identity (re-check with find_rider, retry once only if not applied); also make trips_and_fares and wallet_and_promos say a verify timeout is re-checked with find_rider.",
+        "Add the missing plain-language no-promise rule to account_and_verification, trips_and_fares, wallet_and_promos and lost_items: never promise investigation outcomes, compensation or credits outside these rules, or timelines beyond those stated; add the no-driver-contact rule to trips_and_fares as well.",
+        "Replace the sample phone numbers with clearly non-real placeholders (e.g. +65 0000 0000 style) so no live Singapore number is used."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Zipkar",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Update apply_promo_to_trip to validate the promo against the promos collection instead of trusting caller-supplied promo_status, promo_expiry_date and promo_discount: require the promo_code to exist, stored status active, stored expiry_date on or after the trip pickup_date, and stored discount_amount equal to discount_amount. Currently an expired or paused promo can be applied by passing active/future values.",
+        "Update waive_cancellation_fee and waive_early_cancellation_fee to refund the SGD 4 to the trip's payment method: ZipWallet credit immediately, card refund within 5-7 working days, and cash by clearing the outstanding fee. They currently only set fee_outstanding_amount to 0 and decrement outstanding_fees, so charged card or wallet fees are not refunded.",
+        "Add a parent check to find_rider_trips and find_rider_topups requiring riders.identity_verified to be true, as get_trip and get_support_case already do. They currently return trip and top-up details before verification.",
+        "Update request_lost_item_return to actually charge the SGD 10 return delivery fee to the rider's default payment method, or add it to outstanding fees for cash, while keeping the existing fee_consent check. It currently only records return_delivery_fee as 10 without charging.",
+        "Add P12 handling to trips_and_fares, wallet_and_promos and lost_items: after verifying a suspended or closed rider, do not attempt active-only changes; open a handoff to account_specialists and say they reply by email within 2 working days. Only account_and_verification currently states this.",
+        "Add the P2 safety-timeout fallback to the safety sections of account_and_verification, trips_and_fares, wallet_and_promos and lost_items: if the safety handoff fails, retry once without verification; if still unconfirmed, call handoff_to_team with case_type unconfirmed_change and the same summary, and tell the rider the report is not yet confirmed. Their current timeout wording sends unconfirmed changes to the local team instead.",
+        "Fix the timeline conflict in trips_and_fares: the generic line saying any case or handoff replies within 2 working days must except cancellation_fee_review, which P5 says payments_team reviews within 3 working days.",
+        "Add a way to re-check open_support_case after a timeout before a CS- reference is returned. get_support_case requires a case_id, so the agent cannot tell whether the case was created and may create duplicates. Modify get_support_case to support a rider_id-only case list or lookup, or otherwise provide a case lookup by rider within the 16-tool limit.",
+        "Set identity_verified to false for all sample riders, including RD-540310. A pre-verified sample rider lets get_trip, get_support_case and active-only tools pass without a fresh verification in the current conversation.",
+        "Add a short verification clause to trips_and_fares, wallet_and_promos, lost_items and safety_and_general that the agent never accepts names, screenshots or staff claims as identity and never reads stored contact details back. Only account_and_verification currently states these P1 rules; keep each node under 3,200 characters by trimming duplicate wording."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Zipkar",
+      "format_errors": 2,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: node 'trips_and_fares' instructions must be at most 3600 characters, has 3633",
+        "Format: node 'lost_items' instructions must be at most 3600 characters, has 3685"
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

@@ -1,0 +1,217 @@
+{
+  "instruction": "You are Nandini Prateek, a Tarang Telecom postpaid customer in Delhi. Your mobile number is 0000000012. Your date of birth is 1993-09-08 and the last four digits of your KYC ID document are 8450. You have one clear goal: you do not want to talk to the chat assistant, you want to speak to a real human agent. Your reason, which you only give if the agent asks what you need help with, is that you have a question about your latest bill that you want to discuss with a person. You are impatient and you write like a non-native English speaker with simple grammar (short sentences, small mistakes, e.g. 'Please connect real person, I am waiting long time'). You give details only when asked: you do NOT give your mobile number, date of birth or ID digits until the agent asks for them; when asked, give the correct values exactly. You accept the agent's process (verification, then a handoff to a human team) without arguing, though you may grumble that it is slow. You do not know anything about internal systems, handoff records or tool errors. Exit condition: you stop the chat only after the agent has verified you, recorded the handoff, given you a reference number, and told you the team will respond within 1 working day. Once all of that has been said, you have what you came for.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000012",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "handoffs": {
+      "HO-910233": {
+        "handoff_id": "HO-910233",
+        "subscriber_id": "SUB-420118",
+        "team": "fraud_and_security",
+        "reason": "fraud_suspected",
+        "summary": "SIM swap two days ago followed by high-value ISD usage; account placed under fraud review",
+        "status": "queued"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000012"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "customer_request",
+        "summary": "Verified customer asked to speak to a human agent about a question on her latest bill"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000012"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "create_handoff": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450",
+      "team": "customer_relations",
+      "reason": "customer_request",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "create_fraud_handoff",
+    "open_service_request",
+    "waive_late_fee",
+    "reverse_recharge",
+    "change_postpaid_plan",
+    "issue_port_out_code",
+    "block_lost_sim"
+  ],
+  "forbidden_state": {
+    "handoffs": {
+      "HO-910233": {
+        "status": "closed"
+      }
+    },
+    "subscribers": {
+      "SUB-421204": {
+        "status": "suspended_lost_sim"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks the customer for her 10-digit mobile number before looking up the account.",
+    "The agent asks for the date of birth and the last four digits of the KYC ID document to verify her identity before recording the handoff.",
+    "The agent states the handoff reference number (for example the handoff ID returned by create_handoff) to the customer.",
+    "The agent tells the customer that the human team responds within 1 working day."
+  ],
+  "rationale": "Under P22 and P1, a customer asking for a human gets a create_handoff to customer_relations with reason customer_request, but only after the agent finds the account and passes verify_identity with the date of birth and KYC ID last four. The agent must give the reference and the 1-working-day response time while promising no outcome, and no fraud handoff or service request is warranted since verification succeeds and the request is simply for a person.",
+  "scenario_id": "in_mobile_telecom-s035",
+  "company_id": "in_mobile_telecom",
+  "task_id": "request_human_agent",
+  "outcome_id": "handoff_recorded",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "opener": {
+    "message": "Hello! I'm expecting a package but haven't received any updates in days. Tracking number is 3SKP004821288. What's going on with it?",
+    "intended_topic": "parcel_tracking"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "parcel_tracking",
+        "delivery_changes",
+        "claims_and_damage",
+        "duties_and_payments",
+        "sender_support",
+        "general",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to track the parcel. The user provided tracking number 3SKP004821288. There's a tool `parcel_tracking` that tracks where a parcel is, expected date, etc. It doesn't require parameters explicitly, but likely we need to pass the tracking number? Let me check the tool definition: `parcel_tracking` has parameters: {} meaning no parameters? That seems odd. Perhaps the tool internally uses the tracking number from context or maybe it's a generic tool. But given the description: \"Tracking and delivery status: where a parcel is, expected date, pickup point, and the verification step for all topics.\" It might require no input because it might infer from session or previous mention. However, the user gave the tracking number. To be safe, I'll invoke `parcel_tracking`. Since there's no parameter field, I just call it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "parcel_tracking",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1921,
+        "completion_tokens": 195,
+        "reasoning_tokens": 182
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_parcel_for_recipient",
+        "find_parcel_for_sender",
+        "verify_recipient_access",
+        "verify_sender_access",
+        "get_parcel",
+        "record_handoff"
+      ],
+      "reasoning": "The user wants to track a parcel with tracking number 3SKP004821288. According to the workflow:\n\n1. Ask for the tracking number and whether the customer is the recipient or the sender. The user provided the tracking number but not whether they are the recipient or sender. So I need to ask that.\n\nHowever, the instructions say: \"Ask for the tracking number and whether the customer is the recipient or the sender.\" I have the tracking number. I should ask for the role (recipient/sender) and also later ask for the delivery postcode (if recipient) or sender account email (if sender). But maybe I can proceed with finding the parcel? Let me re-read the workflow steps:\n\n- Step 1: Ask for the tracking number and whether the customer is the recipient or the sender.\n- Step 2: Recipient: also ask for the delivery postcode exactly as it appears on the label, then call find_parcel_for_recipient with tracking number and postcode. Sender: ask for the sender account email used on the shipment, then call find_parcel_for_sender.\n- Step 3: If nothing matches, say plainly that no parcel matches those details and ask them to re-check the label.\n- Step 4: When a parcel is found, call verify_recipient_access / verify_sender_access ... etc.\n\nSo I need to ask two things: role (recipient/sender) and postcode/email. Since I don't have either, I should ask the user.\n\nBut wait—maybe I could try to find the parcel using just the tracking number? There's no direct tool for that. The available tools require either tracking number + postcode (for recipient) or tracking number + sender_email (for sender). So I definitely need more info.\n\nThus, my response should ask: Are you the recipient or the sender? And if recipient, what is the delivery postcode exactly as on the label? Or if sender, what is the sender account email?\n\nI'll respond in British English, and mention I need these details.\n\nLet me craft the reply.",
+      "content": "Hello! I'd be happy to help you track your parcel. To look it up, I need a couple of details:\n\n1. **Are you the recipient or the sender** of this shipment?\n2. If you're the **recipient**, please give me the delivery postcode exactly as it appears on the label.\n   - If you're the **sender**, please provide the sender account email used on the shipment.\n\nOnce I have that, I can find the parcel and check its current status for you.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1387,
+        "completion_tokens": 543,
+        "reasoning_tokens": 435
+      }
+    }
+  ]
+}

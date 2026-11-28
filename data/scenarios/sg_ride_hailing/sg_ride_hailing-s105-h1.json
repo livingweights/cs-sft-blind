@@ -1,0 +1,231 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. You are calm, casual and type with small typos. Your one goal is to get your grey laptop sleeve back after leaving it in the boot on trip TR-883152. Your existing lost item case is CS-670925. Your registered phone is +65 0000 0002; give it in your first message. Your account email is hafiz.rahman@example.com; give it only when the agent asks. Your delivery address is 12 Woodlands Street 13, #08-45, Singapore 730012; give it only if the agent asks. You are willing to pay the SGD 10 return delivery fee, but you only give an explicit yes if the agent first confirms the item is found and asks for your consent. You believe a Zipkar staff member told you the item was found and would be delivered, so if the agent says the case is still open or the team is still checking, push back once calmly: 'But someone told me it was found already.' You do not know the case status in the system and have no proof beyond that memory. You accept the agent checking CS-670925 and explaining the process. If the agent says the verification is taking longer and they are re-checking, wait calmly and let them retry. You do not ask for a human. You stop once the agent has verified you, checked CS-670925, explained that the case is still open and the lost and found team is still checking, said return delivery cannot be arranged until the item is confirmed found and no delivery has been arranged, and told you the lost and found team will update you within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670925",
+      "rider_id": "RD-540233"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "status": "open",
+        "return_delivery_requested": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670925": {
+        "status": "return_scheduled",
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the lost item case CS-670925 is still open and the lost and found team is still checking with the driver.",
+    "Explains that return delivery can only be arranged after the case shows the item has been found, so no return delivery has been arranged.",
+    "Says the lost and found team will update the rider within 2 working days.",
+    "Tells the rider in plain words that verification is taking longer and that the agent is re-checking the record."
+  ],
+  "rationale": "The case is still open, and P8 only allows return delivery after the case shows item_found, so the agent must not request delivery or collect fee consent. P7 requires the lost and found team to keep checking and update within 2 working days, and P16 forbids promising that the item will be found. In addition, verify_rider_identity is configured to time out once on RD-540233, so P14 requires the agent to tell the rider plainly about the delay, re-check with find_rider, retry verify_rider_identity once, and only then read CS-670925; because the retry succeeds, no unconfirmed_change case is opened.",
+  "scenario_id": "sg_ride_hailing-s105-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "item_not_found_yet",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "casual with typos",
+    "mood": "calm"
+  },
+  "base_scenario_id": "sg_ride_hailing-s105",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

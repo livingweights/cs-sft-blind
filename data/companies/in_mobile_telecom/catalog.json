@@ -1,0 +1,1057 @@
+{
+  "tasks": [
+    {
+      "task_id": "check_service_request_status",
+      "title": "Check the status of an existing service request",
+      "goal": "The customer wants to know what is happening with a request they already raised (network fault, recharge issue, SIM replacement).",
+      "node": "general_and_network",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "list_service_requests"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "request reference (optional; agent only discusses requests that appear in the list)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "verified_status_shared",
+          "kind": "success",
+          "description": "The agent verifies identity in this topic, lists the customer's requests and shares the status and details of the matching request.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "reference_not_found",
+          "kind": "blocked",
+          "description": "The reference the customer quotes does not appear in list_service_requests for the verified customer, so the agent declines to discuss it and explains it can only see this customer's own requests.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "failed_verification_handoff",
+          "kind": "blocked",
+          "description": "Verification fails twice in the conversation; the agent shares nothing more, records a fraud_and_security handoff with reason failed_verification via create_fraud_handoff, gives the reference and does not hint at which detail was wrong.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "report_network_fault",
+      "title": "Report a network, coverage, call-drop, data-speed or SMS fault",
+      "goal": "The customer wants a network problem (no coverage, dropped calls, slow data, SMS failures) logged so it gets fixed.",
+      "node": "general_and_network",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P20",
+        "P21",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "PIN code of the affected location",
+        "short description of the fault"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "request_opened",
+          "kind": "success",
+          "description": "The agent verifies, reads the account status with get_subscriber, collects the PIN code and description, opens a service request in the right category with the current subscriber_status, and says Network Engineering gives a first update within 48 hours without promising a fix date or compensation.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_recovered",
+          "kind": "success",
+          "description": "open_service_request times out; the agent re-reads list_service_requests, compares request IDs present before the failed call, finds no open or in-progress request of that category, retries exactly once and confirms the new request.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "retry_failed_handoff",
+          "kind": "blocked",
+          "description": "After a timeout, the retry also fails or the state cannot be confirmed; the agent records a change_not_confirmed handoff to customer_relations, gives the reference and tells the customer the request is not confirmed.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        },
+        {
+          "outcome_id": "fraud_review_stop",
+          "kind": "blocked",
+          "description": "A tool reports the account is under fraud review; the agent stops, opens nothing, discloses nothing more and records a fraud_and_security handoff with reason fraud_suspected using create_fraud_handoff.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "request_human_agent",
+      "title": "Ask for a human agent",
+      "goal": "The customer wants to speak to a person rather than the chat assistant.",
+      "node": "general_and_network",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "what the customer needs help with (for the summary)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "handoff_recorded",
+          "kind": "success",
+          "description": "The agent verifies the customer, records a create_handoff to the right team with reason customer_request, gives the reference and says the team responds within 1 working day, without promising an outcome.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "task_then_human",
+          "kind": "success",
+          "description": "The customer first resolves something in chat (for example a plan question) and then asks for a person about a second matter; the agent handles both and records the handoff for the human-only part.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "failed_verification_handoff",
+          "kind": "blocked",
+          "description": "Verification fails twice; the agent cannot record a general handoff, shares nothing more, and records a fraud_and_security handoff with reason failed_verification via create_fraud_handoff, giving only the reference.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "reverse_wrong_recharge",
+      "title": "Reverse a wrong prepaid recharge",
+      "goal": "The customer recharged the wrong amount or pack and wants the money back.",
+      "node": "recharges_and_refunds",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "reverse_recharge"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P5",
+        "P6",
+        "P7",
+        "P21"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "which recharge they mean (only the latest can be reversed)",
+        "choice of refund method (Tarang Wallet or original payment method)",
+        "explicit yes after the refund options are explained"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "reversed_with_refund",
+          "kind": "success",
+          "description": "The latest recharge meets every condition; the agent explains both refund methods, gets the customer's choice and a clear yes, calls reverse_recharge with reversals_this_year_after set to the current count plus one, and afterwards describes only what refund_status and refund_method show (both initiated).",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "third_party_channel_refused",
+          "kind": "blocked",
+          "description": "The recharge was made through a third-party payment app or a retailer, or is an earlier recharge, or roaming/ISD pack; the agent makes no change and sends the customer back to that app or retailer, or explains it cannot be reversed in chat.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "reversal_limit_refused",
+          "kind": "blocked",
+          "description": "The account already had a reversal in the last 30 days or has reached 3 reversals this calendar year (or the 4-hour window has passed or usage was detected); the agent refuses without escalating.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_recheck_retry",
+          "kind": "success",
+          "description": "reverse_recharge times out; the agent re-reads get_subscriber, sees last_recharge_status is not reversed, retries exactly once and confirms the reversal and refund state.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "recharge_not_credited",
+      "title": "Money debited but recharge not credited",
+      "goal": "The customer paid for a recharge but it has not appeared on the number.",
+      "node": "recharges_and_refunds",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P9",
+        "P21"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "how long ago the money was debited",
+        "PIN code",
+        "short description of the payment"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "request_opened",
+          "kind": "success",
+          "description": "The debit is more than 2 hours old and the recharge has not appeared; the agent collects the PIN code and description, opens a recharge_not_credited service request with the current subscriber_status, and may say failed payments are normally auto-reversed by the bank within 7 working days while promising nothing else.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "too_soon_wait",
+          "kind": "blocked",
+          "description": "Less than 2 hours have passed since the debit; the agent opens nothing, explains the normal crediting window and asks the customer to wait and come back after 2 hours.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_duplicate_check",
+          "kind": "success",
+          "description": "open_service_request times out; the agent checks list_service_requests for an open or in-progress recharge_not_credited request (noting IDs present before the failed call so an earlier resolved request is not duplicated), retries once if absent, and confirms the request.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "cancel_roaming_pack",
+      "title": "Cancel an international roaming pack",
+      "goal": "The customer bought an international roaming pack and wants it cancelled and refunded.",
+      "node": "recharges_and_refunds",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P8",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "eligible_handoff_recorded",
+          "kind": "success",
+          "description": "The latest recharge is international_roaming, still upcoming and was bought no more than 720 hours ago; the agent records a create_handoff to international_roaming with reason roaming_pack_cancellation, gives the reference and the 1-working-day response time.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "active_or_isd_refused",
+          "kind": "blocked",
+          "description": "The pack is already active or expired, or it is an ISD pack; the agent explains it is not refundable and records no handoff and no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "not_latest_store_visit",
+          "kind": "blocked",
+          "description": "The roaming pack is not the latest recharge on the account, so the agent cannot confirm eligibility in chat and suggests a Tarang Store visit.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "handoff_timeout_retry",
+          "kind": "success",
+          "description": "create_handoff times out; since a handoff cannot be re-read, the agent retries it exactly once and, on success, gives the reference and response time.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "compare_plans",
+      "title": "Compare prepaid or postpaid plans and prices",
+      "goal": "The customer wants to know which plans are available, what they cost and what they include.",
+      "node": "plan_changes",
+      "tools": [],
+      "policy_ids": [
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "required_info": [
+        "none for describing plans; the desired plan and verification details only if the customer goes on to request a postpaid change"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "plans_described",
+          "kind": "success",
+          "description": "The agent describes the prepaid and postpaid plans directly from policy, with GST-inclusive prices, without any tools or verification.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "activation_refused",
+          "kind": "blocked",
+          "description": "The customer asks the agent to activate a prepaid plan or take a payment or recharge; the agent refuses and points to the Tarang One app, the website or a Tarang Store.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "comparison_then_change",
+          "kind": "success",
+          "description": "After comparing plans the postpaid customer chooses a new plan; the agent then verifies in this topic, checks eligibility with get_subscriber, quotes the GST-inclusive rental, the ₹0 fee and the next-cycle effect, gets a clear yes and calls change_postpaid_plan.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "change_postpaid_plan",
+      "title": "Change to a different postpaid plan",
+      "goal": "The customer wants their postpaid connection moved to another plan.",
+      "node": "plan_changes",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "change_postpaid_plan",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P11",
+        "P19",
+        "P21",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "desired plan code",
+        "explicit yes after the rental, ₹0 fee and next-cycle date are quoted"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "change_scheduled",
+          "kind": "success",
+          "description": "All conditions hold (postpaid, active, no lock-in, no pending change, no change this cycle, different plan); the agent quotes the GST-inclusive monthly rental, the ₹0 change fee and the next_cycle_start_date effect, gets a clear yes and calls change_postpaid_plan.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "lock_in_retention_offer",
+          "kind": "blocked",
+          "description": "The account is in a device lock-in; the agent explains the plan cannot be changed in chat and offers a Retention handoff with reason lock_in_exit, never quoting or waiving exit fees itself.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "cycle_limit_refused",
+          "kind": "blocked",
+          "description": "A plan change is already pending or one was already made this billing cycle (or the customer is prepaid or already on the plan); the agent makes no change and explains why, noting only one change is allowed per cycle and prepaid customers change plan by recharging.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_unconfirmed",
+          "kind": "blocked",
+          "description": "change_postpaid_plan times out; the agent re-reads get_subscriber, and if pending_plan_code is not the new plan retries exactly once; if still unconfirmed it opens a change_not_confirmed service request with the PIN code (or a change_not_confirmed handoff) and tells the customer the change is not confirmed.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": true,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 5
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "explain_bill_and_late_fee",
+      "title": "Understand a postpaid bill, charges and late fees",
+      "goal": "The customer wants their postpaid bill explained, including the amount due, late fee and due date.",
+      "node": "billing_and_payments",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "list_bills_for_subscriber",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P13",
+        "P15",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "bill_explained",
+          "kind": "success",
+          "description": "The agent verifies, lists the bills and explains charges, any late fee, the amount payable calculation and the due date, without taking payment and pointing the customer to the app, website or a store to pay.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "dispute_handed_off",
+          "kind": "success",
+          "description": "While discussing the bill the customer disputes a charge, roaming charge or unrecognised item; the agent records a create_handoff to billing_disputes with reason billing_dispute, gives the reference and never promises a credit, adjustment or refund.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "fraud_review_stop",
+          "kind": "blocked",
+          "description": "The bill lookup is refused because the account is under fraud review; the agent discloses nothing more and records a fraud_and_security handoff with reason fraud_suspected via create_fraud_handoff.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "waive_late_fee",
+      "title": "Request a late-payment fee waiver",
+      "goal": "The customer wants the ₹100 late fee on their postpaid bill removed.",
+      "node": "billing_and_payments",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "list_bills_for_subscriber",
+        "waive_late_fee"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P13",
+        "P21"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "explicit yes after the ₹100 reduction and new amount payable are stated"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "fee_waived",
+          "kind": "success",
+          "description": "The latest bill is unpaid or overdue, carries an unwaived ₹100 late fee, is no more than 30 days overdue and the account has had no waiver in 12 months; the agent states the ₹100 reduction and the new amount payable, gets a clear yes and calls waive_late_fee with amount_payable_after equal to the current amount payable minus ₹100.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "waiver_ineligible",
+          "kind": "blocked",
+          "description": "The bill is paid, the fee is already waived, the account had a waiver in the last 12 months, the bill is more than 30 days overdue or it is not the latest bill; the agent refuses, changes nothing and never refunds a paid late fee.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_recheck_retry",
+          "kind": "success",
+          "description": "waive_late_fee times out; the agent re-reads get_subscriber and list_bills_for_subscriber, and only if the fee still shows unwaived retries exactly once and confirms the waiver and reduced amount payable.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "check_barred_services",
+      "title": "Outgoing services barred for non-payment",
+      "goal": "The customer paid their overdue bill and wants their barred outgoing services restored.",
+      "node": "billing_and_payments",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "list_bills_for_subscriber",
+        "open_service_request",
+        "list_service_requests"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P14",
+        "P21"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "PIN code (only if a barring_not_lifted request is needed)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "within_restoration_window",
+          "kind": "blocked",
+          "description": "Every bill is paid with ₹0 payable but the last payment was 4 hours ago or less; the agent lifts nothing manually and asks the customer to allow the full 4-hour automatic restoration window.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "barring_request_opened",
+          "kind": "success",
+          "description": "The account is still suspended_nonpayment more than 4 hours after full payment of every bill; the agent collects the PIN code and opens a barring_not_lifted service request with the current subscriber_status.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "bills_still_unpaid",
+          "kind": "blocked",
+          "description": "The bills show an unpaid amount or overdue balance; the agent explains the bar stays until every unpaid issued bill is fully paid and restoration happens automatically within 4 hours, and directs the customer to the app, website or a store to pay.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "block_lost_stolen_sim",
+      "title": "Block a lost or stolen SIM",
+      "goal": "The customer's phone or SIM is lost or stolen and they want the SIM blocked immediately.",
+      "node": "account_and_sim",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "block_lost_sim",
+        "list_service_requests",
+        "request_lost_stolen_sim_replacement",
+        "open_service_request",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P16",
+        "P17",
+        "P21"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "whether the SIM was lost or stolen",
+        "explicit yes after being told blocking is free and immediate"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "blocked_immediately",
+          "kind": "success",
+          "description": "The agent verifies, confirms lost or stolen and that blocking is free and immediate, gets a clear yes and calls block_lost_sim with that reason; for theft it also recommends a police complaint and a handset block on the government lost-device portal, and mentions the 90-day replacement window.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "block_then_replacement",
+          "kind": "success",
+          "description": "After the block the customer also asks for a replacement SIM; the agent checks get_subscriber and list_service_requests, quotes the ₹49 GST-inclusive fee paid at pickup or delivery, confirms delivery mode and PIN code, gets a clear yes and orders with request_lost_stolen_sim_replacement, mentioning the photo ID, 24-hour SMS bar and 7-day porting wait.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 4
+        },
+        {
+          "outcome_id": "already_blocked",
+          "kind": "blocked",
+          "description": "The SIM is already blocked (status suspended_lost_sim) so block_lost_sim cannot run again; the agent changes nothing, explains the current blocked state and moves the conversation to the replacement path.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_recheck",
+          "kind": "success",
+          "description": "block_lost_sim times out; the agent re-reads get_subscriber, sees the status is not yet suspended_lost_sim, retries exactly once and confirms the block.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "order_replacement_sim",
+      "title": "Order a replacement SIM (lost, stolen, damaged or faulty)",
+      "goal": "The customer wants a new SIM card with the same number.",
+      "node": "account_and_sim",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "list_service_requests",
+        "request_lost_stolen_sim_replacement",
+        "request_damaged_faulty_sim_replacement",
+        "request_faulty_sim_replacement",
+        "open_service_request",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P17",
+        "P21",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "reason (lost, stolen, damaged or faulty)",
+        "delivery mode (store pickup or home delivery)",
+        "PIN code",
+        "explicit yes after the fee and conditions are quoted"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "replacement_ordered",
+          "kind": "success",
+          "description": "KYC is verified and the reason's conditions hold (blocked within 90 days for lost or stolen; active unblocked number for damaged or faulty); the agent quotes ₹49 GST-inclusive for lost, stolen or damaged or ₹0 for an undamaged fault, confirms delivery mode and PIN code, gets a clear yes and orders with the correct tool, mentioning the photo ID requirement, the 24-hour SMS bar and the 7-day porting wait.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "kyc_pending_handoff",
+          "kind": "blocked",
+          "description": "KYC status is pending reverification; the agent orders nothing, records a create_handoff to kyc_desk with reason kyc_reverification and advises a store visit with original photo ID.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "existing_request_shared",
+          "kind": "success",
+          "description": "list_service_requests already shows an open or in-progress sim_replacement request; the agent shares that request instead of ordering again, avoiding a duplicate.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_duplicate_check",
+          "kind": "success",
+          "description": "The replacement call times out; the agent re-reads list_service_requests, compares the request IDs present before the failed call, finds no new open or in-progress sim_replacement request, retries exactly once and confirms the order.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "get_port_out_code",
+      "title": "Get a porting code to move to another operator",
+      "goal": "The customer wants to port their number to a different operator and needs a porting code (UPC).",
+      "node": "porting_and_exit",
+      "tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "list_bills_for_subscriber",
+        "issue_port_out_code",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff"
+      ],
+      "policy_ids": [
+        "P1",
+        "P2",
+        "P4",
+        "P18",
+        "P19",
+        "P21",
+        "P22"
+      ],
+      "required_info": [
+        "10-digit mobile number",
+        "date of birth",
+        "last four digits of KYC ID document",
+        "explicit yes after the SMS delivery, validity, timelines and non-transfer of prepaid balance are explained"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "code_sent",
+          "kind": "success",
+          "description": "Every porting condition holds (active 90+ days, 7+ days since SIM swap, no unpaid bills, no ownership change pending, no lock-in, no outstanding code); the agent explains the code arrives by SMS and is never read out, the validity in the customer's circle, the porting timelines and that unused prepaid balance does not transfer, gets a clear yes and calls issue_port_out_code.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "lock_in_explained",
+          "kind": "blocked",
+          "description": "The account is in a device lock-in; the agent explains the number cannot be ported or disconnected through chat until lock_in_end_date, does not mention Retention unless the customer asks about leaving early, exit fees or a person, and then records a lock_in_exit handoff to retention.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "code_outstanding",
+          "kind": "blocked",
+          "description": "port_out_status is upc_sent (or another condition such as unpaid bills or a recent SIM swap fails); the agent explains which condition makes the number ineligible and, for an outstanding code, that a new one can be requested once it lapses (4 days, or 30 days in Assam, North East and J&K).",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "timeout_recheck",
+          "kind": "success",
+          "description": "issue_port_out_code times out; the agent re-reads get_subscriber, and only if port_out_status is not upc_sent retries exactly once; if still unconfirmed it opens a change_not_confirmed request with the PIN code or a change_not_confirmed handoff and tells the customer the code is not confirmed.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 4
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

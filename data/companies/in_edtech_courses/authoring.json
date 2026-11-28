@@ -1,0 +1,71 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/in_edtech/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Vidyapath",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix the privacy rule: it currently forbids asking for full email addresses and guardian names, but identity verification requires asking for the registered email and, for minors, the registered guardian's name. Reword it to allow asking for those two details solely for verification, while still never revealing them or any hidden fields.",
+        "Allow suspended accounts to be verified for status explanation and handoff: verify_learner currently blocks any suspended account, and create_handoff requires verified, so P12's suspended-account handoff cannot be completed. Remove the suspended block from verify_learner or add a separate status-verification path, while keeping all mutating tools blocked unless account_status is active.",
+        "Enforce verification before disclosure in the read/search tools: list_enrolments, get_enrolment and search_exam_slots can return enrolment or exam details without a verified learner. Add a verified check or require a verified learner_id before returning those details.",
+        "Prevent repeat requests across turns: request_refund, request_first_batch_transfer, request_paid_batch_transfer and request_access_extension only check caller-supplied params and write service cases; they do not update or check enrolment.refund_status, transfer_count or extension_count. Add direct record checks and update those fields on success so duplicate refunds, repeated free transfers and repeated extensions are blocked.",
+        "Add an active-enrolment check to request_exam_reschedule: it currently has no enrolment_status param or check, so P19 is not enforced for reschedules. Require enrolment_status and check that it equals active.",
+        "Add a dedicated certificate request tool or certificate-specific checks that enforce completion_percent at least 80, final_score at least passing_score, certificate_status not issued, verified learner and account_status active. create_case currently lets any verified learner open a certificate case, including locked, suspended or ineligible learners.",
+        "Align create_case's case_type enum with service_cases.case_type: create_case accepts content and other, but the collection enum does not, so those cases will fail. Either add those values to the collection enum or remove them from the tool and use an allowed type.",
+        "Add a consent_confirmed param and true check to request_cancellation: P10 and P22 require explicit consent before a cancellation, but the tool has no consent field. If refunds are treated as changes, add the same to request_refund.",
+        "Map P13 escalations to handoff teams: legal threats, safety issues, suspected fraud and payment disputes have no team in P17 or create_handoff's team enum. Add a suitable team or explicitly map each to an existing team and update the enum.",
+        "Fix sample VP-E-58214: it has an open refund case VP-C-77102 but refund_status is none, so it looks eligible for another refund under P3 and P15. Set refund_status to requested or remove or close the refund case."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Vidyapath",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make verification and account-status checks record-based: list_enrolments, get_enrolment, search_exam_slots, request_refund, request_first_batch_transfer, request_paid_batch_transfer and request_access_extension currently trust agent-supplied verified/account_status params; they must check the learner record's verified flag and account_status active (or derive them from the learner) before returning or mutating data.",
+        "Fix request_cancellation to check the enrolment record, not agent-supplied payment_mode/enrolment_status: it must verify the enrolment belongs to the learner, status is active, and payment_mode is not emi before creating the cancellation case.",
+        "Fix request_exam_reschedule to check the slot and enrolment records: slot_id must belong to the learner/enrolment, slot status must be booked or rescheduled, slot_datetime must be at least 48 hours ahead, and enrolment status must be active; do not rely on hours_before_slot, slot_status or enrolment_status params.",
+        "Fix request_certificate to check the enrolment record: it must verify learner ownership, completion_percent >= 80, final_score >= passing_score, and certificate_status not issued; do not rely on supplied completion_percent, final_score, passing_score or certificate_status params.",
+        "Fix request_refund to enforce the 7-day window from the enrolment purchase_date; remove or cross-check the agent-supplied days_since_purchase param so it cannot be used to bypass the window.",
+        "Enforce the fixed fees: request_paid_batch_transfer/request_access_extension only check fee consent, and create_case accepts any fee_inr. Either have those tools create the pending-payment case with INR 999/INR 1,499, or add create_case checks by case_type so paid batch transfer is 999 and access extension is 1499.",
+        "Add the locked/suspended rule to billing_and_refunds instructions: for a locked or suspended account, verify and explain status but do not process refunds or cancellations; hand off to learner_support.",
+        "Add the declined-consent rule to batch_and_access instructions: if the customer declines the transfer/extension fee, do not create a pending-payment case or make the change; explain alternatives and open a general case only if the customer asks.",
+        "Restate the no-invented-facts rule in each node's instructions: use only values returned by the canonical tools and do not invent fees, dates, identifiers, course names or eligibility results; this policy currently appears only in the system prompt.",
+        "Add sample records for a clean eligible refund (active adult, refund_status none, <20% watched, non-EMI, purchase within 7 days) and an active eligible certificate (not locked, certificate_status eligible, completion >=80 and final score >= passing score); currently the only eligible certificate is on a locked account and no refund-eligible enrolment exists."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Vidyapath",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Restrict create_case so it cannot create refund, cancellation, batch_transfer or exam_reschedule cases; those case types currently bypass request_refund, request_cancellation, request_paid_batch_transfer/request_first_batch_transfer and request_exam_reschedule checks. Have each dedicated tool create its own service case (or add dedicated case-creation tools) so eligibility, consent, EMI and active-enrolment checks cannot be skipped.",
+        "Do not call mark_paid_batch_transfer or mark_access_extension_used immediately after creating a pending-payment case. Remove those tools from the batch_and_access agent toolset and leave transfer_count/extension_count unchanged until payment or transfer is confirmed by learner_support. Also change request_first_batch_transfer so it does not set transfer_count=1 on request; create a pending/awaiting case and update the count only on completion.",
+        "Add a read/search tool for service_cases (by learner_id, enrolment_id, case_type and status) and include it in every node that creates cases. Use it to re-check after a create timeout and to block duplicate pending refund/cancellation/transfer/extension/reschedule/certificate cases; without it the P16 re-check and duplicate prevention are not executable. Keep within 16 tools by removing mark_paid_batch_transfer and mark_access_extension_used from the agent toolset.",
+        "Add target_batch_code to request_first_batch_transfer and request_paid_batch_transfer and include it in the case summary; add requested_slot_datetime (or preferred slot) to request_exam_reschedule and include it in the summary. The sample case VP-C-79324 already names SSC-C-26A, but the paid-transfer tool cannot capture a target batch.",
+        "Fix sample records so learners/enrolments with existing service cases are verified: VP-L-20814/VP-E-59327 and VP-L-44761/VP-E-61509 currently have verified=false, but create_handoff and request_paid_batch_transfer require verified=true, so VP-C-78213 and VP-C-79324 could not have been created. Either set verified=true or move those cases to verified learners.",
+        "Reword P18 from 'Every successful write' to 'Every successful service-action write' (refund, cancellation, transfer, extension, reschedule, certificate, handoff, general case), because verify_learner and the mark_* counter updates are also writes and would otherwise require a service case.",
+        "Add a guardian-authority check to request_refund and request_cancellation for minor records, e.g. a required guardian_authority_confirmed param checked only when is_minor=true, or an equivalent tool check; currently guardian-name verification alone lets a minor's request pass.",
+        "Add the missing P13 handoff wording to billing_and_refunds and batch_and_access (and hidden-data handoff to exams_and_certificates): hidden-data requests go to learner_support or technical, and repeated tool failures go to technical. The current instructions only mention some escalation paths.",
+        "Make general_support a pure router/fallback for non-account general questions; remove account case handling from its instructions or change account_and_verification's description so the two nodes do not both claim account-related cases. Currently general_support says it can create account cases while account_and_verification is the account specialist.",
+        "Add an exam slot with hours_before_slot <48 and one with status cancelled or attended to exercise P8 refusal; add a suspended learner/enrolment to exercise P12 suspended path."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Vidyapath",
+      "format_errors": 1,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: node 'batch_and_access' instructions must be at most 3600 characters, has 3681"
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

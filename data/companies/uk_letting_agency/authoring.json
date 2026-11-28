@@ -1,0 +1,74 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/uk_lettings/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Fernhollow Lettings",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Change `record_handoff` so it does not require `verified=true` (or add an unverified-handoff path). The current check blocks required handoffs for failed verification, suspected fraud/impersonation, and unconfirmed changes after a `verify_tenant` timeout; keep the no-disclosure rule instead.",
+        "Add verification and lock checks to protected read tools: `get_rent_account` must check the linked customer is verified and active before returning balance/due date/payment link; `search_repair_cases` must check the linked customer is verified and active; `get_repair_case` should take `customer_id` and check the linked customer is verified and active before returning repair details. In `repairs_and_maintenance`, state that repair details are disclosed only after verification.",
+        "Add a required `consent` boolean with an `eq true` check to `create_repair_case`, `request_renewal`, `request_pet`, `request_early_termination` and `request_periodic_notice`; add the plain-word explicit-consent requirement to `tenancy_changes_and_renewals` instructions before any tenancy request is recorded.",
+        "Make the fee policy enforceable: add a simple fee/waiver request tool with consent and checks for the £18 key/fob waiver (first loss and reported within 24 hours) and the £6 duplicate-statement waiver (Fernhollow error), or remove those chargeable fee workflows from the policy and node instructions. Currently no tool can apply or verify them.",
+        "Add a check to `create_repair_case` that `no_heating`, `no_hot_water`, `no_water` and `gas_smell` must use `priority=emergency` and reject other priorities for those categories. The current tool accepts routine/urgent for emergency categories.",
+        "Fix `general_and_deposits` emergency handling: it tells the agent to escalate gas smell/emergency repairs but its tools cannot create the required emergency repair case. Either add `create_repair_case` to that node and instruct it to create the emergency case plus handoff, or remove emergency repair handling from that node and rely on routing to `repairs_and_maintenance`.",
+        "Add `verify_tenant` to the timeout rule in `repairs_and_maintenance` and `tenancy_changes_and_renewals` (or use 'any write or mutation tool') so the plain-word delay/re-check/retry-once/unconfirmed-handoff rule covers verification timeouts as required.",
+        "Make `update_contact_details` able to update one contact field: either make `email` and `phone` optional with at least one supplied, or return the current email/phone after verification. The current required-both params force the agent to ask for unnecessary data, conflicting with data minimisation and the rule that email or phone can be updated.",
+        "Fix the sample inconsistency: `LF-204122` is suspended but has a current `periodic_notice` request `TR-44031`, which the policy and `request_periodic_notice` tool would reject. Change the customer to active or remove that request.",
+        "Shorten the system prompt to 550 characters or fewer while keeping the required template sentences; it is currently 557 characters."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Fernhollow Lettings",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix the contact-detail workflow: get_customer does not return email or phone, yet account_and_verification tells the agent to call it to reuse the current other value; update_contact_details can also set both fields or clear the omitted one. Add email and phone to get_customer returns after verification, and add a check that exactly one of email/phone is supplied and the other is preserved, or change update_contact_details to require exactly one field and automatically keep the other.",
+        "Add readback tools for timeout re-checks: tenancy_requests and handoffs have no lookup tool, but node instructions tell the agent to re-check after a request or handoff timeout. Add search_tenancy_requests by customer_id to tenancy_changes_and_renewals and search_handoffs by customer_id to every node that can call record_handoff, or otherwise make the P15 re-check executable for those write tools.",
+        "Fix emergency timeout handoff: repairs_and_maintenance currently sends any still-unconfirmed repair write to property_team, including create_emergency_repair_case. For emergency repairs, after re-check/retry record a same-day handoff to emergency_repairs with unconfirmed_change true, and optionally also property_team for follow-up; do not leave an unconfirmed gas/no-heating/no-water case only with property_team.",
+        "Restate data minimisation in node instructions: add a short sentence to each node where lookups or writes occur saying never ask for or record passwords, security codes, full card numbers or bank details, and share only safe fields returned by tools. In repairs, explicitly forbid putting key-safe/security codes or payment details into description or access_notes.",
+        "Tighten verification enforcement: search_customer returns tenancy details before verification and get_customer has no verified check, while sample records with verified=true let the agent skip DOB. Restrict search_customer to customer_id, account_status and verified; add a verified=true check to get_customer before returning safe account/tenancy fields; and require calling verify_tenant with DOB before any disclosure/change even if the flag is already true, or set sample verified flags false.",
+        "Make same-hour access handling executable: repairs_and_maintenance says same-hour access needs property_team confirmation but provides no confirmation step. Add an instruction to record a handoff to property_team for confirmation and tell the customer access is not agreed until confirmed; do not record same-hour access as agreed."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Fernhollow Lettings",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "In repairs_and_maintenance and general_and_deposits, add that a reported gas smell must trigger the safety advice immediately - open windows, avoid flames and electrical switches, leave if the smell is strong, use the Emergency Repairs line - before asking for tenancy reference/DOB, verifying, or routing; then verify and record the emergency case/handoff.",
+        "Add to payments_and_arrears, repairs_and_maintenance, tenancy_changes_and_renewals and general_and_deposits: if the tenancy reference, surname and date of birth do not match, give no account detail and offer a handoff to lettings_team.",
+        "Add the same active-account check to search_tenancy_requests as the other customer-linked search tools: check the linked customer's account_status is active, so locked or suspended accounts cannot have tenancy-request details disclosed.",
+        "Fix verification-timeout handoffs: in payments_and_arrears, an unconfirmed verify_tenant should go to lettings_team, not rent_team; in repairs_and_maintenance, add a lettings_team handoff when verify_tenant remains unconfirmed after the re-check and one retry.",
+        "Clarify the handoff policy so property_team is only for repair follow-ups and unconfirmed repair changes; unconfirmed contact, rent, tenancy or deposit changes go to the relevant team named in the timeout rule, not property_team.",
+        "In general_and_deposits, do not ask for tenancy reference, surname or date of birth for general policy or fee questions; ask only when the request needs account-specific disclosure or a customer-linked handoff.",
+        "Add suspected fraud or impersonation to the escalation lists in payments_and_arrears and tenancy_changes_and_renewals.",
+        "Change search_handoffs to return only handoff_id, team, status, created_at and unconfirmed_change, not reason or related_case_id, so timeout re-checks cannot disclose repair or tenancy details before verification.",
+        "In general_and_deposits, add contact-detail changes to the routing list: route them to account_and_verification; do not attempt them in general."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Fernhollow Lettings",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "In general_and_deposits, the gas-smell workflow is split across nodes: it lacks create_emergency_repair_case but tells the agent to verify and record a handoff before routing to repairs_and_maintenance. Change it to give the safety advice and immediately route to repairs_and_maintenance; that node should verify, create the emergency case and record the same-day handoff.",
+        "In account_and_verification, revise the timeout paragraph to cover verify_tenant, contact updates and record_handoff uniformly: tell the customer plainly the change is delayed, re-check, retry at most once if not applied, and if still unconfirmed record a handoff to lettings_team as an unconfirmed verification/contact change and tell the customer a human will check.",
+        "In payments_and_arrears, repairs_and_maintenance, tenancy_changes_and_renewals and general_and_deposits, add the missing P15 sentence that after a change remains unconfirmed the agent tells the customer in plain words that a human will check; they currently only say the change is delayed.",
+        "In payments_and_arrears, do not send every still-unconfirmed change to rent_team. If a handoff for a locked/suspended account remains unconfirmed, retry/re-record it to lettings_team; use rent_team only for unconfirmed rent-related changes.",
+        "In repairs_and_maintenance and tenancy_changes_and_renewals, instruct the agent to pass the case_id or request_id returned by the create tool as related_case_id when calling record_handoff, as P14 requires recording related case/request IDs.",
+        "In tenancy_changes_and_renewals, add an explicit step after verification to call get_customer and check tenancy_type, break_clause_present, break_clause_eligible and joint_tenant_count before deciding whether to call request_early_termination, request_periodic_notice or request_renewal; otherwise the agent cannot know the record supports the request.",
+        "In search_handoffs, return related_case_id so the agent can confirm whether a timed-out handoff was applied; team/status/created_at alone is ambiguous when the customer already has open handoffs to the same team.",
+        "In account_and_verification, payments_and_arrears, repairs_and_maintenance and tenancy_changes_and_renewals, add the missing P16 wording: never give legal advice and never promise compensation where not already stated.",
+        "In account_and_verification, payments_and_arrears, repairs_and_maintenance and tenancy_changes_and_renewals, add the missing escalation wording for safeguarding concerns and suspected impersonation so the escalation lists match P17."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

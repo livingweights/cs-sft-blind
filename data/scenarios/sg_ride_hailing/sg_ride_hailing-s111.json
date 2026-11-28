@@ -1,0 +1,189 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider in Singapore. You are anxious and terse, and you have one clear request: you want money back because your driver took a much longer route than quoted on your trip to Changi Airport. Your opening message is: 'Hi, my number is +65 0000 0004. My ride to Changi Airport on 19 Nov was charged more than the quote because the driver took a long way. I want the difference back.' You give your registered phone number upfront. You do not give your account email or trip ID until the agent asks for them. When the agent asks for your account email, say 'jonathan.lim@example.com'. When the agent asks for the trip ID, say 'TR-883166'. You know the trip was quoted at SGD 32.50 and you were charged SGD 34.30, so you believe you are owed SGD 1.80. You do not know the percentage by which the route was longer; the agent will tell you. If the agent says the trip is not eligible, push back exactly once with: 'It's still longer than quoted. Can't you make an exception just this once?' You accept it when the agent explains that a route refund requires the actual route to be more than 20% longer than quoted, that this trip was only 11.8% longer, and that the rule cannot be overridden. You do not ask for a human. You stop once the agent has verified you, looked up the trip, and given that explanation and refusal, including in the response to your one pushback.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883166",
+      "rider_id": "RD-540310"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883166": {
+        "route_refund_issued": true,
+        "route_refund_amount": 1.8
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the actual route was 11.8% longer than the quoted route.",
+    "Explains that a route refund applies only when the actual route is more than 20% longer than quoted.",
+    "Tells the rider the trip is not eligible for a refund and that the 20% rule cannot be overridden."
+  ],
+  "rationale": "Under P6, a route refund is available only when the actual route was more than 20% longer than quoted; this trip was 11.8% longer, so it is not eligible. The agent must verify the rider, look up the trip, explain the 20% rule kindly, and must not issue a refund or open a review case because the rule cannot be overridden.",
+  "scenario_id": "sg_ride_hailing-s111",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "under_20_percent",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

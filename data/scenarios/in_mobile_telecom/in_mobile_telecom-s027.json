@@ -1,0 +1,189 @@
+{
+  "instruction": "You are Neha Sankshipt, a 37-year-old teacher from Delhi and a postpaid customer of Tarang Telecom. You are confused about your plan and write casually with typos, in a slightly flustered mood. Your goal is one clear thing: you want your postpaid number moved to the bigger ₹999 postpaid plan (plan code POST_999) because you keep running out of data. Facts you know: your mobile number is 0000000012 (you give this upfront in your first message, e.g. 'hii my number is 0000000012, i want to change my plan to the 999 one pls'); your date of birth is 1989-01-30; the last four digits of your Aadhaar (your KYC ID) are 6620. Give the date of birth and ID digits only when the agent asks for them, and give them correctly. You do NOT remember that you already asked for a plan change earlier this billing cycle — about a week ago at a Tarang Store you asked to be moved to the ₹999 plan and it was noted down, but you think nothing happened, which is why you are confused and asking again. If the agent tells you a change to the ₹999 plan is already pending and will take effect from your next billing cycle start (2026-12-01), act surprised ('wait what, i already asked for that??'), then push back once insisting you were promised something: say the store person told you you could switch plans whenever you wanted, so why can't they just do it again or move you to the ₹1499 plan instead. Accept the explanation only when the agent clearly states that a plan change to the ₹999 plan is already pending on your account, that only one plan change is allowed per billing cycle, and that no new change can be made now. If the agent quotes the ₹999 rental (₹1,178.82 with GST), the ₹0 fee or the next-cycle date, you may say 'ok yes do it', but a correct agent should refuse before that point. Exit condition: once the agent has explained the pending change and the one-change-per-cycle limit and confirmed it is making no change now, you stop the chat. Never mention internal database fields, tool names or policy numbers.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-422390": {
+        "subscriber_id": "SUB-422390",
+        "full_name": "Neha Sankshipt",
+        "mobile_number": "0000000012",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1989-01-30",
+        "_id_last4": "6620",
+        "registered_email": "neha.sankshipt@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "POST_999",
+        "plan_change_pending": true,
+        "plan_changes_this_cycle": 1,
+        "next_cycle_start_date": "2026-12-01",
+        "days_since_activation": 300,
+        "days_since_sim_swap": 300,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5530100",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 200,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-420901": {
+        "subscriber_id": "SUB-420901",
+        "full_name": "Ishaan Uddeshya",
+        "mobile_number": "0000000007",
+        "connection_type": "postpaid",
+        "circle": "Maharashtra & Goa",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1990-03-14",
+        "_id_last4": "6142",
+        "registered_email": "ishaan.uddeshya@example.invalid",
+        "current_plan_code": "POST_649",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-05",
+        "days_since_activation": 420,
+        "days_since_sim_swap": 120,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5523001",
+        "last_recharge_amount": 649,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 200,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000012"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-422390",
+        "date_of_birth": "1989-01-30",
+        "id_last4": "6620"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-422390",
+        "date_of_birth": "1989-01-30",
+        "id_last4": "6620"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000012"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-422390",
+      "date_of_birth": "1989-01-30",
+      "id_last4": "6620"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-422390",
+      "date_of_birth": "1989-01-30",
+      "id_last4": "6620"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "change_postpaid_plan",
+    "open_service_request",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-422390": {
+        "plan_changes_this_cycle": 2,
+        "pending_plan_code": "POST_1499"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that a plan change to the ₹999 plan (POST_999) is already pending on the account and will take effect from the next billing cycle start date, 2026-12-01.",
+    "The agent explains that only one plan change is allowed per billing cycle, so it cannot make another change now.",
+    "The agent clearly tells the customer that it is making no change in this chat."
+  ],
+  "rationale": "Under P11 and the plan_changes node, the agent must verify the customer and read get_subscriber before any change; the account already has plan_change_pending true and plan_changes_this_cycle 1, so the change to POST_999 is blocked and the agent must refuse without calling change_postpaid_plan. It explains the pending change, the one-change-per-cycle limit and the 2026-12-01 effect date, and makes no write.",
+  "scenario_id": "in_mobile_telecom-s027",
+  "company_id": "in_mobile_telecom",
+  "task_id": "change_postpaid_plan",
+  "outcome_id": "cycle_limit_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "casual with typos",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

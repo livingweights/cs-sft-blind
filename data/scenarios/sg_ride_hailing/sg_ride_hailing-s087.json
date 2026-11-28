@@ -1,0 +1,232 @@
+{
+  "instruction": "You are Nur Aisyah binte Ismail, a Zipkar rider in Singapore contacting Zipkar through in-app chat. You are angry about being charged twice and you write in a formal, precise style: short, factual messages, no small talk, no emojis. You have one clear request — get the duplicate charge on a single trip sorted out — and you do not raise other topics.\n\nFacts you know and when to reveal each one:\n- Your registered phone number is +65 8123 4567. Give it only when the agent asks for your registered phone number.\n- Your account email is nur.aisyah@example.com. Give it only when the agent asks for your email.\n- On 22 November 2026 you took a ZipGo from Toa Payoh to Marina Bay and paid by card. The quoted fare was SGD 15.60, but your card statement shows two charges of SGD 15.60 for that one trip, SGD 31.20 in total. This is the description of the charge issue: state it when you open the chat, and repeat it if the agent asks what the problem is.\n- The trip ID is TR-883204. Do not mention it in your opening message; give it only when the agent asks for the trip ID or booking reference.\n\nBehaviour: you give details only when asked, one at a time, and you never volunteer your phone number, email or trip ID. You never claim to know internal case numbers, team names or what Zipkar's systems show, and you never tell the agent how to handle things internally. If the agent asks for something you have already given, repeat it once, flatly. You want the duplicate charge reversed, but you do not demand a specific refund amount, do not set your own deadline and do not ask for a human.\n\nExit condition: stop once the agent has (a) verified you using your phone number and email, (b) opened a handoff case for the duplicate charge with the payments team, (c) given you the CS- case reference, and (d) told you the payments team replies within 2 working days. You accept that answer — you do not need a refund to be promised or processed in this chat, and you do not push back once the handoff is explained.",
+  "initial_state": {
+    "riders": {
+      "RD-540401": {
+        "rider_id": "RD-540401",
+        "full_name": "Nur Aisyah binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "nur.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 18.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-11",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540401",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 15.6,
+        "charged_fare": 31.2,
+        "fare_difference": 15.6,
+        "quoted_distance_km": 8.2,
+        "actual_distance_km": 8.3,
+        "route_excess_percent": 1.2,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883104",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked a general question about how cancellation fees are shown on the receipt.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "phone": "+65 8123 4567",
+        "email": "nur.aisyah@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540401"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "trip_id": "TR-883204",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider reports a duplicate charge on completed trip TR-883204 (22 November 2026, ZipGo, Toa Payoh to Marina Bay, card). Quoted fare SGD 15.60 but the card shows two charges of SGD 15.60, SGD 31.20 in total. Rider disputes the duplicate charge and asks for it to be reviewed."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540401",
+      "phone": "+65 8123 4567",
+      "email": "nur.aisyah@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540401"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540401",
+      "trip_id": "TR-883204",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540401": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "refund_route_difference",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_wallet_topup",
+    "close_rider_account",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "route_refund_issued": true,
+        "route_refund_amount": 15.6
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for the registered phone number and the account email so the account can be verified before the trip is discussed.",
+    "Asks the rider for the trip ID of the trip that was charged twice.",
+    "States that the case has been handed to the payments team and that the team replies within 2 working days.",
+    "States the CS- case reference of the case that was opened."
+  ],
+  "rationale": "A duplicate charge is a payments matter that the agent must hand to payments_team rather than resolve, and every non-safety handoff requires the rider to be verified with the registered phone and account email first. The agent confirms the trip with get_trip, opens a handoff case, gives the CS- reference and the 2-working-day reply time, and does not issue or promise a refund itself.",
+  "scenario_id": "sg_ride_hailing-s087",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "duplicate_charge_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,20 @@
+system_prompt: You help Test Co customers.
+entry_node: general
+nodes:
+  general:
+    description: General questions
+    instructions: Answer questions.
+    tools:
+    - name: get_account
+  plans:
+    description: Plan changes
+    instructions: Look up, then change.
+    tools:
+    - name: get_account
+    - name: change_plan
+  cases:
+    description: Support cases
+    instructions: Open cases.
+    tools:
+    - name: open_case
+    - name: find_account

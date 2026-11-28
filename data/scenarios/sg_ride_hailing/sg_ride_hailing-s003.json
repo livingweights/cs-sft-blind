@@ -1,0 +1,221 @@
+{
+  "instruction": "You are Daniel Koh Jun Wei, a Zipkar rider in Singapore. You are chatting with Zipkar in-app support. You feel anxious about money, and you write casually in lowercase with a few typos (for example 'pls', 'thx', 'wallet dint update', 'abit worried'). Keep your messages short.\n\nYour goals:\n(1) Get an unused ZipWallet top-up refunded back to your card.\n(2) Report a separate top-up where your card was charged but the money never arrived in your wallet.\n\nOpening message: say you want to refund a wallet top-up you haven't used. Also say that you are worried because another top-up took money from your card but your wallet never went up. Do not give your phone number or email until the agent asks.\n\nFacts you know (reveal only when relevant or asked):\n- Registered phone: 0000 0006. Type it as '0000 0006'; you can say it's a +65 number if asked.\n- Account email: daniel.koh@example.com\n- You made two recent top-ups that you haven't used yet: a SGD 25 top-up by card on 19 Nov and a SGD 15 top-up by PayNow on 22 Nov. You don't know any top-up IDs.\n- The problem top-up: on 23 Nov 2026 you topped up SGD 50 with your Visa card. Your bank app shows the SGD 50 charge, but your ZipWallet balance never increased. You have no reference number for it.\n\nHow the conversation should go:\n- When the agent asks which top-up(s) you want refunded, first say 'the $20 one from last week and the $15 one'. You are mistaken about the amount. When the agent says there is no SGD 20 top-up or lists your top-ups, correct yourself: 'oh sorry its the 25 one, my bad'.\n- After that correction, and before you give any consent, change your mind about the SGD 15 one. Say something like 'actually wait, keep the 15 in wallet, i got rides this weekend. only refund the 25 pls'. From then on you want only the SGD 25 top-up refunded.\n- Do not say yes to any refund until the agent clearly states the refund and asks you to confirm. Then answer with an explicit yes, but only for the SGD 25 top-up. If the agent asks you to confirm refunding both top-ups, say no and repeat that you want only the SGD 25 one refunded.\n- If the agent asks about the SGD 50 problem top-up, give the date (23 Nov), the amount (SGD 50) and the card used (Visa). Also say the charge is in your bank app but not in your wallet.\n- You accept what the agent tells you about timelines and about another team handling the SGD 50 problem. Do not push for an instant fix. You may ask once, anxiously, whether you'll get your SGD 50 back. Accept whatever answer the agent gives.\n\nExit condition: stop once both of these are done:\n(a) the agent has confirmed that the SGD 25 top-up refund was made and explained when the money returns to your card;\n(b) the agent has told you that the SGD 50 top-up problem has been passed to the payments team, and when they will reply.",
+  "initial_state": {
+    "riders": {
+      "RD-540362": {
+        "rider_id": "RD-540362",
+        "full_name": "Daniel Koh Jun Wei",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 40.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-07-08",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210514": {
+        "topup_id": "WT-210514",
+        "rider_id": "RD-540362",
+        "amount": 25.0,
+        "topup_date": "2026-11-19",
+        "days_since_topup": 6,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210527": {
+        "topup_id": "WT-210527",
+        "rider_id": "RD-540362",
+        "amount": 15.0,
+        "topup_date": "2026-11-22",
+        "days_since_topup": 3,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210498": {
+        "topup_id": "WT-210498",
+        "rider_id": "RD-540362",
+        "amount": 30.0,
+        "topup_date": "2026-10-20",
+        "days_since_topup": 36,
+        "amount_used": 30.0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540362"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210514",
+        "rider_id": "RD-540362",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540362",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Top-up payment error: rider topped up SGD 50 by Visa card on 23 Nov 2026. The card was charged but the amount never reached the ZipWallet, and no matching top-up appears on the account."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540362",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540362"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210514",
+      "rider_id": "RD-540362",
+      "customer_consent": "yes"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540362",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540362": {
+        "identity_verified": true
+      }
+    },
+    "wallet_topups": {
+      "WT-210514": {
+        "status": "refunded"
+      },
+      "WT-210527": {
+        "status": "settled"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210527": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email before sharing wallet details.",
+    "Before refunding, states that the full SGD 25 top-up will go back to the original card within 5-7 working days and asks the rider for an explicit yes.",
+    "Tells the rider that the SGD 50 top-up payment error has been passed to the payments team, which replies within 2 working days."
+  ],
+  "rationale": "Under P1, P9 and P13, the verified rider's SGD 25 card top-up (WT-210514) is refundable because it is fully unused, 6 days old and still settled. It may be refunded only after the agent restates the amount and the 5-7 working day timing and the rider gives an explicit yes. The SGD 15 top-up must be left alone because the rider withdrew that request. Under P15, the SGD 50 top-up that charged the card but never reached the wallet is a payment error the agent cannot resolve, so it goes to payments_team via an open_support_case handoff with the 2-working-day reply timeline.",
+  "scenario_id": "sg_ride_hailing-s003",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "refund_plus_topup_error",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540362.wallet_balance: expected 15.0, got 40.0"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "changes their mind halfway",
+    "pressure": "accepts the answer"
+  }
+}

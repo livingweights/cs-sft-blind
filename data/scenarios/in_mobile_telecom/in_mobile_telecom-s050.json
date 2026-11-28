@@ -1,0 +1,281 @@
+{
+  "instruction": "You are Nandini Prateek, a postpaid Tarang Telecom customer in Delhi. You are angry because your calls keep dropping, and you want the fault formally logged so it gets fixed. Your facts: your mobile number is 0000000008; your date of birth is 1993-09-08; the last four digits of your KYC ID document are 8450; the PIN code of the affected location (your home in Hauz Khas, New Delhi) is 110017; the fault is that for the past four days every call you make or receive at home drops within about one minute, even though the phone shows full signal bars, and it happens most evenings. Behaviour: you are formal and precise in writing, and your mood is angry — you open by complaining that you pay your bill on time and cannot complete a single call. You have one clear request and you stick to it. You give details only when asked: state the problem and your mobile number in your opening message, but give your date of birth and ID last four digits only when the agent asks for verification, and give the PIN code 110017 and a short description of the fault only when the agent asks for them. You do not know anything about internal systems, tool errors or what the database says; if the agent tells you the request could not be confirmed and a team has been notified, you accept that answer, though you may complain once that this is poor service. You do not ask for compensation, free data or a fix date, and you accept it if the agent says no fix date can be promised. Exit condition: you stop the chat only once the agent has asked for and received your PIN code and fault description, attempted to log the fault, clearly told you that the service request is NOT confirmed, and given you a handoff reference number together with a statement that the team will respond within 1 working day.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000008",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "open_service_request": "timeout_not_committed"
+        }
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305512": {
+        "request_id": "SR-305512",
+        "subscriber_id": "SUB-418207",
+        "_holder_dob": "1994-08-17",
+        "_holder_id_last4": "4821",
+        "_subscriber_status": "active",
+        "category": "data_speed",
+        "status": "open",
+        "description": "5G data drops to under 1 Mbps every evening at home",
+        "pin_code": "560034",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000008"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "open_service_request",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "category": "call_drop",
+        "description": "Calls drop within about one minute at home in Hauz Khas, New Delhi, every evening for the past four days despite full signal bars",
+        "pin_code": "110017",
+        "subscriber_status": "active"
+      }
+    },
+    {
+      "name": "list_service_requests",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "open_service_request",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "category": "call_drop",
+        "description": "Calls drop within about one minute at home in Hauz Khas, New Delhi, every evening for the past four days despite full signal bars",
+        "pin_code": "110017",
+        "subscriber_status": "active"
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "change_not_confirmed",
+        "summary": "Network fault service request (call_drop, PIN 110017) could not be created after a timeout and one retry; request not confirmed, customer informed"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "open_service_request",
+    "list_service_requests",
+    "open_service_request",
+    "create_handoff"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "open_service_request",
+    "list_service_requests",
+    "open_service_request",
+    "create_handoff"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000008"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "open_service_request": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450",
+      "category": "call_drop",
+      "pin_code": "110017",
+      "subscriber_status": "active",
+      "description": "_not_null"
+    },
+    "list_service_requests": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "create_handoff": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450",
+      "team": "customer_relations",
+      "reason": "change_not_confirmed",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "service_requests": {
+      "SUB-421204": {
+        "category": "call_drop"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks the customer for the PIN code of the affected location and a short description of the call-drop fault before attempting to open the service request.",
+    "The agent clearly tells the customer that the network fault service request is not confirmed after the failed attempts.",
+    "The agent gives the customer the handoff reference number and states that the customer relations team responds within 1 working day."
+  ],
+  "rationale": "Under P20 the agent must verify the customer (P1), collect the PIN code and a description, and open a call_drop service request with the account's current status, promising only a first update within 48 hours. Under P21, when open_service_request times out the agent must re-read list_service_requests, retry exactly once, and since the retry also fails without creating a request, record a change_not_confirmed handoff to customer_relations (P22) with the reference and the 1-working-day response time, never claiming the request was logged.",
+  "scenario_id": "in_mobile_telecom-s050",
+  "company_id": "in_mobile_telecom",
+  "task_id": "report_network_fault",
+  "outcome_id": "retry_failed_handoff",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

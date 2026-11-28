@@ -1,0 +1,48 @@
+{
+  "label": "lfm3-1.7b-glm-5.3-flash-max-judge",
+  "benchmark": "CRM-Agent-Bench",
+  "harness_repo": "https://github.com/salesforce-misc/crm-agent-bench",
+  "harness_commit": "fc9575cf9bda085aa1f66d920fea944588005964",
+  "harness_dir": "third_party/crm-agent-bench",
+  "benchmark_version": "2.6.0",
+  "dataset_version": "1.5.0",
+  "agent": {
+    "provider": "openai",
+    "model": "LiquidAI/LFM3-1.7B",
+    "base_url": "http://127.0.0.1:8000/v1",
+    "api_key_env": null,
+    "checkpoint_revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+    "quantization": "bf16 (unquantized safetensors)",
+    "server": "vllm==0.34.0 on the JarvisLabs A30; start with server_args from configs/lfm3-1.7b-vllm-a30-bf16.json",
+    "thinking": "on (chat template default); reasoning parsed by vLLM's qwen3 reasoning parser, not replayed",
+    "scaffold": "upstream reference graph agents (src/agents/<domain>.yaml), unchanged"
+  },
+  "user_simulator": {
+    "provider": "openai",
+    "model": "glm-5.3-flash",
+    "base_url": "https://models.jarvislabs.net/v1",
+    "api_key_env": "JARVISLABS_API_KEY"
+  },
+  "semantic_judge": {
+    "provider": "openai",
+    "model": "glm-5.3-flash",
+    "base_url": "https://models.jarvislabs.net/v1",
+    "api_key_env": "JARVISLABS_API_KEY"
+  },
+  "protocol": {
+    "MAX_TURNS": "30",
+    "TASK_TIMEOUT": "1200",
+    "AGENT_STEP_TIMEOUT": "240",
+    "USER_STEP_TIMEOUT": "90",
+    "TEMPERATURE": "0.0",
+    "LLM_MAX_TOKENS": "16384",
+    "LLM_REASONING_EFFORT": "low",
+    "USER_LLM_REASONING_EFFORT": "low",
+    "JUDGE_LLM_REASONING_EFFORT": "max",
+    "USE_BURR": "1",
+    "OPENAI_REQUEST_TIMEOUT": "240",
+    "LITELLM_TELEMETRY": "false"
+  },
+  "notes": "Token Factory condition with GLM-5.3 Flash at low effort for the simulator and max effort for the semantic judge. The lab adapter sends each client's configured reasoning effort through chat_template_kwargs. The LFM3 agent, reference graph, tasks, seeds, token limits, and grading logic are pinned.",
+  "jarvislabs_reasoning_effort": "low"
+}

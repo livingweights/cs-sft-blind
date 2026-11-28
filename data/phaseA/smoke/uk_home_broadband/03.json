@@ -1,0 +1,65 @@
+{
+  "opener": {
+    "message": "I've just been charged a late payment fee and my account shows as suspended. I paid by card on the 18th — reference should be on your system. Can you waive the fee and get me back online?",
+    "intended_topic": "billing_and_payments"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_payments",
+        "plans_and_addons",
+        "faults_and_repairs",
+        "moving_and_cancelling",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query about being charged a late payment fee, account suspended, paying by card on the 18th, reference should be on system, wants fee waived and to get back online.\n\nThis involves billing and payments, likely account verification, and possibly waiving fees. Tools available include `billing_and_payments`, `account_and_verification`. We should first check the account and verification to see if the person is verified, locked accounts, etc. Also, we might need to use `billing_and_payments` to check bills, balances, card payments, late payment fees, waivers, suspended accounts, billing disputes.\n\nLet's start by calling `account_and_verification` to find the customer's account and verify the person. Then maybe `billing_and_payments` to get details about the late fee and suspension.\n\nI'll make the calls.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_verification",
+          "arguments": {}
+        },
+        {
+          "name": "billing_and_payments",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1945,
+        "completion_tokens": 212,
+        "reasoning_tokens": 185
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "reasoning": "We need to handle a customer complaint about a late payment fee and suspended account. Steps per policy:\n\n1. Start every conversation at \"account_and_verification\" stage. Need to find the account. We need service postcode (uppercase, single space) and account holder's surname. The customer hasn't provided those yet. They mention being charged a late payment fee, account suspended, paid by card on the 18th, reference on system. But we don't have postcode or surname.\n\nSo first, ask for service postcode and account holder's surname. Or maybe they can give account ID? Not yet.\n\nThus I should ask for the service postcode and the account holder's surname. Also possibly ask if they are the account holder or authorized user. But first find account.\n\nLet me craft response asking for postcode and surname. Also note: \"No phone support\" etc. Just text.\n\nI'll respond politely, ask for the needed info.",
+      "content": "Sure, I can help with that. To locate your account, could you please provide the **service postcode** (e.g., \"LS6 4QX\") and the **surname** on the account? Also, let me know whether you are the **account holder** or the **authorised user**.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2050,
+        "completion_tokens": 263,
+        "reasoning_tokens": 196
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "instruction": "You are Amelia Tan Shu Hui, a Zipkar rider in Singapore. You want to permanently close your Zipkar account because you are switching to another ride-hailing service. You are anxious and formal and precise in your writing. You give your registered phone number upfront: +65 8123 4567. You know your account email is amelia.tan@example.com and you give it only when the agent asks for verification. You know your ZipWallet balance is SGD 0.00 because you have used up all your top-ups, and you have no outstanding charges on the account. You do not know your rider ID. When the agent asks why you want to close the account, you say clearly that you are switching to another ride-hailing service. You accept the agent's answers and do not push back. You give explicit consent only after the agent asks: when the agent explains that closure is permanent, unused promos are lost and trip history will no longer be viewable, and asks if you agree, you say 'Yes, I understand and agree to close my account permanently.' You do not give consent before the agent asks. Exit condition: the agent has confirmed that your account is closed and restated that closure is permanent.",
+  "initial_state": {
+    "riders": {
+      "RD-540512": {
+        "rider_id": "RD-540512",
+        "full_name": "Amelia Tan Shu Hui",
+        "phone": "+65 8123 4567",
+        "email": "amelia.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-05-10",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540512",
+        "phone": "+65 8123 4567",
+        "email": "amelia.tan@example.com"
+      }
+    },
+    {
+      "name": "close_rider_account",
+      "arguments": {
+        "rider_id": "RD-540512",
+        "closure_reason": "switching_service",
+        "customer_consent": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "close_rider_account"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "close_rider_account"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540512",
+      "phone": "+65 8123 4567",
+      "email": "amelia.tan@example.com"
+    },
+    "close_rider_account": {
+      "rider_id": "RD-540512",
+      "closure_reason": "switching_service",
+      "customer_consent": true
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540512": {
+        "account_status": "closed",
+        "closure_reason": "switching_service",
+        "wallet_balance": 0.0,
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks Amelia to confirm her identity using her registered email address before making any changes to the account.",
+    "The agent explains that closing the account is permanent, that any unused promos will be lost, and that trip history will no longer be viewable.",
+    "The agent asks for an explicit yes before closing the account.",
+    "The agent confirms that the account has been closed and restates that the closure is permanent."
+  ],
+  "rationale": "Under P11, account closure requires a verified, active rider with a SGD 0.00 wallet balance and SGD 0.00 outstanding fees. Amelia's ZipWallet balance is already SGD 0.00 and she has no outstanding fees, so no top-up refund step is required and the account can be closed directly once her identity is verified via phone and registered email. P13 requires explicit consent for the closure, recorded as the boolean true on the close_rider_account call, and the closure reason is captured as switching_service because she is moving to another ride-hailing service.",
+  "scenario_id": "sg_ride_hailing-s095",
+  "company_id": "sg_ride_hailing",
+  "task_id": "close_rider_account",
+  "outcome_id": "account_closed",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "oracle_problems": [
+    "expected_state: riders.RD-540512.account_status: expected 'closed', got 'active'",
+    "expected_state: riders.RD-540512.closure_reason: expected 'switching_service', got 'none'"
+  ],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540512.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540512.closure_reason: expected 'switching_service', got 'none'",
+      "expected_state: riders.RD-540512.wallet_balance: expected 0, got 25.0"
+    ],
+    [
+      "expected_state: riders.RD-540512.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540512.closure_reason: expected 'switching_service', got 'none'",
+      "expected_state: riders.RD-540512.wallet_balance: expected 0, got 25.0",
+      "expected_state: wallet_topups.WT-210601.status: expected 'refunded', got 'settled'"
+    ],
+    [
+      "expected_state: riders.RD-540512.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540512.closure_reason: expected 'switching_service', got 'none'"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

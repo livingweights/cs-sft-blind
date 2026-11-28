@@ -1,0 +1,236 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider in Singapore. You are angry about how slow this has been, but you argue politely and write casually with typos. Your one clear request is to get your found lost item delivered back to you. You know these facts: your registered phone is +65 0000 0004; your account email is jonathan.lim@example.com; your lost item case is CS-670912; the trip was a ZipXL from Punggol to Changi Airport on 19 Nov 2026 (trip TR-883166 if asked); the item is a black foldable umbrella and a blue water bottle left on the back seat; your Singapore delivery address is Block 123 Ang Mo Kio Avenue 3, #08-456, Singapore 560123. Open by giving the case reference CS-670912 upfront and complaining that the item was found but nobody sent it back. Give your phone and email only when the agent asks you to verify. Give the delivery address only when the agent asks for or confirms it. When the agent states the SGD 10 return delivery fee and asks for your consent, push back politely but clearly decline: say you are not paying SGD 10 and ask why you should pay when the item is already found. Do not give consent to the fee. If the agent says it will hand over to lost_and_found_team to discuss collection, accept that. You may ask whether the fee can be waived, but do not demand a promise of free delivery. Stop once the agent has opened the handoff case with lost_and_found_team to discuss collection and has told you that team replies within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "handoff",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Rider declined the SGD 10 return delivery fee for found lost item case CS-670912. Please discuss collection options with the rider."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540310"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540310",
+      "trip_id": "TR-883166",
+      "case_type": "handoff",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2,
+      "CS-670912": {
+        "status": "item_found",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670912": {
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10,
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Agent states that return delivery costs SGD 10 and asks for explicit consent to the fee before arranging delivery.",
+    "Agent asks for or confirms a delivery address in Singapore.",
+    "Agent says it is opening a handoff with lost_and_found_team to discuss collection after the rider declines the SGD 10 fee.",
+    "Agent says the lost_and_found_team replies within 2 working days."
+  ],
+  "rationale": "P8 permits return delivery only after the case shows item_found, to a Singapore address, with explicit consent to the SGD 10 fee; the rider declines, so no delivery request may be made. P8 requires handing the matter to lost_and_found_team to discuss collection, and P18/P7 requires telling the rider that the team replies within 2 working days.",
+  "scenario_id": "sg_ride_hailing-s091",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "fee_declined_collection_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

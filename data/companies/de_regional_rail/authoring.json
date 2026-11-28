@@ -1,0 +1,68 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/de_rail/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Lindenrail",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add a check to get_booking that identity_verified is true, so booking details cannot be read or disclosed before the booking reference and lead surname are verified (P1).",
+        "Add a check to get_railcard that holder_verified is true, so railcard details cannot be read or disclosed before the railcard number, surname and date of birth are verified (P2).",
+        "Make submit_delay_compensation enforce the payout amount: amount_eur must equal 25% of fare_paid_eur for delay_60_plus or 50% for delay_120_plus, not just be at least EUR 4 (P9/P12).",
+        "Make change_journey enforce the fare difference and route: the new service must match the booking's origin and destination and come from train_services, and fare_difference_eur must equal the new service's fare for the booking's fare type minus fare_paid_eur (or 0 if lower) (P8).",
+        "Update change_journey to set fare_paid_eur and refund_if_cancelled_eur to the new fare after a change, so later cancellation refunds and delay compensation use the correct amount (P4/P5/P8/P9).",
+        "In general_and_lost_property, route formal complaints to Customer Relations with create_handoff instead of opening an unassigned complaint case with open_support_case, to match P20.",
+        "In bookings_and_changes, add a short instruction to check find_train_services for the booked service's status and disruption_notice before cancelling, so the P7 fee-waiver handoff is applied when the train is cancelled or a 60+ minute delay is published.",
+        "Remove 'fee-free refunds after a Lindenrail cancellation' from the delay_compensation node's handoff list; that request belongs to bookings_and_changes, which has the tools to verify the cancellation."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Lindenrail",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add a safety-emergency sentence to the instructions of bookings_and_changes, delay_compensation, travel_assistance and railcards: if the customer reports a safety emergency, tell them to contact on-train staff or call 112 immediately. The general node already has it; the specialist nodes must not omit it.",
+        "In bookings_and_changes, delay_compensation, travel_assistance and railcards, extend the tool-timeout rule to cover create_handoff and open_support_case, not only the primary write tool: tell the customer plainly that there is a delay and you are re-checking, retry at most once only if not applied, and if still unconfirmed open an unconfirmed-change case or hand off to the relevant team and give the reference. Also say to collect the customer's contact email before opening an unconfirmed_change case because open_support_case requires it.",
+        "Add find_bookings_by_email to general_and_lost_property and add the lost-reference instruction: use the customer's email and journey date, share only route and date, then verify with the lead surname before any further booking detail or change. Without this tool the node cannot follow P3 when a customer has lost the booking reference.",
+        "Fix change_journey so it computes, rather than trusts, fare_difference_eur and new_refund_if_cancelled_eur from new_fare_eur, fare_paid_eur and fare_type (difference max(new fare minus fare paid, 0); refund new fare for Flex or new fare minus EUR 10 for Saver), updates hours_until_departure from the new departure, and clears the assistance boarding/alighting/notes fields as well as status/type. This enforces P8 and keeps assistance eligibility correct.",
+        "Make renew_railcard update expiry_date and days_until_expiry for the new 12-month term, or accept and set new_expiry_date/new_days_until_expiry. Currently a renewed card stays active but keeps the old expiry and days, which contradicts the 12-month renewal.",
+        "Complete the P20 escalation wording in the specialist nodes: add Payments Team for double charges/payment disputes in delay_compensation and general_and_lost_property; add Customer Relations for formal complaints, requests for a person, legal threats and discrimination in bookings_and_changes, delay_compensation, travel_assistance and railcards; add Accessibility Team for late/amended assistance and Railcard Services for railcard matters in general_and_lost_property; and in railcards say to give the customer the handoff reference.",
+        "Enforce P7 in cancel_booking: a booking whose booked train is cancelled or has a published disruption expected to delay arrival by 60+ minutes must not be cancelled with the normal Saver fee. Add a booking eligibility field such as disruption_handoff_required and a cancel_booking check that blocks it, or an equivalent tool check, so the agent cannot bypass the Passenger Rights handoff.",
+        "Make open_support_case enforce the lost-property minimum data: for case_type lost_property require item_description, train number or route, travel date and contact_email. Add conditional required checks or a dedicated lost-property tool; the current optional params let a case be opened without the details P16 requires.",
+        "Add a completed booking with eligible_band delay_60_plus, within_claim_window true, disruption_known_at_start false, compensation_status none and compensation_due_eur at least EUR 4, so the 25% compensation workflow can be exercised; also add a booking with compensation_status claimed to test the one-claim rule. The current 60+ records are both ineligible.",
+        "Trim lookup returns to what the policy allows: remove status from find_bookings_by_email so the lost-reference search returns only route and date before surname verification, and remove summary/item_description from find_case_by_reference if the general node is only permitted to share case status. This prevents accidental disclosure beyond P3/P16."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Lindenrail",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make change_journey derive new_fare_eur, fare_difference_eur and new_refund_if_cancelled_eur from the selected train service and the booking's fare_type/current fare (or add equivalent checks), so it cannot accept a fare that is not the service's fare or a difference/refund outside the policy; currently it only checks positive/bounded values.",
+        "Make renew_railcard derive new_expiry_date and new_days_until_expiry from the current expiry_date and days_until_expiry (or add exact checks), so it cannot accept any different date or any value in the 275-426 range; the policy requires exactly 12 months from the current expiry date.",
+        "Add hours_until_departure to find_train_services returns (or have change_journey derive it from new_departure_datetime) so the bookings node can supply new_hours_until_departure without guessing; no current lookup returns that value for the new service.",
+        "Make report_lost_property, open_support_case and create_handoff idempotent or add a safe internal re-check by contact_email plus relevant reference/type, so a timed-out create can be confirmed before retrying; find_case_by_reference needs a case_id that a timed-out create does not return, so P19 cannot be followed.",
+        "In general_and_lost_property, change the timeout fallback for report_lost_property from Customer Relations to Lost Property Office (or an unconfirmed_change case); Customer Relations is not the relevant team for a lost-property report.",
+        "Remove 'complaint' from open_support_case (or route that case type to Customer Relations) because P20 and the node instructions require formal complaints to go through create_handoff to Customer Relations; the current tool can create an unassigned complaint case.",
+        "Add a check to cancel_booking and change_journey that the booking's hours_until_departure is greater than 0, not just status upcoming, so after-departure cancellations/changes are blocked if status is stale."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Lindenrail",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "The bookings_and_changes node instructions run to roughly 3,400 characters, over the 3,200 hard limit. Trim about 200 characters, e.g. compress the change_journey parameter listing to something like 'call change_journey with the new service's details and the quoted figures, matching exactly as the tool description requires' instead of enumerating every parameter name twice.",
+        "get_railcard does not return expected_new_expiry_date or expected_new_days_until_expiry, yet renew_railcard checks the agent's new_expiry_date and new_days_until_expiry against those record fields exactly (including the 366-day rule when the term spans 29 February). Add both expected fields to get_railcard's returns so the agent can quote the record's values instead of computing error-prone leap-year date arithmetic.",
+        "Add sample records for blocked paths that currently have no example: an upcoming booking with assistance_status 'requested' (tests the already-requested block in request_travel_assistance and the amendment handoff), a train service with status 'cancelled' matching an upcoming booking (tests the Lindenrail-cancellation handoff to the Passenger Rights Team; TS-7004 only covers the 60+ minute disruption case), and a completed booking with a recorded delay under 60 minutes (eligible_band 'none') to exercise the no-compensation decline."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

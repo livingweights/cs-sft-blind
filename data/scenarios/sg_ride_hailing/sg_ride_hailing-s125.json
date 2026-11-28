@@ -1,0 +1,150 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are impatient, casual and type with typos, and you argue politely when you think something is unfair. You want to understand two Zipkar rules and then ask for a human about something the normal topics do not cover. Start by asking how the SGD 4 cancellation fee works and whether a late driver can get it waived; do not give your phone or email yet. If the agent explains the fee, push back politely with something like 'but I tot if cancel within 3 min is free? my friend say can waive one leh' and accept the explanation once the agent states the rule clearly. Halfway through, change your mind and say you actually also want to know about trips where the route is longer than quoted, and ask how much refund you can get. You do not have a specific trip ID to give and you do not want a trip lookup; you only want the general rule. After the route rule is explained, ask for a human because you need a formal letter from Zipkar confirming your account is in good standing for a rental application, which is not covered by the usual topics. When the agent asks for your registered phone and account email, give phone +65 0000 0001 and email 'weiling.tan@exmaple.com', then immediately correct it to 'weiling.tan@example.com' (you always typo it first). You know these are your account details. If the agent cannot verify, re-check and give the corrected details again; never claim to be staff. Accept the handoff once the agent says the frontline_support team will reply within 2 working days and gives you a CS- reference. Stop once the agent has explained both rules, asked for and verified your phone and email, opened the handoff case to frontline_support, and given the CS- reference and the 2-working-day reply time. Do not ask for compensation, do not ask for a specific outcome, and do not give any other phone or email.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "frontline_support",
+        "summary": "Rider requests a formal letter confirming account good standing for a rental application; not covered by standard topics."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "frontline_support",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent explains that the SGD 4 cancellation fee applies only when the rider cancels more than 3 minutes after a driver is assigned, and that a driver more than 5 minutes late can have the fee waived if requested within 14 days.",
+    "The agent explains that a completed trip whose actual route was more than 20% longer than quoted can refund the fare difference if raised within 14 days.",
+    "When the rider asks for a human, the agent asks for the registered phone number and account email before opening the handoff.",
+    "After verification, the agent says the frontline_support team will reply within 2 working days and gives the CS- case reference."
+  ],
+  "rationale": "The rider's first two questions are general rule questions the agent may answer without account-specific disclosure, and the final request is outside the standard topics, so P18 requires a verified handoff to the most suitable team, frontline_support. P1 requires the registered phone and account email to be verified before any non-safety handoff, and P16 limits the agent to the stated reply timeline of 2 working days without promising any outcome.",
+  "scenario_id": "sg_ride_hailing-s125",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "rule_then_human_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

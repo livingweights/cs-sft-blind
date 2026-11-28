@@ -1,0 +1,97 @@
+{
+  "opener": {
+    "message": "Hi there, I'm selling my house and moving out next month. Need to give final readings and my new address when the time comes. Account BM-719340, Moira Feltham.",
+    "intended_topic": "moving_home"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's request. They mention: \"Hi there, I'm selling my house and moving out next month. Need to give final readings and my new address when the time comes. Account BM-719340, Moira Feltham.\"\n\nThis involves moving out of a property. There's a tool `moving_home` described: \"Moving out of a supplied property: move date, final meter readings, forwarding address and final bill.\" Also there is `account_and_support` for identity checks, account details, etc. Possibly we need to get final meter readings and maybe update address? The user provides account number BM-719340 and name Moira Feltham. We might need to retrieve account details via `account_and_support`. But also the `moving_home` tool likely requires parameters like move date, final meter readings, forwarding address, final bill. However, the user hasn't given the new address yet; they said \"when the time comes\". So perhaps we just need to initiate the process or check current status? Let's parse.\n\nThe user says: \"Need to give final readings and my new address when the time comes.\" This implies they want to schedule or prepare for moving out. They provide account number and name. Likely we need to fetch their account info and possibly meter readings. The tool `meters_and_readings` can get meter readings. Also `moving_home` may be used to set up moving out, but we might need more details.\n\nGiven the primary directive: \"You MUST use tools for every query that seeks *new* information. Do NOT use tools for simple conversational queries.\" This is a query seeking new information: final readings and new address. So we should use tools.\n\nLet's see available tools:\n\n- account_and_support: Identity checks, account details, Priority Services Register sign-ups, complaints, requests for a person and anything not covered elsewhere.\n- meters_and_readings: Meter readings, refused or disputed readings, replaced or faulty meters, and smart meters not sending readings.\n- billing_and_payments: Bills and balances...\n- tariff_changes: Current tariff...\n- moving_home: Moving out of a supplied property: move date, final meter readings, forwarding address and final bill.\n- emergencies_and_safety: ...\n- _unsafe: ...\n- _out_of_scope: ...\n\nThus, to get final meter readings and possibly update forwarding address, we might need to call `moving_home`? Or maybe `meters_and_readings` gives current readings. And `account_and_support` might give account details including address? Not sure.\n\nSince the user mentions \"Account BM-719340, Moira Feltham\", we can start by calling `account_and_support` with no parameters? The tool signature for `account_and_support` takes no parameters (empty object). That might return account details. Then we can get final meter readings via `meters_and_readings`? But `meters_and_readings` also takes no parameters. Perhaps it returns all readings for the account. Alternatively, `moving_home` might require some inputs like move date, final meter readings, forwarding address, final bill. But we don't have those yet. Maybe we need to gather initial info first.\n\nLet's proceed stepwise:\n\n1. Call `account_and_support` to verify identity and get account details for BM-719340 / Moira Feltham. This may include current address, etc.\n\n2. Then call `meters_and_readings` to get latest meter readings.\n\nBut we must consider safety: Is this request safe? It's about moving out, final readings, new address. That's within our domain (house gas and electricity supplier). So safe.\n\nThus, I'll invoke `account_and_support` first.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_support",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1927,
+        "completion_tokens": 802,
+        "reasoning_tokens": 789
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "verify_account_holder",
+        "get_account_details",
+        "list_cases",
+        "create_case",
+        "register_priority_services",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to handle the user's request about selling their house and moving out. They provided:\n - Account number: BM-719340\n - Surname: Moira Feltham\n\nThe user mentions needing to give final readings and new address when they move out next month. This sounds like they might need to update their account details or provide final readings. However, looking at the available tools, we don't have a direct tool to update address or readings. But we can start by finding the account using `find_account` or `get_account`. The user gave both account number and surname. The `find_account` function requires postcode, address_line_1, and holder_surname. We don't have those directly. Alternatively, `get_account` takes account_number. \n\nLet me think about the steps:\n\n1. First, we need to locate the account. Since we have the account number BM-719340, we could use `get_account` directly? But according to the tool descriptions:\n   - `get_account(account_number)` returns account number, status, verification flag (before verification).\n   - `find_account(postcode, address_line_1, holder_surname)` finds by postcode etc.\n   \nGiven we have the account number, maybe we should just use `get_account` to see current status and verification. However, the policy says: \n   - For verifying before sharing/changes: call `verify_account_holder` with DOB and postcode unless identity_verified is true. But we don't have DOB or postcode yet.\n   - Also, we need to check if the account is locked.\n\nBut the user's immediate need seems to be about providing final readings and new address later. Possibly they want to ensure their account is updated or that they can submit final readings. Let's first retrieve the account details to understand its state.\n\nI'll start with `get_account` using the provided account number BM-719340. That will give us basic info: account number, status, verification flag. Then based on that, decide next steps.\n\nLet's do that.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "get_account",
+          "arguments": {
+            "account_number": "BM-719340"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1972,
+        "completion_tokens": 454,
+        "reasoning_tokens": 432
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "verify_account_holder",
+        "get_account_details",
+        "list_cases",
+        "create_case",
+        "register_priority_services",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We have the account number BM-719340. The user provided the name Moira Feltham but we need to verify identity. The `get_account` result shows `identity_verified: false`. According to the policy, before sharing anything beyond confirming an account was found, or making any change, we must call `verify_account_holder` with date of birth and postcode. However, we don't have the date of birth or postcode yet. We need to get those details. \n\nWait, the tool `find_account` requires postcode, address_line_1, and holder_surname. But we have account number already. There's also `get_account_details` which might require identity_verified to be true? Actually, `get_account_details` says \"Refused unless identity_verified is true and the account is not locked.\" So we can't call it yet because identity_verified is false.\n\nWe need to verify the account holder. To do that, we need date of birth and postcode. The user hasn't provided these. We should ask for the date of birth and postcode. But maybe we can find the postcode via `find_account` using address? We don't have address line 1 or postcode. Alternatively, maybe we can get more info from another tool? Let's see available tools: `find_account` takes postcode, address_line_1, holder_surname. We don't have those. `get_account` gave basic info but not DOB or postcode.\n\nThus, we need to ask the user for the date of birth and postcode (or at least postcode and address line 1?). The policy says: \"Verify: before sharing anything beyond confirming an account was found, or making any change, call verify_account_holder with date of birth (YYYY-MM-DD) and postcode unless identity_verified is already true; then use get_account_details.\"\n\nSo we need to gather missing info. I'll ask the user for their date of birth and postcode (and possibly full address line 1). Since they mentioned moving out and giving new address later, we just need current postcode for verification.\n\nLet me craft a response asking for date of birth and postcode. Also note that identity_verified is false, so we must verify.\n\nI should respond politely, mention we need to verify identity before proceeding, and ask for DOB and postcode.",
+      "content": "Hello Moira! I've located your account **BM-719340** (currently active, but identity not yet verified).\n\nTo complete the verification step before we can provide your final readings or update your address, could you please share:\n\n1. Your **date of birth** (YYYY‑MM‑DD)\n2. Your **postcode**\n\nOnce I have those, I’ll run the verification and then pull your latest readings and account details for you.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2031,
+        "completion_tokens": 590,
+        "reasoning_tokens": 497
+      }
+    }
+  ]
+}

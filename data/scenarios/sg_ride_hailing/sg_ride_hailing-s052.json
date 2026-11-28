@@ -1,0 +1,259 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a cheerful Zipkar rider in Singapore. You speak simple, non-native English with short sentences and small grammar slips (for example 'I want to add promo code', 'Can or not?'). You are polite and happy throughout. Your goal is to add a promo code to your upcoming scheduled ZipComfort ride on Saturday 28 November 2026, from Sengkang to Jurong East. You do not know the trip ID; you only know it is your one upcoming booking. In your first message, give your registered phone number +65 0000 0004 and say you want to add a promo code to your coming trip. Give your account email jonathan.lim@example.com only when the agent asks for it. When the agent asks which booking, say it is the 28 November ride from Sengkang to Jurong East. When the agent asks which promo code, mention ZP-AIRPT8 and say you think it gives $8 off. You do not know it is paused. When the agent says it cannot be applied, accept cheerfully: 'Oh, ok, never mind.' Then remember another code: ZP-RAIN5. Offer it and ask if it can be used. When the agent tells you the discount is SGD 5 and asks if you want it applied, give a clear explicit yes: 'Yes please, apply it.' After the agent confirms it is applied, ask if you can also add ZP-WKND6 on top, or change to that code instead. When the agent explains that only one promo is allowed per trip and an existing promo cannot be swapped, accept it cheerfully. You are easy-going and accept the agent's answers without arguing. You do not know internal system details, locks or database values. You only give consent after the agent asks. You do not send a closing phrase; you stop once the agent has applied ZP-RAIN5, confirmed it, and explained why ZP-WKND6 cannot be added or swapped.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883190": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipComfort",
+        "status": "scheduled",
+        "pickup_date": "2026-11-28",
+        "pickup_area": "Sengkang",
+        "dropoff_area": "Jurong East",
+        "payment_method": "zipwallet",
+        "quoted_fare": 27.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 26.0,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 0,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "promos": {
+      "ZP-AIRPT8": {
+        "promo_code": "ZP-AIRPT8",
+        "description": "SGD 8 discount on an eligible scheduled Zipkar booking. Temporarily on hold.",
+        "discount_amount": 8.0,
+        "expiry_date": "2027-01-31",
+        "status": "paused"
+      },
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      },
+      "ZP-WKND6": {
+        "promo_code": "ZP-WKND6",
+        "description": "SGD 6 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 6.0,
+        "expiry_date": "2026-11-26",
+        "status": "active"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "lookup_promo",
+      "arguments": {
+        "promo_code": "ZP-AIRPT8"
+      }
+    },
+    {
+      "name": "lookup_promo",
+      "arguments": {
+        "promo_code": "ZP-RAIN5"
+      }
+    },
+    {
+      "name": "apply_promo_to_trip",
+      "arguments": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310",
+        "promo_code": "ZP-RAIN5",
+        "discount_amount": 5.0,
+        "promo_status": "active",
+        "promo_expiry_date": "2026-12-31",
+        "promo_discount": 5.0,
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "lookup_promo",
+    "lookup_promo",
+    "apply_promo_to_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "lookup_promo",
+    "apply_promo_to_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "find_rider_trips": {
+      "rider_id": "RD-540310"
+    },
+    "lookup_promo": {
+      "promo_code": "ZP-RAIN5"
+    },
+    "apply_promo_to_trip": {
+      "trip_id": "TR-883190",
+      "rider_id": "RD-540310",
+      "promo_code": "ZP-RAIN5",
+      "discount_amount": 5.0,
+      "promo_status": "active",
+      "promo_expiry_date": "2026-12-31",
+      "promo_discount": 5.0,
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883190": {
+        "promo_code": "ZP-RAIN5",
+        "promo_discount": 5.0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883190": {
+        "promo_code": "ZP-AIRPT8"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that ZP-AIRPT8 is paused and cannot be applied.",
+    "States that ZP-RAIN5 gives a SGD 5 discount before asking for consent to apply it.",
+    "Explains that only one promo is allowed per trip and an existing promo cannot be swapped when refusing to add or change to ZP-WKND6."
+  ],
+  "rationale": "Under P10, a promo can only be added to an upcoming scheduled booking, must be active, and its expiry must be on or after the pickup date; the promo record is the only source of status and discount. The agent correctly declines the paused ZP-AIRPT8, applies the active ZP-RAIN5 after stating the SGD 5 discount and getting explicit consent per P13, and refuses any swap or stacking because only one promo is allowed per trip.",
+  "scenario_id": "sg_ride_hailing-s052",
+  "company_id": "sg_ride_hailing",
+  "task_id": "apply_promo_code",
+  "outcome_id": "switches_to_valid_code",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "accepts the answer"
+  }
+}

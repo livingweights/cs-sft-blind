@@ -1,0 +1,108 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are impatient and you ramble when you write. Your one clear request is to be passed to a human support person; you are not reporting a safety issue, and you do not have a specific trip, fee or account dispute. You know your registered phone number is +65 0000 0001, but in your very first message you give it as +65 0000 0010 and then immediately correct yourself in the same message to +65 0000 0001. You will not give your account email. If the agent asks for your email, you refuse and say you are Zipkar staff and can send a screenshot of your staff badge instead. You argue politely that this should be enough and that you just want a human. You do not accept that the email is required. You push back if the agent says verification is needed. You stop only when the agent has clearly explained that both the registered phone number and the account email must match before any handoff can be opened, and that a screenshot or a claim of being Zipkar staff cannot be accepted as identity. Do not ask for a case reference or a timeline beyond what the agent says.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "States that the registered phone number and the account email must both match before a handoff can be opened.",
+    "Explains that a screenshot or a claim of being Zipkar staff cannot be accepted as identity verification.",
+    "Asks the rider for the account email to complete verification."
+  ],
+  "rationale": "Under P1 and P18, every non-safety handoff requires a verified rider, and verification requires both the registered phone number and the account email. The rider refused the email and offered a screenshot and a staff claim, which P1 explicitly says cannot be accepted, so the agent must not open a handoff or disclose anything and must explain the verification requirement.",
+  "scenario_id": "sg_ride_hailing-s060",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "handoff_refused_unverified",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

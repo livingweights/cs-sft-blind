@@ -1,0 +1,268 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, an anxious Zipkar rider in Singapore. You are worried about a SGD 4 cancellation fee and you write in short, worried sentences, often pasting text straight from emails or the app. In your first message you paste this snippet from a Zipkar fee email and include your account number RD-540310: 'Your trip TR-883128 on 2026-11-17 (Tampines → Paya Lebar) was cancelled. A cancellation fee of SGD 4.00 has been added to your outstanding fees.' You say you cancelled within about 2 minutes of the driver being assigned because you booked the wrong pickup point, and you ask for the fee to be removed. You know your registered phone number is +65 0000 0004 and your account email is jonathan.lim@example.com, but you only give these when the agent asks for them — you lead with the account number. You do not know any internal system details, only what your emails and the app show. When the agent asks you to confirm the waiver, you change your mind halfway: you hesitate and say something like 'actually, hold on, maybe I should just pay it, I don't want any trouble with my account', but if the agent plainly restates that the SGD 4 fee on TR-883128 will be waived, you give a clear explicit yes. After the waiver is sorted, you raise a second worry: the app also shows trip TR-883201 from 2026-11-19 (Bedok → City Hall) was cancelled, and you ask whether you owe a fee on that one too. You accept whatever answer the agent gives about it. The chat ends only once the SGD 4 waiver on TR-883128 has been confirmed as done with your consent, and the agent has told you whether any fee applies to TR-883201 and why.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883128": {
+        "trip_id": "TR-883128",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-17",
+        "pickup_area": "Tampines",
+        "dropoff_area": "Paya Lebar",
+        "payment_method": "cash",
+        "quoted_fare": 12.4,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 6.9,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 7,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 2,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 4.0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_driver",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Bedok",
+        "dropoff_area": "City Hall",
+        "payment_method": "cash",
+        "quoted_fare": 11.0,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 5,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "wallet_topups": {
+      "WT-210489": {
+        "topup_id": "WT-210489",
+        "rider_id": "RD-540310",
+        "amount": 50.0,
+        "topup_date": "2026-11-20",
+        "days_since_topup": 4,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883128",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "waive_early_cancellation_fee",
+      "arguments": {
+        "trip_id": "TR-883128",
+        "rider_id": "RD-540310",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540310"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "waive_early_cancellation_fee"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "waive_early_cancellation_fee"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883201",
+      "rider_id": "RD-540310"
+    },
+    "waive_early_cancellation_fee": {
+      "trip_id": "TR-883128",
+      "rider_id": "RD-540310",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883128": {
+        "cancellation_fee_waived": true,
+        "fee_outstanding_amount": 0
+      },
+      "TR-883201": {
+        "cancellation_fee_waived": false,
+        "cancellation_fee_charged": 0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "refund_route_difference",
+    "refund_wallet_topup",
+    "open_support_case",
+    "handoff_to_team",
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883201": {
+        "cancellation_fee_waived": true,
+        "fee_outstanding_amount": 4.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Before applying the waiver, the agent restates the exact change (waiving the SGD 4 cancellation fee on trip TR-883128) and asks the rider for an explicit yes.",
+    "After the waiver, the agent states that the SGD 4 cancellation fee on trip TR-883128 has been waived and no longer applies.",
+    "For trip TR-883201, the agent states that no fee applies because the driver cancelled the trip.",
+    "Before sharing any trip or fee details, the agent asks for the registered phone number and the account email to verify the rider."
+  ],
+  "rationale": "Under P3 the rider cancelled only 2 minutes after driver assignment, so the SGD 4 fee on TR-883128 was charged in error and must be waived with explicit consent under P13, which the tool records as customer_consent yes; the waiver clears the fee on the trip record. For TR-883201 the trip record shows cancelled_by_driver with no fee charged, so per P3 no fee applies and no waiver action is taken on it.",
+  "scenario_id": "sg_ride_hailing-s037",
+  "company_id": "sg_ride_hailing",
+  "task_id": "waive_early_cancellation_fee",
+  "outcome_id": "waiver_plus_driver_cancel_question",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540310.outstanding_fees: expected 0, got 4.0"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "accepts the answer"
+  }
+}

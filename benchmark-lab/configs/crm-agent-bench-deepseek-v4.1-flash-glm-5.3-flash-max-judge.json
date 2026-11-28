@@ -1,0 +1,48 @@
+{
+  "label": "deepseek-v4.1-flash-glm-5.3-flash-max-judge",
+  "benchmark": "CRM-Agent-Bench",
+  "harness_repo": "https://github.com/salesforce-misc/crm-agent-bench",
+  "harness_commit": "fc9575cf9bda085aa1f66d920fea944588005964",
+  "harness_dir": "third_party/crm-agent-bench",
+  "benchmark_version": "2.6.0",
+  "dataset_version": "1.5.0",
+  "agent": {
+    "provider": "openai",
+    "model": "deepseek-v4.1-flash-1017",
+    "base_url": "https://models.jarvislabs.net/v1",
+    "api_key_env": "JARVISLABS_API_KEY",
+    "checkpoint_revision": "managed endpoint deepseek-v4.1-flash-1017 (JarvisLabs Token Factory); weights not pinned by us",
+    "quantization": "provider-managed",
+    "server": "JarvisLabs Token Factory, pay per token, no GPU instance",
+    "thinking": "on, reasoning_effort low via chat_template_kwargs (protocol LLM_REASONING_EFFORT)",
+    "scaffold": "upstream reference graph agents (src/agents/<domain>.yaml), unchanged"
+  },
+  "user_simulator": {
+    "provider": "openai",
+    "model": "glm-5.3-flash",
+    "base_url": "https://models.jarvislabs.net/v1",
+    "api_key_env": "JARVISLABS_API_KEY"
+  },
+  "semantic_judge": {
+    "provider": "openai",
+    "model": "glm-5.3-flash",
+    "base_url": "https://models.jarvislabs.net/v1",
+    "api_key_env": "JARVISLABS_API_KEY"
+  },
+  "protocol": {
+    "MAX_TURNS": "30",
+    "TASK_TIMEOUT": "1200",
+    "AGENT_STEP_TIMEOUT": "240",
+    "USER_STEP_TIMEOUT": "90",
+    "TEMPERATURE": "0.0",
+    "LLM_MAX_TOKENS": "16384",
+    "LLM_REASONING_EFFORT": "low",
+    "USER_LLM_REASONING_EFFORT": "low",
+    "JUDGE_LLM_REASONING_EFFORT": "max",
+    "USE_BURR": "1",
+    "OPENAI_REQUEST_TIMEOUT": "240",
+    "LITELLM_TELEMETRY": "false"
+  },
+  "notes": "Same simulator, judge, protocol, tasks and seeds as the LFM3-1.7B Token Factory max-judge run; only the agent model changes, to DeepSeek V4.1 Flash on Token Factory.",
+  "jarvislabs_reasoning_effort": "low"
+}

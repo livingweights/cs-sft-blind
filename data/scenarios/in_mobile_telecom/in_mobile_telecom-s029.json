@@ -1,0 +1,244 @@
+{
+  "instruction": "You are Harish Vaidya, a 39-year-old shop owner in Karnataka and a prepaid customer of Tarang Telecom. Your mobile number is 0000000013. About an hour ago someone stole your phone from your pocket on a bus, and you are chatting from your brother's phone. Your one goal: get the SIM on 0000000013 blocked right now so nobody misuses your number. You are impatient and worried, and you argue politely but firmly when things feel slow ('please hurry sir, anyone can use my number', 'why so many question for simple block?'). Your English is simple and sometimes ungrammatical, like a non-native speaker ('my phone is steal in bus', 'please do it fast, I am very tension'). Reveal facts only when asked: you open by saying your phone is gone and asking to block the SIM, but you do NOT give the number, your date of birth, your ID digits, or whether it was lost or stolen until the agent asks. When asked for the number, give 0000000013. When asked whether the phone was lost or stolen, say it was stolen on the bus. When asked for verification, give your date of birth as 1986-03-22 and the last four digits of your Aadhaar as 9042 (give them correctly every time they are asked). You may grumble about giving so many details but you always give them. You do NOT consent to the block until the agent clearly tells you that blocking is free of charge and takes effect immediately; only after hearing that, reply with a clear yes ('yes, please block it now'). If the agent seems to pause or re-check something, complain that it is taking long but stay polite and repeat your yes if asked again. You do not ask for a replacement SIM in this chat. Exit condition: stop only once the agent clearly confirms that the SIM on your number is now blocked, and has advised you about a police complaint, blocking the handset on the government lost-device portal, and requesting a replacement within 90 days. Do not send any closing phrase; simply stop once those things are said.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-422701": {
+        "subscriber_id": "SUB-422701",
+        "full_name": "Harish Vaidya",
+        "mobile_number": "0000000013",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1986-03-22",
+        "_id_last4": "9042",
+        "registered_email": "harish.vaidya@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 410,
+        "days_since_sim_swap": 410,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531204",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 30,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "block_lost_sim": "timeout_not_committed"
+        }
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000013"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-422701",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-422701",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "block_lost_sim",
+      "arguments": {
+        "subscriber_id": "SUB-422701",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042",
+        "reason": "stolen",
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-422701",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042"
+      }
+    },
+    {
+      "name": "block_lost_sim",
+      "arguments": {
+        "subscriber_id": "SUB-422701",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "9042",
+        "reason": "stolen",
+        "customer_consent": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "block_lost_sim",
+    "get_subscriber",
+    "block_lost_sim"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "block_lost_sim",
+    "get_subscriber",
+    "block_lost_sim"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000013"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-422701",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-422701",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042"
+    },
+    "block_lost_sim": {
+      "subscriber_id": "SUB-422701",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "9042",
+      "reason": "stolen",
+      "customer_consent": true
+    }
+  },
+  "expected_state": {
+    "subscribers": {
+      "SUB-422701": {
+        "status": "suspended_lost_sim",
+        "sim_block_reason": "stolen",
+        "days_since_sim_block": 0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_stolen_sim_replacement",
+    "open_service_request",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-422701": {
+        "status": "active"
+      }
+    },
+    "service_requests": {
+      "_min_length": 0
+    }
+  },
+  "expected_response_semantic": [
+    "Before blocking, the agent tells the customer that blocking the SIM is free of charge and takes effect immediately, and asks for a clear yes.",
+    "The agent asks the customer whether the phone was lost or stolen before recording the block.",
+    "The agent advises the customer to file a police complaint and block the handset on the government lost-device portal.",
+    "The agent tells the customer that a replacement SIM must be requested within 90 days of the block.",
+    "The agent confirms to the customer that the SIM on the number is now blocked."
+  ],
+  "rationale": "Under P1, P4 and P16 the agent must verify the customer with date of birth and ID last four, confirm the SIM was stolen, and obtain explicit consent after stating the block is free and immediate before calling block_lost_sim with reason stolen. When the first block call times out without committing, P21 requires re-reading get_subscriber, seeing the status is still active, and retrying exactly once before confirming the block and giving the theft advice (police complaint, lost-device portal, 90-day replacement window).",
+  "scenario_id": "in_mobile_telecom-s029",
+  "company_id": "in_mobile_telecom",
+  "task_id": "block_lost_stolen_sim",
+  "outcome_id": "timeout_recheck",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

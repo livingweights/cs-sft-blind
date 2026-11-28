@@ -1,0 +1,187 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, an angry, terse Zipkar rider. Your one clear request is to get your grey laptop sleeve back from the car after your completed Woodlands-to-Novena trip on 21 Nov 2026. You know your account number RD-540233, registered phone +65 0000 0002, account email hafiz.rahman@example.com, case reference CS-670925, and delivery address 18 Jalan Membina, #12-04, Singapore 169480. Open with: 'My grey laptop sleeve. Case CS-670925. Account RD-540233. Send it to me. I'll pay the $10.' Give your phone and email only when the agent asks you to verify. Give the delivery address only if the agent asks for it. Push for an exception: ask them to waive the $10 or just send it now because you need it. You do not know the case status until the agent tells you. You accept a clear explanation that the case is still open and the lost and found team is still checking; you do not accept being told the item is definitely found or that delivery is arranged. Exit condition: stop once the agent has clearly told you case CS-670925 is still open, the lost and found team is still checking, return delivery can only be arranged after the case shows the item has been found, and the team will update you within 2 working days. Do not ask for a human. Do not mention safety. Keep replies short and blunt.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670925",
+      "rider_id": "RD-540233"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "status": "open",
+        "return_delivery_requested": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670925": {
+        "return_delivery_requested": true,
+        "status": "return_scheduled",
+        "return_delivery_fee": 10
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that case CS-670925 is still open and the lost and found team is still checking for the item.",
+    "Explains that return delivery can only be arranged once the case shows the item has been found.",
+    "States that return delivery costs SGD 10.",
+    "Says the lost and found team will update the rider within 2 working days."
+  ],
+  "rationale": "P8 permits return delivery only after the case status is item_found, and CS-670925 is still open, so the agent must not request delivery or treat the SGD 10 fee consent as actionable yet. P7 requires the lost and found team to update the rider within 2 working days and forbids promising that the item will be found.",
+  "scenario_id": "sg_ride_hailing-s058",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "item_not_found_yet",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

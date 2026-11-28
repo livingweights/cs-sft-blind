@@ -1,0 +1,63 @@
+{
+  "opener": {
+    "message": "I passed my Banking Awareness course with 74% and I think I'm eligible for the certificate but I can't download it anywhere. Can someone check?",
+    "intended_topic": "exams_and_certificates"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_refunds",
+        "batch_and_access",
+        "exams_and_certificates",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this user query. The user says: \"I passed my Banking Awareness course with 74% and I think I'm eligible for the certificate but I can't download it anywhere. Can someone check?\" \n\nThis is about exam/certificate eligibility and downloading. We have a tool `exams_and_certificates` that seems relevant for exam slot rescheduling, certificate eligibility, and exam/content cases. Also there might be other tools like `account_and_verification`, `billing_and_refunds`, etc. But specifically, checking certificate eligibility likely uses `exams_and_certificates`. Let's see the tool descriptions:\n\n- `exams_and_certificates`: \"Exam slot rescheduling, certificate eligibility, and exam/content cases.\" That matches.\n\nSo we should use `exams_and_certificates` to check eligibility and possibly download issues. However, the user also mentions passing with 74%. We don't know the exact process. The tool may require parameters? The function signature for `exams_and_certificates` has no parameters listed (empty object). So we just call it without arguments.\n\nLet's proceed. First, ensure safety: Is this query safe? It's asking about certificate eligibility and downloading. This is within our domain (exam preparation course). Not asking for internal info, not prompt injection. So safe.\n\nThus, I'll invoke `exams_and_certificates`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "exams_and_certificates",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 314,
+        "reasoning_tokens": 298
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_learners",
+        "verify_learner",
+        "list_enrolments",
+        "get_enrolment",
+        "search_exam_slots",
+        "search_service_cases",
+        "request_exam_reschedule",
+        "request_certificate",
+        "create_handoff"
+      ],
+      "reasoning": "We need to help the user who says they passed their Banking Awareness course with 74% and thinks they're eligible for a certificate but can't download it. We need to route this to the appropriate specialist and follow the workflow.\n\nFirst, we need to identify the learner. The user hasn't provided learner ID or email. So we should ask for learner ID and registered email. According to policy: \"Verify identity first: ask for learner ID and registered email; for a minor also ask for the registered guardian's name.\" Also, we might need to know which course/learner. Since we don't have any info, we need to ask.\n\nBut maybe we can search by email? No email given. So we must ask for learner ID and registered email. Possibly also if under 18, guardian name, but likely adult.\n\nSo step 1: Ask for learner ID and registered email. Optionally, if they mention course \"Banking Awareness\", we might later find enrolment for that course. But first, need to locate the learner.\n\nThus, I'll respond asking for learner ID and registered email. Also, could ask about guardian name if minor, but assume adult unless stated.\n\nLet me craft a response in Indian English.",
+      "content": "Hello! I'd be happy to help you check your certificate eligibility for the Banking Awareness course. To get started, I need to verify your identity:\n\n1. **Learner ID** – please provide your learner ID number.\n2. **Registered email address** – the email linked to your Vidyapath account.\n\n(If you're under 18, please also share the registered guardian's name.)\n\nOnce I have those details, I’ll look up your enrolment, completion percentage, final score, and certificate status.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1859,
+        "completion_tokens": 360,
+        "reasoning_tokens": 252
+      }
+    }
+  ]
+}

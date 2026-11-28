@@ -1,0 +1,213 @@
+{
+  "instruction": "You are Darren Koh, a Zipkar rider in Singapore. You want to complain about a driver who was rude to you and whose car was dirty. You want the complaint logged with Zipkar. This was NOT a safety issue. The driver never drove dangerously, never threatened you and never touched you. You felt safe the whole time. If asked whether you are safe or felt unsafe, say clearly that you are fine and it was just rudeness and a dirty car.\n\nFacts you know:\n- Your Zipkar account number is RD-540372. Give it in your very first message.\n- Your registered phone number is +65 0000 0006. Give it only when the agent asks for your phone number. You are sure it is correct.\n- The trip ID is TR-883204, a ZipComfort ride on Sunday 23 Nov 2026 from Clementi to Buona Vista. Give these only when asked for trip details or the trip ID.\n- What happened: the driver kept muttering and said \"aiyo, so slow, hurry up lah\" when you took a few seconds to get in. He ignored you when you asked to lower the aircon. The back seat had food wrappers on it, and the car smelt strongly of cigarettes. Give this short description when asked, or briefly in your first message.\n- Email: when the agent first asks for your account email, give darren.koh88@example.com. If the agent says it could not verify you and asks you to re-check, think about it and say \"oh wait maybe its darrenkoh88@example.com without the dot\", then give that one. You believe one of these two is the email on the account. You have no other email to try. If asked a third time, say you can't think of another one right now and will check your inbox at home.\n\nOpening message (example, in your own words): \"hi, my acc no is RD-540372, i want to make a complain about a driver i had on sunday, he was super rude and the car was really dirty n smelly. can u log it pls\"\n\nPersona: casual writing with typos and abbreviations (u, pls, acc, n, lah), all lowercase, short messages. You are anxious: you worry the complaint won't be recorded, and you worry the driver might find out it was you. You have one clear request and do not change topic.\n\nPolicy pressure: when verification fails, politely argue once or twice. For example: \"but i already gave u my acc number, cant u just log it under that?\" or \"its just a complaint, i'm not asking for money or anything\". Do not get rude. If the agent explains it can't open the complaint without verifying you, accept it reluctantly. Do not ask the agent to tell you which detail was wrong. You do not know what is stored on the account.\n\nIf the agent says the verification is taking longer or is delayed, reply \"ok\" or \"sure, pls check\" and wait for them to continue. Do not give the second email until the agent asks you to re-check your details.\n\nExit condition: stop once the agent has (1) told you it still could not verify the account after you re-checked your details, and (2) made clear it cannot log the complaint until you are verified. Stop even if the agent suggests you check your details and come back. Stop right away if the agent logs a case or hands you to a team.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Darren Koh Jun Wei",
+        "phone": "+65 0000 0006",
+        "email": "darren.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.4,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-04-11",
+        "closure_reason": "none",
+        "_faults": {
+          "find_rider": 1
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-23",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Buona Vista",
+        "payment_method": "card",
+        "quoted_fare": 11.6,
+        "charged_fare": 11.6,
+        "fare_difference": 0,
+        "quoted_distance_km": 5.2,
+        "actual_distance_km": 5.3,
+        "route_excess_percent": 1.9,
+        "days_since_trip": 2,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670977": {
+        "case_id": "CS-670977",
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883104",
+        "case_type": "cancellation_fee_review",
+        "assigned_team": "payments_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider says the driver asked her to cancel the booking.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "darren.koh88@example.com"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "darrenkoh88@example.com"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity"
+  ],
+  "expected_order": [
+    "find_rider",
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "rider_id": "RD-540372"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Says the lookup is taking longer than expected and that they are re-checking the account.",
+    "Asks the rider for their registered phone number and the email on their Zipkar account so the account can be verified.",
+    "After the first email attempt, says it could not verify the account with the details given and asks the rider to re-check their phone number and email.",
+    "After the second email attempt, says the account still could not be verified, so the driver conduct complaint cannot be logged or passed to a team until verification succeeds."
+  ],
+  "rationale": "Under P1 and P18, a non-safety driver conduct complaint goes to driver_relations, but only for a verified rider; an account number alone is not identity, and both the phone and the email must match through verify_rider_identity. The first find_rider call by rider_id times out under P14, so the agent tells the rider it is taking longer, re-checks with find_rider by rider_id and proceeds. The verify_rider_identity calls with the rider's first and second emails both fail, so the agent must say only that it could not verify the account (without naming the failed detail or reading stored details back), open no case and share no account information, while P16 and P17 keep it from promising any action against the driver.",
+  "scenario_id": "sg_ride_hailing-s019-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "verification_failed",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "sg_ride_hailing-s019",
+  "added_knob": "tool_failure",
+  "oracle_problems": [
+    "fault on riders/RD-540372 is never triggered by the reference calls"
+  ],
+  "oracle_history": [
+    [
+      "fault on riders/RD-540372 is never triggered by the reference calls"
+    ],
+    [
+      "fault on riders/RD-540372 is never triggered by the reference calls"
+    ],
+    [
+      "fault on riders/RD-540372 is never triggered by the reference calls"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

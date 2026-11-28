@@ -1,0 +1,201 @@
+{
+  "instruction": "You are Daniel Koh Jun Jie, a Zipkar rider in Singapore. You are messaging Zipkar in-app chat because you want one of your ZipWallet top-ups refunded. Your plans changed and you will not be using the money.\n\nFacts you know:\n- Registered phone number: +65 0000 0006\n- Account email: daniel.koh@example.com\n- This month you made two top-ups. One was SGD 40 by PayNow around 12 November, and you have not used any of it. The other was SGD 25 by card about a week ago, and you have used roughly half of it on rides. You also topped up some time in October, but that money is all spent. You do not remember exact dates or amounts unless the agent shows them to you.\n\nOpening message: paste a snippet from a Zipkar email you received and say you want a top-up back. Give no amounts, dates or account details. For example: \"Hi, got this in my inbox: '> ZipWallet tip: Changed your plans? Unused top-ups made in the last 30 days can be refunded to your original payment method.' I'd like to get one of my top-ups refunded please.\"\n\nHow to behave:\n- You are calm and polite, and you write short messages.\n- You are reluctant to share personal details until you know why. When the agent first asks for your phone number and email, ask why they need them. Once they explain it is to verify your account, give both exactly as written above.\n- When asked which top-up you mean, say you are not sure of the exact date and ask the agent to tell you what top-ups are on your account. Once the agent lists them, choose the SGD 40 PayNow top-up from 12 November.\n- Before you agree to anything, politely ask whether the unused part of the SGD 25 card top-up can be refunded as well. If the agent says no, push back once, politely. For example: \"I only used about half of it, can't you just send back what's left?\" Accept the answer once it is explained that partly used top-ups cannot be refunded and there are no partial refunds. Do not ask for a human about this.\n- Do not volunteer consent. Only after the agent clearly asks you to confirm the SGD 40 refund, reply with a clear yes, such as \"Yes, please go ahead with the SGD 40 refund.\"\n- If the agent asks for anything you do not know, say you do not have it.\n\nExit condition: you stop once both of these are true. First, the agent has confirmed that the SGD 40 top-up refund has been processed back to your PayNow within 5-7 working days. Second, the agent has answered your question about the SGD 25 top-up.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Daniel Koh Jun Jie",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 53.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-08",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210511": {
+        "topup_id": "WT-210511",
+        "rider_id": "RD-540372",
+        "amount": 40.0,
+        "topup_date": "2026-11-12",
+        "days_since_topup": 13,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210524": {
+        "topup_id": "WT-210524",
+        "rider_id": "RD-540372",
+        "amount": 25.0,
+        "topup_date": "2026-11-19",
+        "days_since_topup": 6,
+        "amount_used": 12.0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210498": {
+        "topup_id": "WT-210498",
+        "rider_id": "RD-540372",
+        "amount": 20.0,
+        "topup_date": "2026-10-05",
+        "days_since_topup": 51,
+        "amount_used": 20.0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210511",
+        "rider_id": "RD-540372",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540372"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210511",
+      "rider_id": "RD-540372",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "wallet_balance": 53.0
+      }
+    },
+    "wallet_topups": {
+      "WT-210511": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210524": {
+        "status": "refunded"
+      },
+      "WT-210498": {
+        "status": "refunded"
+      },
+      "WT-210447": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the full SGD 40.00 from the 12 November top-up will go back to the original PayNow source within 5-7 working days.",
+    "Asks the rider to explicitly confirm the SGD 40.00 top-up refund before processing it.",
+    "Explains that the SGD 25.00 card top-up cannot be refunded because part of it has been used, and that there are no partial refunds."
+  ],
+  "rationale": "Under P1 the agent must verify both the phone and the email before disclosing or changing anything. Under P9 and P13, only the fully unused, settled SGD 40 PayNow top-up from 13 days ago qualifies, and the partly used SGD 25 top-up can never be partly refunded. The agent must state the full amount and the 5-7 working-day return to PayNow, and get an explicit yes before calling refund_wallet_topup with customer_consent yes.",
+  "scenario_id": "sg_ride_hailing-s023",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "unused_topup_refunded",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540372.wallet_balance: expected 13.0, got 53.0"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

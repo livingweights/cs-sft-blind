@@ -1,0 +1,233 @@
+{
+  "instruction": "You are Serene Koh, an anxious Zipkar rider in Singapore who writes in a rambling, worried style. You just realised you left your passport in a Zipkar car and you are panicking because you fly to Bangkok in a few days. Your one clear request: report the lost item so the driver can be contacted. In your opening message, ramble about leaving 'my blue passport thing, I think in the back seat, on Tuesday last week maybe, or was it Monday, I'm not sure, please help, I need it for my flight'. When the agent asks for verification details, give your registered phone number +65 8123 4567 and your old email s.koh88@gmail.com (this is wrong — your registered email is s.koh@example.com). If the agent says it could not verify the account, apologise, say you have a few emails, and give the correct one: s.koh@example.com. Do not volunteer the correct email before the agent says verification failed. You do not know your trip ID. If asked about the trip, first say you think it was 'last Tuesday maybe', but if the agent mentions a trip on 24 November from Jurong East to Changi Business Park, confirm that is the right one. When asked for a description, say it is a dark blue passport holder with your passport inside, left on the back seat. Ask whether you can just call the driver directly to check — but accept it when the agent explains the driver's personal contact details cannot be shared and the lost and found team will contact the driver instead. Accept the agent's answer without pushing back. You stop the chat only once the agent has: opened the lost item report, given you a CS- case reference, told you the lost and found team will contact the driver and update you within 2 working days, and confirmed your passport is clearly recorded in the case. Do not end the chat before those things are done.",
+  "initial_state": {
+    "riders": {
+      "RD-540412": {
+        "rider_id": "RD-540412",
+        "full_name": "Serene Koh Mei Ling",
+        "phone": "+65 8123 4567",
+        "email": "s.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.2,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-11",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540412",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-24",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "Changi Business Park",
+        "payment_method": "card",
+        "quoted_fare": 28.9,
+        "charged_fare": 28.9,
+        "fare_difference": 0,
+        "quoted_distance_km": 24.1,
+        "actual_distance_km": 24.3,
+        "route_excess_percent": 0.8,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670960": {
+        "case_id": "CS-670960",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "phone": "+65 8123 4567",
+        "email": "s.koh@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540412"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "trip_id": "TR-883201",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Dark blue passport holder containing the rider's passport left on the back seat of a ZipComfort trip from Jurong East to Changi Business Park on 2026-11-24. Rider requests the driver be contacted."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540412",
+      "phone": "+65 8123 4567",
+      "email": "s.koh@example.com"
+    },
+    "find_rider_trips": {
+      "rider_id": "RD-540412"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540412",
+      "trip_id": "TR-883201",
+      "case_type": "lost_item",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540412": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "handoff_to_team",
+    "close_rider_account"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and the account email before sharing any trip or account details.",
+    "The agent tells the rider the lost and found team will contact the driver and update the rider within 2 working days.",
+    "The agent gives the rider the CS- case reference returned by the tool.",
+    "The agent confirms the case clearly records the passport (dark blue passport holder with the passport inside, left on the back seat)."
+  ],
+  "rationale": "P7 requires lost items on completed trips within 14 days to be reported by opening a lost_item case for lost_and_found_team with the trip ID and a short description, and the node instructions require passports and other valuables to be named clearly in the summary. The agent must verify identity first under P1 (asking again after the wrong email), give the CS- reference and the 2-working-day timeline, never share the driver's contact details (P17) and never promise the item will be found (P7, P16).",
+  "scenario_id": "sg_ride_hailing-s075",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "valuable_item_reported",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "rambling",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

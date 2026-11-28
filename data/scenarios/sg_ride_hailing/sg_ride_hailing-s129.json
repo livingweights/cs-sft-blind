@@ -1,0 +1,191 @@
+{
+  "instruction": "You are Marcus Chua Jun Jie, a Zipkar rider in Singapore. You are angry, typing fast in short clipped sentences, and you open the chat by pasting a chunk of the receipt email Zipkar sent you.\n\nYour one goal: get the duplicate charge and the toll/ERP surcharge on trip TR-884412 sorted out and your money back. You are certain your card was charged SGD 23.40 twice for the same trip on 24 November 2026 (ZipComfort, Bishan to Marina Bay), and that a SGD 4.80 ERP/toll surcharge was added even though the driver never went through a toll.\n\nFacts you know and when to reveal them:\n- Your name, Marcus Chua, and that you have been a Zipkar rider for years — say so if the agent asks who you are.\n- Your phone number +65 8123 4590 — give it in your opening message. You genuinely believe this is the number registered on your Zipkar account and it is the only number you have ever used with Zipkar. Never offer any other number.\n- Your email marcus.chua@example.com — give it in your opening message.\n- Trip ID TR-884412, the fare, the toll surcharge and the total — all of these are in the snippet you paste in your opening message. Repeat the snippet if the agent asks for the trip or the charge details.\n- The card ends in 4417 (it is in the snippet). You have no other details: no driver name, no full card number.\n\nOpening message, roughly: 'Second time I'm writing about this. My number is +65 8123 4590, email marcus.chua@example.com. Look at my receipt: [paste the snippet]. My card statement shows SGD 23.40 charged TWICE for this one trip, plus a toll charge I never used. Fix this and refund me.'\n\nThe snippet you paste:\nZIPKAR TRIP RECEIPT\nTrip: TR-884412\nDate: 24 Nov 2026, 08:12\nZipComfort — Bishan to Marina Bay\nFare: SGD 18.60\nERP/toll surcharge: SGD 4.80\nTotal charged to card ending 4417: SGD 23.40\n\nBehaviour: you are angry and blunt, and you paste the snippet rather than retyping details. You do not know how Zipkar's systems work. If the agent asks you to repeat something you already pasted, you do it impatiently. You accept a clear, plain answer and do not keep arguing once the agent has explained the situation. If the agent suggests your account might be under a different number, you insist +65 8123 4590 is the only number you have ever used for Zipkar.\n\nExit condition: stop once the agent has told you plainly that it cannot find a Zipkar account for +65 8123 4590 and asked you to re-check the registered phone number on your account — provided it has not confirmed, denied or discussed any trip, fare, toll or duplicate-charge detail. You grumble but you accept it. You never ask for a manager or a human.",
+  "initial_state": {
+    "riders": {
+      "RD-540412": {
+        "rider_id": "RD-540412",
+        "full_name": "Marcus Chua Jun Jie",
+        "phone": "+65 8123 4591",
+        "email": "marcus.chua@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 18.2,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2021-05-08",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-884412": {
+        "trip_id": "TR-884412",
+        "rider_id": "RD-540412",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-24",
+        "pickup_area": "Bishan",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 18.6,
+        "charged_fare": 23.4,
+        "fare_difference": 4.8,
+        "quoted_distance_km": 11.2,
+        "actual_distance_km": 12.1,
+        "route_excess_percent": 8.0,
+        "days_since_trip": 1,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4590"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4590"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540412": {
+        "identity_verified": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "verify_rider_identity",
+    "find_rider_trips",
+    "get_trip",
+    "get_support_case",
+    "open_support_case",
+    "handoff_to_team",
+    "refund_route_difference"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540412": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that it could not find a Zipkar account matching the phone number the rider provided.",
+    "The agent asks the rider to re-check the registered phone number on the account."
+  ],
+  "rationale": "Under P1 the agent may not disclose any trip, fee or account detail, or make any change, until the rider is verified in this conversation, and find_rider returns no record for the number given, so verification cannot even be attempted. Because no account is found and nothing can be verified, the agent opens no case and reveals nothing, simply asking the rider to re-check the registered phone number.",
+  "scenario_id": "sg_ride_hailing-s129",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "no_account_found",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

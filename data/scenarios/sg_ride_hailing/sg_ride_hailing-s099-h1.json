@@ -1,0 +1,264 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider. Your registered phone is +65 0000 0004 and your account email is jonathan.lim@example.com. You left a black foldable umbrella and a blue water bottle in the back seat of a ZipComfort trip from Punggol to Changi Airport on 19 November 2026, and you have been told the items were found. Your goal is to get the items delivered back to you. You do not know your rider ID. You start the chat impatient and casual, with typos, and you do not mention any case reference or delivery address in your first message. You only give your phone and email when the agent asks for verification. You only give the case reference when the agent asks for it: at first you say you don't have it, then you find it and give CS-670912. You only give your delivery address when the agent asks: first you mistakenly say '12 Jalan ... in Johor Bahru' (outside Singapore), then you correct yourself and give '12 Bedok Reservoir Road, #05-123, Singapore 470012'. You argue politely if the SGD 10 fee seems high, but you do not demand free delivery. Do not agree to the SGD 10 fee until the agent has stated the amount and asked for your explicit consent; then say yes clearly. After you say yes, the agent tries to arrange delivery and it times out once. When the agent tells you it is taking longer and is re-checking, stay in the chat and ask something like 'huh? so is it done or not?' and wait. If the agent re-confirms the fee and asks again before retrying, say yes again. Stop once the agent has confirmed that return delivery is arranged for CS-670912 to your Singapore address with the SGD 10 fee charged to your default payment method.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": "",
+        "_faults": {
+          "request_lost_item_return": 1
+        }
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "request_lost_item_return",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "delivery_address": "12 Bedok Reservoir Road, #05-123, Singapore 470012",
+        "delivery_country": "Singapore",
+        "fee_consent": "yes"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "request_lost_item_return",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "delivery_address": "12 Bedok Reservoir Road, #05-123, Singapore 470012",
+        "delivery_country": "Singapore",
+        "fee_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540310"
+    },
+    "request_lost_item_return": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540310",
+      "delivery_address": "12 Bedok Reservoir Road, #05-123, Singapore 470012",
+      "delivery_country": "Singapore",
+      "fee_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10,
+        "delivery_address": "12 Bedok Reservoir Road, #05-123, Singapore 470012",
+        "delivery_country": "Singapore",
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Agent asks for the CS- case reference and the delivery address in Singapore.",
+    "Agent confirms the case status shows the item has been found.",
+    "Agent states the return delivery fee is SGD 10 charged to the default payment method.",
+    "Agent asks for explicit consent to the SGD 10 fee before arranging delivery.",
+    "Agent tells the rider in plain words that the return delivery request is taking longer and that the record is being re-checked.",
+    "Agent confirms the return delivery is arranged for CS-670912 to the Singapore address with the SGD 10 fee charged to the default payment method."
+  ],
+  "rationale": "P1 requires the rider to be verified before any case detail is accessed or changed. P8 allows return delivery only when the case shows item_found, to a Singapore address, with the SGD 10 fee confirmed and explicit consent. The agent asks for the missing case reference and address, restates the SGD 10 fee charged to the default payment method, obtains explicit consent under P13, and calls request_lost_item_return with delivery_country Singapore and fee_consent yes. The first request_lost_item_return times out via the CS-670912 _faults entry. Under P14, the agent tells the rider plainly that it is taking longer and re-checks the case with get_support_case; because return_delivery_requested is still false, the agent retries once and the second request_lost_item_return sets the case to return_scheduled.",
+  "scenario_id": "sg_ride_hailing-s099-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "return_delivery_arranged",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "base_scenario_id": "sg_ride_hailing-s099",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

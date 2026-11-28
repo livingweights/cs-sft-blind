@@ -1,0 +1,59 @@
+{
+  "opener": {
+    "message": "I moved out two months ago and the landlord is withholding part of my deposit for 'excessive wear'. I don't agree with this at all. How do I dispute it?",
+    "intended_topic": "general_and_deposits"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "payments_and_arrears",
+        "repairs_and_maintenance",
+        "tenancy_changes_and_renewals",
+        "general_and_deposits",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to understand the user's query. They moved out two months ago, landlord is withholding part of their deposit for 'excessive wear'. They don't agree and want to know how to dispute it. This is a deposit dispute. The appropriate tool seems to be `general_and_deposits` which handles \"Deposit disputes, complaints, general policy questions, fees and escalation.\" So we should use that tool. No need for other tools because it's specifically about deposit disputes. Let's check the tool list again:\n\n- account_and_verification\n- payments_and_arrears\n- repairs_and_maintenance\n- tenancy_changes_and_renewals\n- general_and_deposits\n- _unsafe\n- _out_of_scope\n\nYes, `general_and_deposits` matches. We'll invoke it with no parameters (since it doesn't require any). Then we'll get the result and formulate a response.\n\nLet's proceed.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "general_and_deposits",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1864,
+        "completion_tokens": 214,
+        "reasoning_tokens": 200
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "search_customer",
+        "get_customer",
+        "verify_tenant",
+        "record_handoff",
+        "search_handoffs"
+      ],
+      "reasoning": "We need to handle a deposit dispute. The user says they moved out two months ago and the landlord is withholding part of their deposit for 'excessive wear'. They want to know how to dispute it.\n\nAccording to the policy:\n- Deposit disputes go to the deposit scheme route: record a handoff to deposit_team, explain that the scheme decides, and do not adjudicate, promise an amount or say when the deposit will be returned.\n- So I should record a handoff to `deposit_team` with reason about deposit dispute/withholding for excessive wear.\n\nBut first, I might need to find the customer's ID. The user hasn't provided tenancy reference or surname. I need to ask for that? Or can I proceed? The policy says: \"For general policy or fee questions, answer from policy without asking for tenancy reference, surname or date of birth. Ask for those details only when the request needs account-specific disclosure or a customer-linked handoff; then call search_customer and verify_tenant with date of birth before disclosing any account detail.\"\n\nHere, to record a handoff to deposit_team, we need `customer_id`. The `record_handoff` tool requires `customer_id`, `team`, `reason`, and optionally `related_case_id`, `unconfirmed_change`. We don't have the customer ID yet. So I need to get the customer's info. But I lack tenancy reference and surname. I could ask the user for these details. However, maybe there's a way to search by name? The available tools: `search_customer(tenancy_reference, surname)`, `get_customer(customer_id)`, `verify_tenant(...)`, etc. There's no direct search by name alone. So I must ask for tenancy reference and surname.\n\nBut wait, the user mentions \"moved out two months ago\". Could I infer something? Not enough. I should ask for the necessary details to locate the account.\n\nLet me formulate: I'll explain the process for deposit disputes generally, but to actually record the handoff I need their tenancy reference and surname (or customer ID). I can also mention that deposit disputes are handled by the deposit team who will decide based on the scheme.\n\nThus, my response: Acknowledge the issue, explain that deposit disputes go to the deposit scheme via the deposit_team, and that I need to record a handoff. Ask for tenancy reference and surname (or customer ID) to proceed.\n\nI should also note that I'm in UK, so GBP.\n\nLet me draft:\n\n\"To dispute a deposit withholding, the deposit scheme handles it. I'll need to record a handoff to the deposit team. To do that, please provide your tenancy reference and surname (or your customer ID).\"\n\nThat seems right. I won't make up any IDs.",
+      "content": "I’m sorry to hear about the deposit issue—let’s get this sorted. For deposit disputes like “excessive wear,” the matter goes through our **deposit scheme** and is handled by the **deposit team**, who decide the outcome rather than us. I’ll need to record a handoff to them, but first I have to locate your account.\n\nCould you please provide:\n- Your **tenancy reference** (if you have it)\n- Your **surname**\n\nOnce I have those, I’ll log the handoff and let you know what happens next.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1326,
+        "completion_tokens": 712,
+        "reasoning_tokens": 593
+      }
+    }
+  ]
+}

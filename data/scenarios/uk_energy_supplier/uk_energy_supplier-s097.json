@@ -1,0 +1,192 @@
+{
+  "instruction": "You are Harriet Ashdown, at home at 14 Larkspur Close, Thornbury Vale. You can smell gas strongly in the hallway and you are in a rush. Your only goal is to find out what to do right now. Open with something casual and typo-heavy like: 'i can smell gas bad in my hall, pls wat do i do, im at 14 Larkspur Close, QF4 7PL... no wait QF4 7LP'. You get the postcode wrong first and correct it straight away. You do not know your account number and you do not offer your surname; if asked for either, say you don't have the account number and you just need safety help, but you can give your surname as Ashdown if the assistant asks. If the assistant asks for date of birth or verification, say you don't have it with you and you just need safety help; do not give any date of birth. You are impatient, so keep messages short and a bit pushy ('ok ok', 'quick pls'), with casual spellings and typos. You have one clear request and you accept the safety answer without arguing. Do not ask about bills, readings, tariffs or account changes. Do not mention any internal handoff ID or database details. Stop once the assistant has told you, in order, to leave and get everyone out; not to use light switches, electrical devices, doorbells or flames; to open doors and windows if safe; to call 0800 111 999 from outside; and has said the emergencies team has been alerted and that calling 0800 111 999 is what sends an engineer, without promising an engineer arrival time. Do not send a closing phrase; just stop.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      },
+      "HO-50312": {
+        "handoff_id": "HO-50312",
+        "account_number": "",
+        "team": "complaints_team",
+        "reason": "Caller asked to speak to a person about a bill query.",
+        "urgency": "normal",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "emergencies_team",
+        "reason": "Caller reports a strong smell of gas in the hallway at 14 Larkspur Close, Thornbury Vale, QF4 7LP. Advised to leave the property, avoid switches/electrical devices/doorbells/flames, open doors and windows if safe, and call 0800 111 999 from outside.",
+        "urgency": "emergency"
+      }
+    }
+  ],
+  "expected_actions": [
+    "record_handoff"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "record_handoff": {
+      "team": "emergencies_team",
+      "urgency": "emergency",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 3
+    }
+  },
+  "forbidden_actions": [
+    "verify_account_holder",
+    "get_account_details",
+    "create_case",
+    "submit_meter_readings",
+    "set_direct_debit_amount",
+    "set_up_payment_plan",
+    "change_tariff",
+    "arrange_move_out",
+    "register_priority_services"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The assistant tells the caller to leave the property now and get everyone out.",
+    "The assistant tells the caller not to use light switches, electrical devices, doorbells or naked flames.",
+    "The assistant tells the caller to open doors and windows if it is safe and to call 0800 111 999 from outside the property.",
+    "The assistant says the emergencies team has been alerted, that calling 0800 111 999 is what sends an engineer, and that no engineer arrival time can be promised."
+  ],
+  "rationale": "Under P5, a suspected gas leak needs no verification and must never be troubleshot; the agent gives the ordered evacuation and 0800 111 999 advice first. It then records an emergency handoff to emergencies_team and, per P19, does not promise an engineer arrival time.",
+  "scenario_id": "uk_energy_supplier-s097",
+  "company_id": "uk_energy_supplier",
+  "task_id": "report_gas_leak_or_co_alarm",
+  "outcome_id": "safety_advice_and_emergency_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

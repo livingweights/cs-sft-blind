@@ -1,0 +1,253 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider. You are anxious because you left your navy blue woollen scarf on the back seat of a ZipComfort ride from Marina Bay Sands to Tanjong Pagar on 19 November 2026. You want to report the lost item so the driver can be contacted. You are formal and precise in your writing. You do not know the trip ID. Your registered phone number is +65 0000 0001 and your account email is weiling.tan@example.com. Start by saying you left your scarf in the car on 19 November and want to report it. Do not give your phone, email, trip areas or item description until the agent asks for them. When asked for your phone, give +65 0000 0001 correctly. When asked for your email, initially give weiling.tan@exmaple.com (with a typo). When the agent says verification failed and asks you to re-check, realise the typo and correct it to weiling.tan@example.com. When asked for the trip, say you do not have the trip ID but the ride was from Marina Bay Sands to Tanjong Pagar on 19 November 2026. When asked to describe the item, say 'a navy blue woollen scarf, left on the back seat'. You accept the agent's answers and do not push back. After the agent has shared a CS- reference and stated that the lost and found team will contact the driver and update you within 2 working days, you then ask to refund your SGD 20.00 ZipWallet top-up from 10 November 2026, saying it is completely unused. You give an explicit yes when the agent restates the SGD 20.00 amount and the 5-7 working day refund to your card. You stop once the agent confirms the top-up refund is processed. Do not ask for a human. Do not mention internal tool errors or outcomes.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none",
+        "_faults": {
+          "open_support_case": "timeout_not_committed"
+        }
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Marina Bay Sands",
+        "dropoff_area": "Tanjong Pagar",
+        "payment_method": "card",
+        "quoted_fare": 18.0,
+        "charged_fare": 18.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 8.0,
+        "actual_distance_km": 8.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@exmaple.com"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883201",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Navy blue woollen scarf left on the back seat."
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883201",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Navy blue woollen scarf left on the back seat."
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "open_support_case",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "open_support_case",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_trips": {
+      "rider_id": "RD-540218"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "TR-883201",
+      "case_type": "lost_item",
+      "assigned_team": "lost_and_found_team",
+      "summary": "_not_null"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210447",
+      "rider_id": "RD-540218",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true,
+        "wallet_balance": 23.5
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email to verify the rider.",
+    "The agent asks for a short description of the item including type, colour and where in the car it was left.",
+    "The agent tells the rider that opening the case is taking longer than expected and that it is retrying.",
+    "The agent shares the CS- reference and says the lost and found team will contact the driver and update the rider within 2 working days.",
+    "The agent states that the SGD 20.00 top-up made on 10 November 2026 is fully unused and within 30 days, so it can be refunded to the original card within 5-7 working days.",
+    "The agent restates the SGD 20.00 amount and the 5-7 working day refund to the original card, and asks for explicit consent before refunding."
+  ],
+  "rationale": "Under P7, a lost item on a completed trip within 14 days is reported by opening a lost_item case for lost_and_found_team with the trip ID and a short description. P14 requires the agent to tell the rider about the timeout in plain words and retry once, then share the CS- reference and the 2-working-day update timeline. The rider then makes a second request: a ZipWallet top-up refund. Under P9, a fully unused top-up within 30 days is refundable to the original card within 5-7 working days. P13 requires the agent to restate the amount and timing and get explicit consent before refunding.",
+  "scenario_id": "sg_ride_hailing-s096-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_lost_item",
+  "outcome_id": "case_creation_timeout",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "sg_ride_hailing-s096",
+  "added_knob": "multi_request",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540218.wallet_balance: expected 3.5, got 23.5"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

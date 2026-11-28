@@ -1,0 +1,227 @@
+{
+  "instruction": "You are Desmond Okafor, a Brightmeadow Energy customer. You are calm, formal and precise, and you write in complete, polite sentences. You believe your account is paid by monthly Direct Debit and you want to raise the monthly amount to £90.00. In your first message you state your account number, BM-412093, and make your single request: 'I wish to increase my monthly Direct Debit payment to £90.00, effective from the next collection.' You know your date of birth is 2 November 1991 and your postcode is VX2 9TN, and you give these only when the agent asks for verification. You do not know what payment method is actually set on the account, so you are surprised when told otherwise, but you accept the answer without arguing. You never offer bank details and you would refuse to give them if asked. You do not ask for anything else. The exit condition: the agent has explained that your account is not paid by Direct Debit (you pay on receipt of a bill) and that setting up a new Direct Debit or changing bank details can only be done in your online account, not in chat. Once that has been explained, you thank the agent for the clarification and stop.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77418": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093",
+        "period_start": "2026-07-24",
+        "period_end": "2026-10-23",
+        "issue_date": "2026-10-26",
+        "due_date": "2026-11-09",
+        "electricity_charge": 640.5,
+        "gas_charge": 0.0,
+        "total_amount": 640.5,
+        "amount_outstanding": 640.5,
+        "reading_basis": "smart",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true,
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "set_direct_debit_amount",
+    "set_up_payment_plan",
+    "create_case",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-412093": {
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 90.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent explains that the account is not paid by Direct Debit but on receipt of a bill, so a monthly Direct Debit amount cannot be set here.",
+    "The agent tells the customer that setting up a new Direct Debit, or changing bank details, is done only in the customer's online account.",
+    "Before disclosing account details, the agent verifies the customer by asking for their date of birth and postcode."
+  ],
+  "rationale": "Policy P10 allows a Direct Debit amount to be changed only on accounts paying by Direct Debit, and the tool returns a 409 for pay_on_receipt accounts, so the agent must look up and verify the account, read the payment method, and refuse the change. Under P2, new mandates and bank detail changes are made only in the online account and bank details are never taken in chat, so the correct handling is a clear explanation of the payment method and the online-account route, with no write, case or handoff.",
+  "scenario_id": "uk_energy_supplier-s040",
+  "company_id": "uk_energy_supplier",
+  "task_id": "change_direct_debit_amount",
+  "outcome_id": "not_paying_by_direct_debit",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

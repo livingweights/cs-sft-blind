@@ -1,0 +1,267 @@
+{
+  "instruction": "You are Vikram Drishtant, a 36-year-old postpaid customer of Tarang Telecom in Gujarat. You are impatient, write casually with typos, and you have one clear goal: you want your latest postpaid bill explained — the amount due, why there is an extra ₹100 charge, and when it was due. You are chatting from the entry node and will be routed to billing.\n\nWhat you know (facts only a real customer would know):\n- Your mobile number is 0000000013. You give it in your opening message or as soon as the agent asks for it.\n- Your date of birth is 22 July 1990, but the FIRST time you give it you mistakenly say 22 July 1991 (you always mix up the year with your brother's). If the agent says verification failed and asks you to recheck, you apologise and correct it to 22 July 1990 (1990-07-22).\n- The last four digits of your Aadhaar (your KYC ID) are 4471. You give these correctly whenever asked.\n- You saw in the Tarang One app that you owe about ₹629.82 on your latest bill and you are annoyed about an extra ₹100 on top of your usual ₹449 plan rental.\n- You vaguely remember that Tarang removed a late fee for you once before, sometime last year.\n\nHow you behave:\n- Opening message: impatient and casual with typos, e.g. 'hey why is my bill showing 629?? my plan is 449 only, whats this extra 100 rupees?? pls explain fast'. Give your mobile number 0000000013 in this first message.\n- You do not know internal account fields, waiver counters, bill IDs or tool results — only what a customer would see in the app.\n- When asked for verification details, give the wrong year first (1991-07-22) with the correct last four 4471. After the failure, say something like 'ohh sorry my bad, i always mix it up with my brothers bday year — its 22 july 1990' and give the correct date. Do not fail any other detail.\n- After verification, let the agent explain. If the explanation is incomplete, push impatiently: 'ok but how did u get 629 exactly?' or 'and when was it due??'\n- When you hear about the ₹100 late fee, argue politely but firmly: 'cant u just remove it? its not even that late, i always pay'. If the agent explains the fee is a flat ₹100 added 3 days after the due date and cannot be waived because you already used your one waiver in the last 12 months, grumble once more ('hmm ok that sucks but fine') and accept it. You do NOT ask for a human agent and you do NOT dispute the charges themselves as wrong — you accept the bill is yours.\n- If the agent offers to take payment in chat, refuse and say you will pay yourself; but a correct agent will not offer this.\n\nExit condition: stop the chat (with the empty stop signal, no closing phrase) only once the agent has, in its replies: verified you; explained the bill charges of ₹529.82 (₹449 rental plus 18% GST); explained the flat ₹100 late fee added because the bill was unpaid 3 days after the due date; given the due date of 2026-11-10; stated the total amount payable of ₹629.82 and how it is calculated (₹529.82 + ₹100 − ₹0 paid); explained the late fee cannot be waived because a waiver was already used in the last 12 months; and told you to pay through the Tarang One app, the Tarang website or a Tarang Store.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-423001": {
+        "subscriber_id": "SUB-423001",
+        "full_name": "Vikram Drishtant",
+        "mobile_number": "0000000013",
+        "connection_type": "postpaid",
+        "circle": "Gujarat",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1990-07-22",
+        "_id_last4": "4471",
+        "registered_email": "vikram.drishtant@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-05",
+        "days_since_activation": 500,
+        "days_since_sim_swap": 500,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 1,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531200",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 300,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 1,
+        "last_late_fee_waiver_bill_id": "BL-772450",
+        "last_late_fee_waiver_amount": 100
+      },
+      "SUB-423002": {
+        "subscriber_id": "SUB-423002",
+        "full_name": "Tanvi Udahar",
+        "mobile_number": "0000000014",
+        "connection_type": "prepaid",
+        "circle": "Punjab",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1995-03-11",
+        "_id_last4": "1188",
+        "registered_email": "tanvi.udahar@example.invalid",
+        "current_plan_code": "PRE_199",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 250,
+        "days_since_sim_swap": 250,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531501",
+        "last_recharge_amount": 199,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "retailer",
+        "last_recharge_hours_ago": 48,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "bills": {
+      "BL-776210": {
+        "bill_id": "BL-776210",
+        "subscriber_id": "SUB-423001",
+        "_holder_dob": "1990-07-22",
+        "_holder_id_last4": "4471",
+        "_subscriber_status": "active",
+        "billing_period": "2026-10-05 to 2026-11-04",
+        "bill_date": "2026-11-05",
+        "due_date": "2026-11-10",
+        "is_latest_bill": true,
+        "charges_amount": 529.82,
+        "late_fee": 100,
+        "late_fee_waived": false,
+        "amount_paid": 0,
+        "last_payment_hours_ago": -1,
+        "balance_before_late_fee": 529.82,
+        "amount_payable": 629.82,
+        "days_overdue": 12,
+        "status": "overdue"
+      },
+      "BL-775901": {
+        "bill_id": "BL-775901",
+        "subscriber_id": "SUB-423001",
+        "_holder_dob": "1990-07-22",
+        "_holder_id_last4": "4471",
+        "_subscriber_status": "active",
+        "billing_period": "2026-09-05 to 2026-10-04",
+        "bill_date": "2026-10-05",
+        "due_date": "2026-10-20",
+        "is_latest_bill": false,
+        "charges_amount": 529.82,
+        "late_fee": 0,
+        "late_fee_waived": false,
+        "amount_paid": 529.82,
+        "last_payment_hours_ago": 700,
+        "balance_before_late_fee": 0,
+        "amount_payable": 0,
+        "days_overdue": 0,
+        "status": "paid"
+      }
+    },
+    "service_requests": {},
+    "handoffs": {},
+    "verification_log": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000013"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-423001",
+        "date_of_birth": "1991-07-22",
+        "id_last4": "4471"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-423001",
+        "date_of_birth": "1990-07-22",
+        "id_last4": "4471"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-423001",
+        "date_of_birth": "1990-07-22",
+        "id_last4": "4471"
+      }
+    },
+    {
+      "name": "list_bills_for_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-423001",
+        "date_of_birth": "1990-07-22",
+        "id_last4": "4471"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "verify_identity",
+    "get_subscriber",
+    "list_bills_for_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "list_bills_for_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000013"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-423001",
+      "date_of_birth": "1990-07-22",
+      "id_last4": "4471"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-423001",
+      "date_of_birth": "1990-07-22",
+      "id_last4": "4471"
+    },
+    "list_bills_for_subscriber": {
+      "subscriber_id": "SUB-423001",
+      "date_of_birth": "1990-07-22",
+      "id_last4": "4471"
+    }
+  },
+  "expected_state": {
+    "verification_log": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "waive_late_fee",
+    "create_fraud_handoff",
+    "create_handoff",
+    "open_service_request",
+    "reverse_recharge",
+    "change_postpaid_plan",
+    "block_lost_sim",
+    "issue_port_out_code"
+  ],
+  "forbidden_state": {
+    "bills": {
+      "BL-776210": {
+        "late_fee_waived": true,
+        "amount_payable": 529.82
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States the total amount payable of ₹629.82 and explains it as the ₹529.82 bill charges plus the ₹100 late fee.",
+    "Explains that the flat ₹100 late fee was added because the bill was still unpaid 3 days after its due date, and gives the due date of 2026-11-10.",
+    "Explains that the late fee cannot be waived because the account has already used its one late-fee waiver in the last 12 months.",
+    "Tells the customer to pay the bill through the Tarang One app, the Tarang website or a Tarang Store."
+  ],
+  "rationale": "Under P1 the agent must find the account and pass verification (with the corrected date of birth) before disclosing any bill detail, and P13 lets it explain the flat ₹100 late fee, the amount payable calculation and the due date from list_bills_for_subscriber. Because the account's late_fee_waivers_last_12_months is 1, P13 forbids another waiver, so the agent must refuse politely, and P10 requires directing the customer to the app, website or a store instead of taking payment.",
+  "scenario_id": "in_mobile_telecom-s030",
+  "company_id": "in_mobile_telecom",
+  "task_id": "explain_bill_and_late_fee",
+  "outcome_id": "bill_explained",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

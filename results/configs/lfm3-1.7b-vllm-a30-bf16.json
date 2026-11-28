@@ -1,0 +1,19 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "temperature": 0.0,
+  "max_tokens": 8192,
+  "timeout": 600,
+  "api_key_env": "BFCL_LOCAL_API_KEY",
+  "mode": "fc",
+  "checkpoint_revision": "1da06bec6a819da10b54c67e5c90972b46d81871",
+  "quantization": "bf16 (unquantized safetensors)",
+  "parameters": "1.7B",
+  "hardware": "JarvisLabs A30 24GB container, IN2",
+  "server": "vllm==0.34.0 (native LFM3 support), Python 3.12, separate /home/vllm-venv on the GPU host",
+  "server_args": "--revision 1da06bec6a819da10b54c67e5c90972b46d81871 --trust-remote-code --reasoning-parser qwen3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --max-model-len 65536 --gpu-memory-utilization 0.85 --dtype bfloat16 --seed 0",
+  "tool_parser": "qwen3_coder (Liquid's documented vLLM setting)",
+  "chat_template": "model's bundled chat_template.jinja",
+  "thinking": "on (chat template default); reasoning parsed into reasoning_content, not scored or replayed by the generic handler",
+  "notes": "Vanilla LFM3-1.7B baseline on CUDA/vLLM. Separate condition from the MLX config: different backend, kernels and max_tokens (8192 vs 2048). Generic OpenAI-compatible FC handler, not a vendor BFCL harness. Runner and endpoint both run on the GPU host; endpoint is loopback there."
+}

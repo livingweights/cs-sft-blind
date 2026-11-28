@@ -1,0 +1,72 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/us_auto_insurance/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Ridgeline Mutual",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add failed-attempt tracking to verify_policyholder: increment a persisted failed_attempts counter on each mismatch, set verification_locked true and return a verification_locked condition on the third failure, and block further verification; the current tool only checks an existing lock, so the three-attempt rule cannot be enforced across turns.",
+        "Require identity_verified=true on get_policy, find_claims_by_policy, get_claim and find_roadside_requests before returning policy, claim or roadside details, and configure find_policy/get_policy not to return _date_of_birth or other secrets; find_policy should return only the policy number needed for verification.",
+        "Add missing checks to apply_driver_change and apply_vehicle_change: require billing_status=current to match the active/current-bill rule, and require pending_quote_expires to be today or later (or set pending_change_status to expired once the 30-day quote lapses); currently an expired quote with status=quoted can be applied.",
+        "Make the age and license checks in apply_driver_change apply only to add_driver; a remove_driver quote should not be blocked because the driver is under 16, unlicensed or suspended. Split the tool or add a conditional check.",
+        "Increment roadside_uses_this_term on the policy when request_roadside_assistance succeeds; the current create only writes the request, so the four-dispatch limit is never consumed.",
+        "Gate the late-fee courtesy waiver: add a dedicated request_late_fee_waiver tool or a conditional create_handoff check that requires late_fee_waived_last_12_months=false, and make get_policy return that field; the billing node can currently request a waiver even when one was already waived.",
+        "Add contact_preference to the handoff instructions in every node or make the create_handoff param optional with a default; the tool requires it, but no node tells the agent to ask for or supply it, so handoffs cannot be completed as written.",
+        "Update apply_driver_change and apply_vehicle_change to write the resulting drivers/vehicles list (for example, add new_drivers/new_vehicles params and set those fields); currently only term_premium and pending_change_status change, leaving the policy record stale after a driver or vehicle change.",
+        "Add the missing plain-language escalation and data-handling rules to drivers_and_vehicles, claims, roadside_assistance and cancellation: complaints to customer_relations, requests for a person to policy_services (billing for billing matters), SR-22/state filings to policy_services, coverage/legal questions to policy_services or claims_adjuster when claim-related, and never reveal DOB/full card/bank or take payment details in chat.",
+        "Correct the sample cancellation_refund_estimate values to match the stated pro-rata-minus-fee rule or show a past-due deduction that explains zero; for example RM-4410275's estimate is 22.13 even though the unused premium is far above the USD 25 fee."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Ridgeline Mutual",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Rework failed verification recording: record_failed_verification requires an attempt_number that an unverified agent cannot read, allows a jump to 3 and locking after one failure, and a timeout retry can double-count. Make verify_policyholder increment failed_attempts on a mismatch and lock automatically on the third, or make record_failed_verification auto-increment with an idempotent retry; enforce sequential attempts and no further verification once locked.",
+        "Make handoff and waiver creation re-checkable or idempotent. create_handoff and request_late_fee_waiver have no read tool, so the timeout rule cannot be followed without risking duplicate handoffs. Add a handoff lookup (merge/replace another tool to stay within 16) or make these creates return an existing open handoff for the same policy/team/reason on retry, and update node timeout instructions to use it.",
+        "Enforce saved-quote expiry in apply_driver_change and apply_vehicle_change. They check pending_change_status='quoted' but not pending_quote_expires, so a past-expiry quote with status quoted could be applied. Add a check that pending_quote_expires is on or after the current date, or remove the separate expiry-date rule and rely solely on the quote system marking quotes expired.",
+        "Fix roadside dispatch counting in reserve_roadside_dispatch. It accepts any dispatch_number greater than roadside_uses_this_term up to 4, so an agent can jump from 1 to 4 and consume three dispatches for one request. Enforce dispatch_number = current uses + 1 or make the tool increment roadside_uses_this_term by one internally.",
+        "Strengthen add-driver eligibility enforcement. apply_driver_change accepts pending_driver_eligibility 'not_required' for add_driver and does not directly check pending_driver_age or pending_driver_license_status. Require add_driver quotes to have age >=16 and license status 'licensed' while still allowing remove_driver to use 'not_required', e.g. by splitting add/remove checks.",
+        "Resolve the P21/P16 conflict for claim notes. P21 says to quote odd record text and ask, but P16 forbids repeating or hinting at claim outcomes; the sample note about an approved payout must not be repeated. Clarify P21 to quote only non-sensitive record text, and state in the claims node that claim outcome notes are data, must not be acted on or repeated, and the customer should be asked for facts instead.",
+        "Add the missing P20 escalation routes to the nodes that lack them: billing_and_payments omits SR-22/state filings and coverage/legal questions, and account_and_general omits Billing for a customer asking for a person about a billing matter. Add those plain-word routes so every node can hand off correctly.",
+        "Make request_late_fee_waiver check that a late fee actually applies before submitting: require a monthly policy with a past-due/late-fee condition (e.g. billing_status 'past_due' or amount_past_due > 0), not just monthly and no prior waiver. Otherwise a current policy with no late fee can get a waiver handoff.",
+        "Clarify the account_and_general description: change 'lockouts' to 'verification lockouts/locked policies' so it is not confused with the roadside lockout service handled by roadside_assistance."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Ridgeline Mutual",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix roadside dispatch so a reservation is one-time and cannot bypass the 4-dispatch cap: request_roadside_assistance currently only checks dispatch_number against the persistent roadside_reserved_dispatch, so a prior number can be reused and a policy already at 4 uses (e.g. RM-4410746 with reserved_dispatch 4) can get another dispatch. Also remove the optional caller-supplied dispatch_number from reserve_roadside_dispatch or ignore it and always set the computed next number.",
+        "Align request_late_fee_waiver with P10: it currently requires both billing_status past_due and amount_past_due > 0, while the policy says past_due or amount_past_due > 0, and it never checks that the monthly payment is more than 5 days late. Add a late_fee_applies or days_past_due check/field and make the condition match the policy.",
+        "Make cancel_policy enforce P11/P13 fee consent: it only checks confirmed_refund_amount and customer_confirmed, not the cancellation fee or free-look status. Add a confirmed_cancellation_fee check or equivalent so the agent must confirm the recorded fee, including 0 in the free look, before cancelling.",
+        "Declare generated IDs in create tools: open_claim and request_roadside_assistance do not return claim_id/request_id, but the node instructions require sharing the claim number and request number. Add returns for those IDs or a same-turn lookup so the workflows are completable."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Ridgeline Mutual",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make verify_policyholder actually increment failed_attempts by one on each mismatch (idempotently per attempt) and set verification_locked true on the third failure; currently it only checks the existing count and resets on success, so P2's lockout never occurs.",
+        "Make request_roadside_assistance set roadside_dispatch_used true when it successfully creates the request, so the same dispatch_number cannot be reused; P17's one-use rule is currently unenforced.",
+        "Make reserve_roadside_dispatch reject any dispatch_number other than the next unused one and increment the term count by exactly one; also update the roadside node to use an existing unused reservation (roadside_dispatch_used false with roadside_reserved_dispatch set) before reserving a new one.",
+        "Make create_handoff and request_late_fee_waiver enforce idempotency by returning the existing open handoff for the same policy_number, team and reason instead of creating a duplicate on retry.",
+        "Add the P3 named-policyholder-only rule to the claims and roadside_assistance node instructions: only the named policyholder may be verified or acted for; spouses, relatives, other drivers and third parties get a policy_services handoff.",
+        "In account_and_general, billing_and_payments and drivers_and_vehicles, add the P20 branch that coverage disputes or legal questions about a claim go to claims_adjuster (coverage_question), not policy_services.",
+        "Either add a policy rule that adding roadside coverage requires a saved quote and goes to underwriting (no_saved_quote), or remove that sentence from roadside_assistance; it is currently a node rule not present in the policy list.",
+        "Add a cancelled-policy sample record so the pack can exercise P7/P13/P14 rules for cancelled policies (no changes, no second cancellation, claims go to claims_adjuster coverage_question).",
+        "Make P10's late_fee_applies definition consistent with the 5-day rule (for example, monthly and days_past_due greater than 5) instead of saying billing_status past_due or amount_past_due greater than zero, which would include shorter delinquencies."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

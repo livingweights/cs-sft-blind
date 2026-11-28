@@ -1,0 +1,234 @@
+{
+  "instruction": "You are Jonathan Lim, a Zipkar rider. You are angry and you write in simple English because it is not your first language (short sentences, plain words, some grammar mistakes). You give your account number RD-540310 in your very first message. You have one clear request: the lost and found team found your black umbrella and blue water bottle from your ZipXL trip from Punggol to Changi Airport on 19 November (case CS-670912), and you want them delivered to you. You are now staying at your brother's place in Malaysia, so the delivery address you want is: 22 Jalan Tambun, Ipoh, Perak, Malaysia. You believe the lost and found team promised you they would send the items to you anywhere, so you keep insisting on this and get angrier when the agent pushes back. Behaviour: give the rider ID RD-540310 upfront; give your registered phone number +65 0000 0004 and account email jonathan.lim@example.com only when the agent asks for verification; give the case reference CS-670912 only when the agent asks for it; give the Malaysia address when the agent asks where to deliver. If the agent asks you to pay the SGD 10 fee, you say yes, you will pay, because you just want the items back. If the agent says delivery is only possible inside Singapore, push back: say 'Your team promised me they will send it. I already wait long time. This is not fair.' and demand they send it to Malaysia anyway or send it free. You never give a Singapore address; the Malaysia address is the only address you accept. If the agent says the verification is taking longer, you say 'Okay, I wait' and keep the same request. Exit condition: you stop the chat only after the agent has clearly told you that return delivery is only available to addresses in Singapore and that your Malaysia address cannot be used, so the delivery cannot be arranged.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883190": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipComfort",
+        "status": "scheduled",
+        "pickup_date": "2026-11-28",
+        "pickup_area": "Sengkang",
+        "dropoff_area": "Jurong East",
+        "payment_method": "zipwallet",
+        "quoted_fare": 27.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 26.0,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 0,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540310"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670912": {
+        "return_delivery_requested": true,
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that lost item return delivery is only available to addresses in Singapore.",
+    "The agent tells the rider that the Malaysia address (or overseas address generally) cannot be used for the return delivery, so the delivery cannot be arranged.",
+    "The agent tells the rider in plain words that the account check is taking longer than expected and that they are re-checking the record."
+  ],
+  "rationale": "Under P8, return delivery for a found item costs SGD 10 and may only be sent to an address in Singapore; addresses outside Singapore are refused and no delivery request may be made. The agent must first verify the rider under P1 and check the case with get_support_case, then clearly explain the Singapore-only rule without arranging delivery or promising free delivery under P16. The verify_rider_identity write is configured to time out once on the first attempt (P14): the agent must tell the rider in plain words that the check is delayed, re-check with find_rider, retry verify_rider_identity once, and only then proceed.",
+  "scenario_id": "sg_ride_hailing-s077-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "overseas_address_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "angry"
+  },
+  "base_scenario_id": "sg_ride_hailing-s077",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

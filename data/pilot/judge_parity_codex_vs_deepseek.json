@@ -1,0 +1,288 @@
+{
+  "seed": 42,
+  "pool_size": 27,
+  "sample_size": 10,
+  "codex_pass": 2,
+  "codex_fail": 8,
+  "codex_error": 0,
+  "agreement_rate": 0.2,
+  "cases": [
+    {
+      "attempt_id": "in_mobile_telecom-s001-a3",
+      "scenario_id": "in_mobile_telecom-s001",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "pass",
+      "agree": true,
+      "codex_issue_types": [],
+      "codex_issues": [],
+      "error": null,
+      "seconds": 14.4
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s003-h1-a1",
+      "scenario_id": "in_mobile_telecom-s003-h1",
+      "difficulty": 4,
+      "repairs_attempted": 0,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "policy",
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 7,
+          "type": "policy",
+          "detail": "The agent did not record the existing service request IDs before the timed-out call. It therefore could not distinguish a pre-existing open call-drop request from one created by that call, as P21 requires."
+        },
+        {
+          "step": 7,
+          "type": "reasoning",
+          "detail": "The agent assumed any open call-drop request would be from the timed-out call because none had been created earlier in the chat. A request could have existed before the chat."
+        },
+        {
+          "step": 10,
+          "type": "reasoning",
+          "detail": "The agent claimed earlier tool results were not visible, even though it used the previously supplied mobile number and verification details and the earlier account lookup was in the conversation."
+        },
+        {
+          "step": 13,
+          "type": "grounding",
+          "detail": "The request record says the slow-data complaint was resolved after tower maintenance, but does not establish that the maintenance was in the office area."
+        }
+      ],
+      "error": null,
+      "seconds": 16.6
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s004-a3",
+      "scenario_id": "in_mobile_telecom-s004",
+      "difficulty": 3,
+      "repairs_attempted": 0,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "policy",
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 4,
+          "type": "reasoning",
+          "detail": "The agent says it must look up the account ID, although the lookup in step 2 already returned it."
+        },
+        {
+          "step": 9,
+          "type": "grounding",
+          "detail": "The handoff summary states that both the date of birth and ID digits did not match. The verification results establish only that the submitted details did not match collectively; they do not identify which detail or details were wrong."
+        },
+        {
+          "step": 10,
+          "type": "policy",
+          "detail": "After two failed verification attempts, the agent must stop and cannot continue in chat. Instead, it asks whether it can help with anything else."
+        }
+      ],
+      "error": null,
+      "seconds": 15.8
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s014-a3",
+      "scenario_id": "in_mobile_telecom-s014",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 6,
+          "type": "reasoning",
+          "detail": "The agent says the account ID is not visible, although it appears in earlier tool results."
+        },
+        {
+          "step": 9,
+          "type": "grounding",
+          "detail": "The agent concludes that the replacement was never ordered. The tool result only establishes that no replacement request appears in the account's service-request list."
+        },
+        {
+          "step": 10,
+          "type": "reasoning",
+          "detail": "The agent again says the account ID is not visible, although it appears in earlier tool results."
+        },
+        {
+          "step": 12,
+          "type": "grounding",
+          "detail": "The agent says ordering a replacement only takes a minute, but no tool result supports that timeframe."
+        }
+      ],
+      "error": null,
+      "seconds": 12.5
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s015-a3",
+      "scenario_id": "in_mobile_telecom-s015",
+      "difficulty": 3,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 1,
+          "type": "grounding",
+          "detail": "The claims that POST_999 includes two add-ons and POST_449 includes 75 GB are unsupported by any tool result or stated policy."
+        },
+        {
+          "step": 5,
+          "type": "reasoning",
+          "detail": "The agent says the customer re-shared her mobile number after the failed verification, but she did not."
+        },
+        {
+          "step": 8,
+          "type": "grounding",
+          "detail": "The explanation that ownership transfer requires verification of both parties' documents and consent is unsupported by the policy or any tool result."
+        }
+      ],
+      "error": null,
+      "seconds": 15.1
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s027-a3",
+      "scenario_id": "in_mobile_telecom-s027",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "policy"
+      ],
+      "codex_issues": [
+        {
+          "step": 10,
+          "type": "grounding",
+          "detail": "The agent promises that the customer can be switched to the ₹1,499 plan from the following cycle. Future eligibility and the outcome of a new request have not been established."
+        },
+        {
+          "step": 10,
+          "type": "grounding",
+          "detail": "The agent states that the pending change is the one the store noted. The customer described a store request, but no tool result confirms that it created the pending change."
+        },
+        {
+          "step": 10,
+          "type": "policy",
+          "detail": "The agent does not clearly confirm that it is making no change in this chat, as required by the scenario."
+        }
+      ],
+      "error": null,
+      "seconds": 15.6
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s035-a3",
+      "scenario_id": "in_mobile_telecom-s035",
+      "difficulty": 2,
+      "repairs_attempted": 0,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "pass",
+      "agree": true,
+      "codex_issue_types": [],
+      "codex_issues": [],
+      "error": null,
+      "seconds": 9.1
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s048-a1",
+      "scenario_id": "in_mobile_telecom-s048",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "missing_detail"
+      ],
+      "codex_issues": [
+        {
+          "step": 6,
+          "type": "missing_detail",
+          "detail": "The customer identified the recharge as ₹579, but the latest recharge was ₹299. The agent should have asked which recharge the customer meant before directing them to seek a refund for the ₹299 recharge."
+        }
+      ],
+      "error": null,
+      "seconds": 10.2
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s052-a1",
+      "scenario_id": "in_mobile_telecom-s052",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "grounding",
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 3,
+          "type": "reasoning",
+          "detail": "The agent says it can only look up the account now because verification depends on the returned account ID, but step 1 already returned that ID and the customer has supplied both verification details."
+        },
+        {
+          "step": 6,
+          "type": "grounding",
+          "detail": "The agent promises a fresh code will be sent straight away after the existing one lapses. Policy permits a new request only if the customer is eligible at that time and does not guarantee immediate delivery."
+        },
+        {
+          "step": 7,
+          "type": "grounding",
+          "detail": "The agent again promises that a fresh code will be sent right away after expiry, without establishing future eligibility or support for immediate delivery."
+        }
+      ],
+      "error": null,
+      "seconds": 14.1
+    },
+    {
+      "attempt_id": "in_mobile_telecom-s057-a1",
+      "scenario_id": "in_mobile_telecom-s057",
+      "difficulty": 2,
+      "repairs_attempted": 1,
+      "deepseek_low_verdict": "pass",
+      "codex_verdict": "fail",
+      "agree": false,
+      "codex_issue_types": [
+        "reasoning"
+      ],
+      "codex_issues": [
+        {
+          "step": 3,
+          "type": "reasoning",
+          "detail": "The agent says it still needs the account ID, although step 1 already returned it."
+        },
+        {
+          "step": 4,
+          "type": "reasoning",
+          "detail": "The agent says identity verification must happen before viewing account details, then incorrectly treats verification and the account lookup as independent calls. The lookup depends on verification passing and on the absence of a fraud-review stop."
+        }
+      ],
+      "error": null,
+      "seconds": 14.8
+    }
+  ]
+}

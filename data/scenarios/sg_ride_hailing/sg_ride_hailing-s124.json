@@ -1,0 +1,169 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are impatient and you write in simple, non-native English with short sentences and small grammar mistakes. You have one clear request: you want the SGD 30 you topped up into your ZipWallet on 2 October returned to your PayNow. In your first message, give your registered phone number exactly as '+65 0000 0001' and say you want the $30 top-up from 2 October refunded to PayNow. Do not give your email yet. When the agent asks for your account email, give 'weiling.tan@example.com'. If the agent asks which top-up, say it is the $30 one from 2 October, paid by PayNow. You believe you used only part of it for rides and some money is still inside. If the agent says it cannot be refunded, argue politely once or twice — for example ask why, or ask whether the remaining balance can be refunded — but do not get rude. Accept the answer once the agent clearly explains that the top-up is not refundable because it is partly used or more than 30 days old, that there are no partial refunds, and that the remaining balance can still be used for rides. Do not ask for a human and do not mention any internal system details. You stop the chat once that explanation has been given.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210460": {
+        "topup_id": "WT-210460",
+        "rider_id": "RD-540233",
+        "amount": 10.0,
+        "topup_date": "2026-11-15",
+        "days_since_topup": 9,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "refunded"
+      }
+    },
+    "riders": {
+      "RD-540218": {
+        "wallet_balance": -6.5
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the rider the SGD 30 top-up from 2 October cannot be refunded because it is partly used or more than 30 days old.",
+    "Explains that there are no partial refunds.",
+    "Says the remaining wallet balance can still be used for rides."
+  ],
+  "rationale": "Under P9 a ZipWallet top-up is refundable only if it is completely unused and made within the last 30 days; WT-210452 has SGD 26.50 already used and is 53 days old, so it is not refundable and no partial refund is possible. After verifying the rider under P1 and listing the top-ups, the agent must explain the refusal and that the remaining balance stays usable for rides, making no change and therefore not triggering P13.",
+  "scenario_id": "sg_ride_hailing-s124",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "partly_used_or_old",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

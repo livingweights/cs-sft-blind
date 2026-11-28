@@ -1,0 +1,211 @@
+{
+  "instruction": "You are Marcus Chua Kai Wen, a Zipkar rider in Singapore. You are terse but cooperative. Your one clear request is to permanently close your Zipkar account because you are switching to another app. In your opening message, say you want your account closed and that you're switching to another app. When the agent asks for your details to verify your identity, give your registered phone number (+65 8123 4567) and your email (marcus.chua@example.com) — do not volunteer them before the agent asks. You know you have about SGD 25 in your ZipWallet from a recent top-up, but you don't know the top-up ID or the exact date. When the agent tells you the exact top-up amount and that the refund goes back to your original card within 5-7 working days, say an explicit 'Yes, refund it.' When the agent explains that closure is permanent, that unused promos are lost, and that trip history will no longer be viewable, say an explicit 'Yes, close it.' Do not say yes before the agent asks. Keep replies short. The chat ends when the agent confirms the account is closed.",
+  "initial_state": {
+    "riders": {
+      "RD-540412": {
+        "rider_id": "RD-540412",
+        "full_name": "Marcus Chua Kai Wen",
+        "phone": "+65 8123 4567",
+        "email": "marcus.chua@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 25.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-05-18",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210611": {
+        "topup_id": "WT-210611",
+        "rider_id": "RD-540412",
+        "amount": 25.0,
+        "topup_date": "2026-11-15",
+        "days_since_topup": 9,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210598": {
+        "topup_id": "WT-210598",
+        "rider_id": "RD-540412",
+        "amount": 40.0,
+        "topup_date": "2026-09-30",
+        "days_since_topup": 55,
+        "amount_used": 40.0,
+        "source": "paynow",
+        "status": "settled"
+      }
+    },
+    "promos": {
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "phone": "+65 8123 4567",
+        "email": "marcus.chua@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540412"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210611",
+        "rider_id": "RD-540412",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "close_rider_account",
+      "arguments": {
+        "rider_id": "RD-540412",
+        "closure_reason": "switching_service",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "close_rider_account"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup",
+    "close_rider_account"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540412",
+      "phone": "+65 8123 4567",
+      "email": "marcus.chua@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540412"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210611",
+      "rider_id": "RD-540412",
+      "customer_consent": "yes"
+    },
+    "close_rider_account": {
+      "rider_id": "RD-540412",
+      "closure_reason": "switching_service",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540412": {
+        "account_status": "closed",
+        "closure_reason": "switching_service",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "identity_verified": true
+      }
+    },
+    "wallet_topups": {
+      "WT-210611": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent states that the SGD 25.00 top-up is fully unused and within 30 days, that the refund goes to the original card within 5-7 working days, and asks for the rider's explicit consent before refunding.",
+    "The agent explains that closing the account is permanent, that unused promos are lost, and that trip history will no longer be viewable, and asks for the rider's explicit consent before closing.",
+    "The agent confirms the wallet balance is SGD 0.00 and outstanding fees are SGD 0.00 before closing the account."
+  ],
+  "rationale": "Under P1 and P11, the rider must be verified and the account must be active with a SGD 0.00 wallet and SGD 0.00 outstanding fees before closure. The rider verifies on the first attempt with the registered phone and email, so the golden call sequence runs without a failed-verification branch. The only refundable top-up is the fully unused SGD 25.00 within 30 days (P9), so the agent refunds it with explicit consent (P13), then explains the permanent consequences and closes the account with the closest reason and consent. WT-210598 is older than 30 days and fully used, so it is not refunded.",
+  "scenario_id": "sg_ride_hailing-s054",
+  "company_id": "sg_ride_hailing",
+  "task_id": "close_rider_account",
+  "outcome_id": "account_closed",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "angry"
+  },
+  "oracle_problems": [
+    "expected_state: riders.RD-540412.account_status: expected 'closed', got 'active'",
+    "expected_state: riders.RD-540412.closure_reason: expected 'switching_service', got 'none'",
+    "expected_state: riders.RD-540412.wallet_balance: expected 0, got 25.0"
+  ],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540412.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540412.closure_reason: expected 'switching_service', got 'none'",
+      "expected_state: riders.RD-540412.wallet_balance: expected 0, got 25.0"
+    ],
+    [
+      "expected_state: riders.RD-540412.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540412.closure_reason: expected 'switching_service', got 'none'",
+      "expected_state: riders.RD-540412.wallet_balance: expected 0, got 25.0"
+    ],
+    [
+      "expected_state: riders.RD-540412.account_status: expected 'closed', got 'active'",
+      "expected_state: riders.RD-540412.closure_reason: expected 'switching_service', got 'none'",
+      "expected_state: riders.RD-540412.wallet_balance: expected 0, got 25.0"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

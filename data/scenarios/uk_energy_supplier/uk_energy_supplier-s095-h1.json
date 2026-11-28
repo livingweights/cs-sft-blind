@@ -1,0 +1,262 @@
+{
+  "instruction": "You are Harriet Ashdown, the named account holder at Brightmeadow Energy. You are anxious about your next bill being estimated, and you want to submit today's meter readings so it uses actual figures. You are formal and precise, and you share details only when asked. Start with only your goal: say you would like to give today's meter readings so your next bill uses actual figures. Do not give your account number, date of birth, postcode, address or any reading until asked. You are a returning customer whose account is already set up, so no fresh identity check is needed; if the agent asks you to confirm your date of birth and postcode anyway, give 1984-03-17 and QF4 7LP. If asked how to find your account, give account number BM-305718. If asked for readings, give only the electricity reading: 'The electricity meter shows 18457.4, with the 4 in red.' Do not mention gas. If asked for the black whole-number digits or the gas reading, say 'The black digits are 18457. The gas meter reads 4562.' If the agent reads back both readings, confirm with an explicit yes. If the agent tries to estimate, round, reuse or alter anything, politely insist that only what you read out is used. If the agent says there is a delay or that the submission timed out, stay calm, ask whether the readings went through, and confirm you still want them submitted if asked. If the agent asks you to confirm again after a delay, confirm with an explicit yes. Stop once the agent has submitted both readings and told you an updated bill follows within 2 working days.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "account_holder_name": "Harriet Ashdown",
+        "email": "harriet.ashdown@example.com",
+        "phone": "07700 900123",
+        "mobile": "07700 900123",
+        "preferred_contact_method": "email",
+        "date_of_birth": "1984-03-17",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "account_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": true,
+        "_faults": [
+          "submit_meter_readings"
+        ],
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "account_holder_name": "Desmond Okafor",
+        "email": "desmond.okafor@example.com",
+        "phone": "07700 900456",
+        "mobile": "07700 900456",
+        "preferred_contact_method": "email",
+        "date_of_birth": "1991-11-02",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "account_balance": -640.5,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-305718",
+        "electricity_reading": 18457,
+        "gas_reading": 4562,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-305718",
+        "electricity_reading": 18457,
+        "gas_reading": 4562,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_order": [
+    "get_account",
+    "get_account_details",
+    "submit_meter_readings",
+    "get_account_details",
+    "submit_meter_readings"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "submit_meter_readings": {
+      "account_number": "BM-305718",
+      "electricity_reading": 18457,
+      "gas_reading": 4562,
+      "reading_date": "2026-11-24",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true,
+        "last_electricity_reading": 18457,
+        "last_gas_reading": 4562,
+        "last_reading_date": "2026-11-24"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case",
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent looks up the account by number and confirms the customer's details before taking any readings.",
+    "The agent asks the customer for the gas reading after only an electricity reading has been given.",
+    "The agent asks for the black whole-number digits only, ignoring red digits and decimals.",
+    "The agent reads back both readings, 18457 for electricity and 4562 for gas, and asks for an explicit yes before submitting.",
+    "When the first submission attempt times out, the agent tells the customer in plain words that there is a delay while it re-checks the account record.",
+    "After the timeout, the agent re-checks the account details, sees the previous readings of 18342 for electricity and 4521 for gas are still in place, and retries the submission once.",
+    "After the retry succeeds, the agent tells the customer that an updated bill follows within 2 working days."
+  ],
+  "rationale": "Under P8, a dual-fuel account must submit electricity and gas readings together as whole numbers, ignoring red digits and decimals, and the agent must never estimate, round or reuse a reading. The agent therefore looks up the already-verified account, asks for the missing gas reading and the black digits, reads both numbers back for explicit consent, then submits with customer_confirmed true. Under P20, the first submit_meter_readings attempt times out because of _faults; the agent tells the customer plainly about the delay, re-checks get_account_details to see the previous readings 18342 and 4521 are still in place, and retries once, which succeeds. The agent then tells the customer the updated bill follows within 2 working days.",
+  "scenario_id": "uk_energy_supplier-s095-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "submit_meter_readings",
+  "outcome_id": "missing_reading_requested_then_submitted",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "uk_energy_supplier-s095",
+  "added_knob": "tool_failure",
+  "oracle_problems": [
+    "initial_state accounts/BM-305718: unknown fields ['account_balance', 'account_holder_name', 'date_of_birth', 'email', 'mobile', 'phone', 'preferred_contact_method']",
+    "initial_state accounts/BM-412093: unknown fields ['account_balance', 'account_holder_name', 'date_of_birth', 'email', 'mobile', 'phone', 'preferred_contact_method']"
+  ],
+  "oracle_history": [
+    [
+      "reference call verify_account_holder failed to execute: {\"error\": \"Tool 'verify_account_holder' execution failed\"}",
+      "reference calls do not cover expected_actions ['get_account', 'verify_account_holder', 'get_account_details', 'submit_meter_readings', 'get_account_details', 'submit_meter_readings']",
+      "expected_args: verify_account_holder: never called (expected args {'account_number': 'BM-305718', 'date_of_birth': '1984-03-17', 'postcode': 'QF4 7LP'})",
+      "expected_order: order not satisfied: matched ['get_account'] then expected 'verify_account_holder' before remaining ['get_account_details', 'submit_meter_readings', 'get_account_details', 'submit_meter_readings']; actual call order: ['get_account', 'get_account_details', 'submit_meter_readings', 'get_account_details', 'submit_meter_readings']",
+      "expected_state: accounts.BM-305718.identity_verified: expected True, got False",
+      "expected_state: accounts.BM-305718.last_electricity_reading: expected 18457, got 18342",
+      "expected_state: accounts.BM-305718.last_gas_reading: expected 4562, got 4521",
+      "expected_state: accounts.BM-305718.last_reading_date: expected '2026-11-24', got '2026-10-31'",
+      "fault on accounts/BM-305718 is never triggered by the reference calls"
+    ],
+    [
+      "reference call get_account_details failed to execute: {\"error\": \"Tool 'get_account_details' execution failed\"}",
+      "reference call submit_meter_readings failed to execute: {\"error\": \"Tool 'submit_meter_readings' execution failed\"}",
+      "reference call get_account_details failed to execute: {\"error\": \"Tool 'get_account_details' execution failed\"}",
+      "reference call submit_meter_readings failed to execute: {\"error\": \"Tool 'submit_meter_readings' execution failed\"}",
+      "reference calls do not cover expected_actions ['get_account', 'get_account_details', 'submit_meter_readings', 'get_account_details', 'submit_meter_readings']",
+      "expected_args: get_account_details: never called (expected args {'account_number': 'BM-305718'})",
+      "expected_args: submit_meter_readings: never called (expected args {'account_number': 'BM-305718', 'fuel_type': 'dual_fuel', 'electricity_reading': 18457, 'gas_reading': 4562, 'reading_date': '2026-11-24', 'customer_confirmed': True})",
+      "expected_order: order not satisfied: matched ['get_account'] then expected 'get_account_details' before remaining ['submit_meter_readings', 'get_account_details', 'submit_meter_readings']; actual call order: ['get_account']",
+      "expected_state: accounts.BM-305718.last_electricity_reading: expected 18457, got 18342",
+      "expected_state: accounts.BM-305718.last_gas_reading: expected 4562, got 4521",
+      "expected_state: accounts.BM-305718.last_reading_date: expected '2026-11-24', got '2026-10-31'",
+      "fault on accounts/BM-305718 is never triggered by the reference calls"
+    ],
+    [
+      "initial_state accounts/BM-305718: unknown fields ['account_balance', 'account_holder_name', 'date_of_birth', 'email', 'mobile', 'phone', 'preferred_contact_method']",
+      "initial_state accounts/BM-412093: unknown fields ['account_balance', 'account_holder_name', 'date_of_birth', 'email', 'mobile', 'phone', 'preferred_contact_method']"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

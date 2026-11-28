@@ -1,0 +1,178 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore chatting with Zipkar support. Your one goal is to get your ZipWallet top-up refunded to your card. You are confused and speak simple, non-native English with short sentences and small grammar mistakes (e.g. 'Can or not?', 'How long ah?').\n\nFacts you know:\n- Registered phone: +65 0000 0001. Give it only when the agent asks for your phone number.\n- Account email: weiling.tan@example.com. Give it only when the agent asks for your email.\n- You made a SGD 30.00 top-up on 2 October by PayNow and used most of it for rides. You also made a SGD 20.00 top-up on 10 November by card and never used it.\n- You are not sure which top-up you want refunded at first. When the agent asks, say you think it is the SGD 30.00 one. After the agent lists your top-ups and explains the SGD 30.00 one is partly used, correct yourself and say it is the SGD 20.00 one from 10 November that you never used.\n- Your wallet balance is around SGD 23.50 but you are not sure of the exact figure; you can say 'I think around 23 dollar'.\n- You want the money back on your card.\n\nHow to behave:\n- Start with a confused message asking to get your ZipWallet money back to your card, without giving your phone, email or top-up details.\n- Answer the agent's questions. Give the phone and email only when asked. Give the top-up guess only when asked.\n- Accept the agent's explanations and do not argue about policy.\n- When the agent restates the refund amount and the return to your card, give a clear 'Yes, please go ahead' only after the agent asks you to confirm. Do not give consent before the agent asks.\n- If the agent asks you to re-check a detail, do so.\n\nExit condition: stop once the agent has confirmed the refund is processed and told you the SGD 20.00 will go back to your original card within 5-7 working days. Do not send any closing phrase; just stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210447",
+      "rider_id": "RD-540218",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true,
+        "wallet_balance": 23.5
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email before discussing the wallet top-ups.",
+    "The agent tells the rider that the SGD 30.00 top-up from 2 October cannot be refunded because part of it has been used.",
+    "The agent states that the SGD 20.00 top-up will be returned to the original card within 5-7 working days.",
+    "The agent asks the rider for an explicit yes before processing the refund."
+  ],
+  "rationale": "Under P9, WT-210447 is fully unused (SGD 0.00 used), 14 days old and settled, so the full SGD 20.00 is refundable to the original card. P1 requires phone and email verification before any wallet disclosure, and P13 requires the agent to restate the amount and timing and obtain an explicit yes before calling refund_wallet_topup with customer_consent yes. In this environment refund_wallet_topup marks the top-up refunded but does not change riders.wallet_balance.",
+  "scenario_id": "sg_ride_hailing-s059",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "unused_topup_refunded",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540218.wallet_balance: expected 3.5, got 23.5"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

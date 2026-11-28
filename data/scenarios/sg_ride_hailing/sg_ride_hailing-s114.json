@@ -1,0 +1,214 @@
+{
+  "instruction": "You are Nurul Aisyah Binte Ismail, a Zipkar rider in Singapore. You are anxious and typing fast on your phone, so your messages are casual, lower-case, with typos and missing punctuation. You have exactly one request: get the SGD 4 cancellation fee removed from a trip you cancelled. You genuinely believe you cancelled about 2 minutes after a driver was assigned, so the fee should never have been charged. In your opening message, give your registered phone number +65 0000 0006 and your account email nurul.aisyah@example.com straight away without being asked, say you got charged $4 for cancelling 'but i cancelled like 2 min after the driver was assigned leh', and ask them to remove the fee. Do NOT give the trip ID until the agent asks for it — then give TR-883204. You know the trip was on 2 November in the evening, Bedok to Marina Bay, and that you only noticed the charge on your card statement recently; you do not know any internal rules about deadlines. If the agent restates the SGD 4 waiver and asks you to confirm, answer with a clear yes ('yes pls go ahead, waive the $4'). If the agent says it can't be done, push back politely once or twice ('but i really cancelled within 2-3 min, the fee shouldn't apply at all... can you check again?'), then accept it once the agent explains the 14-day rule and that the waiver cannot be processed on this trip. Do not ask for a human, do not threaten to leave, and do not bring up any other trip, refund, promo or account issue. Stop once the agent has explained that the SGD 4 fee cannot be waived because the request is outside the 14-day window (the trip was 22 days ago), whether or not you got the answer you wanted.",
+  "initial_state": {
+    "riders": {
+      "RD-540371": {
+        "rider_id": "RD-540371",
+        "full_name": "Nurul Aisyah Binte Ismail",
+        "phone": "+65 0000 0006",
+        "email": "nurul.aisyah@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-05-18",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540371",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-02",
+        "pickup_area": "Bedok",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 15.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 11.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 22,
+        "driver_late_minutes": 3,
+        "cancellation_minutes_after_assignment": 2,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883219": {
+        "trip_id": "TR-883219",
+        "rider_id": "RD-540371",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Bedok",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "zipwallet",
+        "quoted_fare": 18.0,
+        "charged_fare": 18.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 10.5,
+        "actual_distance_km": 10.9,
+        "route_excess_percent": 3.8,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540371",
+        "phone": "+65 0000 0006",
+        "email": "nurul.aisyah@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540371"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540371",
+      "phone": "+65 0000 0006",
+      "email": "nurul.aisyah@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540371"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540371": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_early_cancellation_fee",
+    "waive_cancellation_fee"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the SGD 4 cancellation fee was charged on the trip even though the rider cancelled within 3 minutes of the driver being assigned.",
+    "The agent explains that cancellation fee waivers must be requested within 14 days of the trip.",
+    "The agent states that this trip is outside the 14-day window (for example, that it was 22 days ago) and that the SGD 4 fee therefore cannot be waived."
+  ],
+  "rationale": "The trip meets the timing condition of P3 (cancelled 2 minutes after assignment), but waivers under P3 must be requested within 14 days and this trip is 22 days old, so the agent must explain the deadline and make no change. The agent verifies identity under P1 before disclosing any trip detail, and since no waiver is allowed it must not call the waiver tool or obtain a change under P13.",
+  "scenario_id": "sg_ride_hailing-s114",
+  "company_id": "sg_ride_hailing",
+  "task_id": "waive_early_cancellation_fee",
+  "outcome_id": "outside_14_days",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

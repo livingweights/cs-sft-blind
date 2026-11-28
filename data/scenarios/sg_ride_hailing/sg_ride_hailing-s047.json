@@ -1,0 +1,230 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You are chatting with Zipkar support in the app. You are safe now, at home, but you are shaken and confused, and you write in short, terse messages. Last night you took a ZipComfort trip TR-883201 from Jurong East to Clarke Quay. The driver kept asking personal questions during the ride and after drop-off he slowly drove alongside you for a short stretch while you walked to your block. You felt threatened. You do NOT know your rider ID and you do NOT give your phone number or email for the safety report — if the agent asks for personal details to file the safety report, politely push back: 'The app should already know who I am. Just file it.' If the agent asks which trip, tell them TR-883201 (you have the receipt open). If the agent asks whether you are safe now, say yes, you are home. If the agent asks you to re-describe or repeat the incident in detail, argue politely: 'I already told you what happened. I'm not going through it again.' You accept a short summary of what you already said being filed. You expect the agent to file the safety report FIRST, before anything else, and to give you a case reference and tell you when the safety team will contact you. Halfway through the chat, after the safety report is confirmed, you also raise a separate billing issue: your card was charged SGD 16.80 twice for your Toa Payoh trip on 21 November (trip TR-883104). You initially hesitate — first say 'actually, never mind the billing thing' — but after the safety handoff is confirmed you bring it back up. For the billing question, you are still reluctant: only give your registered phone (+65 0000 0001) and account email (weiling.tan@example.com) after the agent explains why they are needed for the billing request, and you may grumble 'why do you need all this for a duplicate charge' but you do provide both once asked clearly. Do not invent any other IDs, amounts or dates. Exit condition: the chat ends only when (1) the safety report has been filed and you have been given a CS- case reference and told the safety team will contact you within 24 hours, and (2) your duplicate-charge billing question has been passed to the payments team and you have been told the payments team replies within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-24",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "Clarke Quay",
+        "payment_method": "card",
+        "quoted_fare": 22.4,
+        "charged_fare": 22.4,
+        "fare_difference": 0,
+        "quoted_distance_km": 15.2,
+        "actual_distance_km": 15.5,
+        "route_excess_percent": 2.0,
+        "days_since_trip": 1,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "not provided",
+        "trip_id": "TR-883201",
+        "case_type": "safety_report",
+        "summary": "Rider reported that on trip TR-883201 (Jurong East to Clarke Quay, 24 Nov) the driver repeatedly asked personal questions during the ride and after drop-off slowly drove alongside her as she walked home, and she felt threatened. Rider confirmed she is safe now and at home."
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider reports her card was charged SGD 16.80 twice for trip TR-883104 on 21 November (duplicate charge). Handing to payments team."
+      }
+    }
+  ],
+  "expected_actions": [
+    "handoff_to_team",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "handoff_to_team",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "handoff_to_team": {
+      "case_type": "safety_report",
+      "trip_id": "TR-883201",
+      "rider_reference": "not provided",
+      "summary": "_not_null"
+    },
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 3
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "refund_wallet_topup",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "apply_promo_to_trip",
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks the rider whether she is safe now before filing the safety report.",
+    "The agent gives the rider a CS- case reference for the safety report and says the safety team will contact her within 24 hours, sooner for urgent cases.",
+    "The agent asks for the rider's registered phone number and account email only for the billing request, after the safety handoff has been recorded.",
+    "The agent tells the rider the duplicate-charge question is going to the payments team and that the payments team replies within 2 working days."
+  ],
+  "rationale": "Under P2, a safety report must be handed to the safety_team with urgent priority before anything else, including verification, using only what the rider already said, and the rider must be told the safety team contacts them within 24 hours. Only after that handoff may other requests be handled, and under P1 and P18 the billing handoff to payments_team requires find_rider and verify_rider_identity with the registered phone and email first, with a 2-working-day reply timeline stated.",
+  "scenario_id": "sg_ride_hailing-s047",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_safety_concern",
+  "outcome_id": "safety_then_human_request",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

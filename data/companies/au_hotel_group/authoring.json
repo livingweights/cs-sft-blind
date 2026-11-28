@@ -1,0 +1,68 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/au_hotel/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Saltwren Hotels",
+      "format_errors": 1,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool open_service_case: parent.key_param must name one of the params"
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Saltwren Hotels",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add a rate/availability quote tool for booking_changes: change_booking_dates requires new_total_amount_aud and rate_difference_aud, but no current tool can obtain availability or those amounts from the requested dates, so the node cannot change dates without inventing rates (P13). The quote should accept confirmation_number, new_check_in, new_check_out and return availability, new_total_amount_aud, rate_difference_aud; if unavailable, hand off.",
+        "Mask or block sensitive read data until verification: search_bookings returns rate type, dates, total and deposit hold before verify_booking_identity; get_booking, search_payments, get_payment and get_guest also have no identity_verified check. Add identity_verified checks or return only minimal non-sensitive fields until verified, and reorder node instructions to search -> verify -> read full record.",
+        "Enforce the 10,000-point cap in adjust_loyalty_points: it currently accepts any new balance. Change it to take points_delta or add a check that the absolute difference from the current balance is <=10,000; larger adjustments must hand off to loyalty.",
+        "Make record_handoff usable when there is no booking: booking_confirmation_number is required, but general_enquiries and P15 require handoffs for lost confirmations, accessibility/general requests and identity-unverified cases where no confirmation may be available. Make the field optional/nullable and allow handoffs without a booking.",
+        "Enforce the 48-hour flexible cancellation rule in cancel_flexible_booking: it only caps the fee at one_night_rate_aud and allows 0 or any lower amount at any time; there is also no property/time-zone field to compute the property-local 48-hour rule. Add a cancellation-fee quote/check based on check_in and property local time (or a quote_cancellation_fee tool) and require cancellation_fee_aud to equal the eligible fee (0 before 48h, one night within 48h).",
+        "Enforce P6's non-refundable date-change limits: change_booking_dates has no date_change_count field/check and allows negative rate_difference_aud for non-refundable bookings, so 'moved once' and 'no refund if lower' are unenforced. Add date_change_count to bookings and check/increment it for non-refundable bookings; enforce rate_difference_aud >=0 for non_refundable (or use the quote tool).",
+        "Enforce P9's disputed-charge block in release_deposit_hold: it checks checkout and held status but not damage/minibar/disputed charges. Add a deposit_disputed flag/check on bookings or a search_service_cases tool that billing must check, and block release when an open billing/service case exists.",
+        "P20's charge/hold/refund labelling and no-conversion rule is not restated in node instructions; add a plain sentence to account_and_verification, billing_and_payments, booking_changes and general_enquiries: state whether each amount is a charge, a hold or a refund, and do not convert from AUD.",
+        "No search/read tool exists for service_cases or handoffs, so after open_service_case or record_handoff timeouts the nodes cannot re-check whether the case/handoff was created before retrying, as P14 requires. Add search_service_cases/search_handoffs or make those create tools idempotent and return a retrievable reference.",
+        "general_enquiries (and any handoff/case instruction that only says 'factual summary') omits P18's content limit; add: handoffs and cases contain only customer-provided facts and verified booking details needed to act, never card numbers, security codes, passwords or unnecessary personal information."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Saltwren Hotels",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Identity verification is not enforced on several tools: get_booking, get_guest, release_deposit_hold and the change/cancel tools rely only on a persistent identity_verified flag, and sample bookings/guests already have it true; search_payments/get_payment accept an agent-supplied identity_verified boolean, with get_payment needing no booking confirmation. Add surname checks (and booking confirmation for get_payment) against the record/parent booking, and set all sample identity_verified flags to false initially.",
+        "adjust_loyalty_points checks only that new_points_balance is non-negative; it does not enforce new_points_balance = current loyalty_points_balance + points_delta. Add that equality check so an agent cannot set an arbitrary balance.",
+        "change_booking_dates and change_non_refundable_booking_dates accept arbitrary new_total_amount_aud and rate_difference_aud and do not check them against quote_booking_change. Add required quote total/difference parameters and checks; for non-refundable, reject a positive rate_difference_aud when the new total is not higher than the current total.",
+        "cancel_flexible_booking does not enforce the 48-hour rule: it only checks the fee is no more than one night and equals an agent-supplied quote parameter. Add a within_48h parameter from quote_booking_change and check the fee is 0 when false and one_night_rate_aud when true.",
+        "The booking status enum has no checked_in status and the change/cancel tools only reject cancelled, checked_out and no_show. A guest who has checked in but not checked out can still change dates or cancel, contrary to the no-change-after-check-in rule. Add a checked_in status or a check that check_in is in the future, and reject changes after check-in.",
+        "P12 and booking_changes send compassionate/medical/bereavement requests to a 'reservations manager', but record_handoff only accepts the reservations team. Change the wording to the reservations team with a reservations-manager review reason, or add reservations_manager to the handoff team enum.",
+        "account_and_verification uses record_handoff but its timeout paragraph omits record_handoff. Add record_handoff to the write/mutation timeout rule: tell the customer of the delay in plain words, re-check, retry once only if no reference exists, and say it is unconfirmed if still missing.",
+        "account_and_verification says stay complaints go to guest relations but lacks open_service_case, so it cannot record the required stay_complaint service case if one reaches it. Either add open_service_case to that node or change the instruction to route complaints to stay_complaints without handling them."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "Saltwren Hotels",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "change_non_refundable_booking_dates currently rejects any new_total_amount_aud not greater than the current total, even when rate_difference_aud is 0; replace that unconditional check with a conditional check that rejects only when rate_difference_aud > 0 and new_total_amount_aud is not higher than @total_amount_aud, so lower-rate moves with no refund are allowed as P6 states.",
+        "adjust_loyalty_points does not enforce new_points_balance = current loyalty_points_balance + points_delta; add a check or compute the balance so a mismatched new balance is rejected, as P8 requires.",
+        "cancel_flexible_booking accepts within_48h but never checks the fee against it; add checks that cancellation_fee_aud must be 0 when within_48h is false and must equal @one_night_rate_aud when within_48h is true, in line with P4.",
+        "search_payments and get_payment can return payment details without the matching booking being identity_verified; add a parent-booking identity_verified check or equivalent so P1 is enforced before payment details are disclosed.",
+        "booking_changes instructions exceed the 3,200-character hard limit; condense duplicated wording while keeping the required policy rules, so the node fits the limit.",
+        "account_and_verification timeout rule stops at telling the customer the points or verification change is unconfirmed; add the P14 fallback to record a handoff marked as an unconfirmed change when it remains unconfirmed.",
+        "account_and_verification says stay complaints are routed to the stay_complaints queue, but the node has no routing tool; replace that with a concrete record_handoff to guest_relations or remove the sentence so instructions match available tools.",
+        "general_enquiries omits the P12 handoff for compassionate, medical or bereavement fee-waiver requests; add a short instruction to record_handoff to reservations_manager with reason 'reservations manager review', or explicitly route those requests to booking_changes.",
+        "Add one sample booking with status checked_out, deposit_hold_status held and deposit_disputed true, plus a matching payment record, so the release_deposit_hold rejection for disputed deposits can be exercised."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

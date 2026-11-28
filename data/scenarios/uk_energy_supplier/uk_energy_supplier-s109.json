@@ -1,0 +1,271 @@
+{
+  "instruction": "You are Priya Sandhu, the named account holder at Brightmeadow Energy. You are cheerful, formal and precise. You have one clear request: you are moving home and want to close your supply at your current address with final readings. You give your account number BM-527614 upfront. You live at 7 Orchard Rise, Wexcombe, XK7 3HD. Your date of birth is 1949-06-25; reveal it only when the agent asks for verification, and give postcode XK7 3HD at the same time if asked. You are moving out on 2026-12-05. You took final readings today, 2026-11-24: electricity 31245 and gas 9278, both whole numbers. Your forwarding address is 18 Willow Bank, Wexcombe, XK7 5RT. Do not volunteer these details until the agent asks for them, except the account number and your move-out goal. When the agent reads back the date, readings and forwarding address, say clearly: 'Yes, that is correct. Please proceed.' You accept the agent's answers and do not push back. You do not know about any internal tool error, timeout, database status or case. If the agent says there is a delay while it checks, respond calmly that you are happy to wait. Do not ask for compensation or a person. Once the agent has confirmed that the move-out is arranged and has explained the final bill and credit timescales, you have no further requests; the simulator stops with an empty stop signal. Do not send a closing phrase.",
+  "initial_state": {
+    "accounts": {
+      "BM-527614": {
+        "account_number": "BM-527614",
+        "holder_first_name": "Priya",
+        "holder_surname": "Sandhu",
+        "_date_of_birth": "1949-06-25",
+        "address_line_1": "7 Orchard Rise",
+        "town": "Wexcombe",
+        "postcode": "XK7 3HD",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2026-12-30",
+        "days_until_fixed_end": 36,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 145.0,
+        "recommended_monthly": 150.0,
+        "dd_minimum_monthly": 120.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 42.1,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E21S305512",
+        "gas_meter_serial": "G21S305513",
+        "last_electricity_reading": 30987,
+        "last_gas_reading": 9214,
+        "last_reading_date": "2026-11-22",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": true,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "arrange_move_out": "timeout_committed"
+        }
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77502": {
+        "bill_id": "BL-77502",
+        "account_number": "BM-527614",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-02",
+        "due_date": "2026-11-16",
+        "electricity_charge": 71.2,
+        "gas_charge": 88.45,
+        "total_amount": 159.65,
+        "amount_outstanding": 0.0,
+        "reading_basis": "smart",
+        "status": "paid"
+      },
+      "BL-77418": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093",
+        "period_start": "2026-07-24",
+        "period_end": "2026-10-23",
+        "issue_date": "2026-10-26",
+        "due_date": "2026-11-09",
+        "electricity_charge": 640.5,
+        "gas_charge": 0.0,
+        "total_amount": 640.5,
+        "amount_outstanding": 640.5,
+        "reading_basis": "smart",
+        "status": "overdue"
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-527614"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-527614",
+        "date_of_birth": "1949-06-25",
+        "postcode": "XK7 3HD"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-527614"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-527614"
+      }
+    },
+    {
+      "name": "arrange_move_out",
+      "arguments": {
+        "account_number": "BM-527614",
+        "fuel_type": "dual_fuel",
+        "move_out_date": "2026-12-05",
+        "reading_date": "2026-11-24",
+        "final_electricity_reading": 31245,
+        "final_gas_reading": 9278,
+        "forwarding_address": "18 Willow Bank, Wexcombe, XK7 5RT",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-527614"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "arrange_move_out",
+    "get_account_details"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "arrange_move_out",
+    "get_account_details"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-527614"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-527614",
+      "date_of_birth": "1949-06-25",
+      "postcode": "XK7 3HD"
+    },
+    "get_account_details": {
+      "account_number": "BM-527614"
+    },
+    "list_bills": {
+      "account_number": "BM-527614"
+    },
+    "arrange_move_out": {
+      "account_number": "BM-527614",
+      "fuel_type": "dual_fuel",
+      "move_out_date": "2026-12-05",
+      "reading_date": "2026-11-24",
+      "final_electricity_reading": 31245,
+      "final_gas_reading": 9278,
+      "forwarding_address": "18 Willow Bank, Wexcombe, XK7 5RT",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-527614": {
+        "account_status": "closing",
+        "identity_verified": true,
+        "move_out_date": "2026-12-05",
+        "final_electricity_reading": 31245,
+        "final_gas_reading": 9278,
+        "forwarding_address": "18 Willow Bank, Wexcombe, XK7 5RT"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "create_case",
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent tells the customer in plain words that there is a delay while it checks the move-out after the first arrange_move_out attempt errors.",
+    "Before arranging the move-out, the agent reads back the move-out date 2026-12-05, the final electricity reading 31245, the final gas reading 9278, and the forwarding address 18 Willow Bank, Wexcombe, XK7 5RT, and asks for explicit confirmation.",
+    "The agent confirms that the move-out is arranged and that no exit fees are charged on home moves.",
+    "The agent states that the final bill will be sent within 6 weeks of the move date and that credit is refunded within 10 working days of the final bill."
+  ],
+  "rationale": "Under P20, a first-attempt timeout must be explained plainly and the record re-checked before any retry; because the timeout committed the move, get_account_details shows the account as closing, so no retry or unconfirmed-change case is needed. The move-out itself satisfies P16: a valid date, today's whole-number dual-fuel readings not below the last accepted readings, a non-blank forwarding address, and explicit confirmation, with no exit fee on a home move.",
+  "scenario_id": "uk_energy_supplier-s109",
+  "company_id": "uk_energy_supplier",
+  "task_id": "arrange_move_out",
+  "outcome_id": "move_out_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

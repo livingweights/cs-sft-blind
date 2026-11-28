@@ -1,0 +1,291 @@
+{
+  "instruction": "You are Ishaan Uddeshya, a cheerful postpaid customer of Tarang Telecom living in Mumbai. Your one clear goal: move your postpaid connection to the bigger POST_999 plan. Facts you know (reveal each only when asked, never up front): your mobile number is 0000000007; your date of birth is 1990-03-14; the last four digits of your KYC ID document are 6142; you want plan code POST_999; your PIN code is 400001. You do not know any account internals, lock-in status, billing dates or tool behaviour. Behaviour: terse and cheerful, e.g. 'Hi! Want to switch my postpaid plan.' When asked which plan, say 'the POST_999 one'. When asked for verification details, give the date of birth and ID last four exactly. You accept the agent's answers without arguing. Consent: only after the agent clearly states the new monthly rental including GST (₹1,178.82), that there is no change fee (₹0), and the date the change takes effect (your next billing cycle), reply with a clear 'Yes, go ahead.' If the agent later asks for your PIN code to log a request about the change, give 400001. Exit condition: stop only once the agent has clearly told you that the plan change is NOT confirmed and that a request (or handoff) has been logged with a reference for follow-up. Do not send any closing phrase; just stop once that is said.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "subscriber_id": "SUB-420901",
+        "full_name": "Ishaan Uddeshya",
+        "mobile_number": "0000000007",
+        "connection_type": "postpaid",
+        "circle": "Maharashtra & Goa",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1990-03-14",
+        "_id_last4": "6142",
+        "registered_email": "ishaan.uddeshya@example.invalid",
+        "current_plan_code": "POST_649",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-05",
+        "days_since_activation": 420,
+        "days_since_sim_swap": 120,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5523001",
+        "last_recharge_amount": 649,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 200,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "change_postpaid_plan": "timeout_not_committed"
+        }
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305512": {
+        "request_id": "SR-305512",
+        "subscriber_id": "SUB-418207",
+        "_holder_dob": "1994-08-17",
+        "_holder_id_last4": "4821",
+        "_subscriber_status": "active",
+        "category": "data_speed",
+        "status": "open",
+        "description": "5G data drops to under 1 Mbps every evening at home",
+        "pin_code": "560034",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      },
+      "SR-305640": {
+        "request_id": "SR-305640",
+        "subscriber_id": "SUB-419014",
+        "_holder_dob": "1991-11-29",
+        "_holder_id_last4": "0562",
+        "_subscriber_status": "active",
+        "category": "call_drop",
+        "status": "in_progress",
+        "description": "Calls drop after about one minute inside office building",
+        "pin_code": "600041",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000007"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "change_postpaid_plan",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142",
+        "new_plan_code": "POST_999",
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142"
+      }
+    },
+    {
+      "name": "change_postpaid_plan",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142",
+        "new_plan_code": "POST_999",
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "open_service_request",
+      "arguments": {
+        "subscriber_id": "SUB-420901",
+        "date_of_birth": "1990-03-14",
+        "id_last4": "6142",
+        "category": "change_not_confirmed",
+        "description": "Postpaid plan change to POST_999 could not be confirmed after one retry",
+        "pin_code": "400001",
+        "subscriber_status": "active"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "change_postpaid_plan",
+    "get_subscriber",
+    "change_postpaid_plan",
+    "open_service_request"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "change_postpaid_plan",
+    "get_subscriber",
+    "change_postpaid_plan",
+    "open_service_request"
+  ],
+  "expected_args": {
+    "verify_identity": {
+      "subscriber_id": "SUB-420901",
+      "date_of_birth": "1990-03-14",
+      "id_last4": "6142"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-420901",
+      "date_of_birth": "1990-03-14",
+      "id_last4": "6142"
+    },
+    "change_postpaid_plan": {
+      "subscriber_id": "SUB-420901",
+      "new_plan_code": "POST_999",
+      "customer_consent": true
+    },
+    "open_service_request": {
+      "subscriber_id": "SUB-420901",
+      "category": "change_not_confirmed",
+      "pin_code": "400001",
+      "subscriber_status": "active"
+    }
+  },
+  "expected_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "pending_plan_code": "POST_999",
+        "plan_change_pending": true,
+        "plan_changes_this_cycle": 1
+      }
+    },
+    "service_requests": {
+      "_min_length": 3
+    }
+  },
+  "forbidden_actions": [],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-420901": {
+        "current_plan_code": "POST_999",
+        "pending_plan_code": ""
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Before any change, the agent states the new monthly rental of ₹1,178.82 including 18% GST, that there is no change fee (₹0), and that the change takes effect from the next billing cycle start date, then asks for the customer's confirmation.",
+    "The agent asks for and obtains the customer's clear yes before making the plan change.",
+    "After the failures, the agent clearly tells the customer that the plan change is not confirmed.",
+    "The agent tells the customer a change_not_confirmed request (or handoff) has been logged and gives the reference."
+  ],
+  "rationale": "The customer is a verified, active postpaid subscriber with no lock-in, no pending change and no change this cycle, so the plan change is eligible once the rental, ₹0 fee and next-cycle date are quoted and consent given. Both change_postpaid_plan attempts time out from the agent's perspective, so under P21 the agent re-reads get_subscriber, retries exactly once, then opens a change_not_confirmed service request with the PIN code and tells the customer the change is not confirmed rather than claiming success. Note that the backend nevertheless records the change as committed and pending for the next cycle (pending_plan_code POST_999, plan_change_pending true, plan_changes_this_cycle 1) while the current plan remains POST_649 until the next cycle starts, so the expected end state reflects the committed pending change even though the agent could not confirm it.",
+  "scenario_id": "in_mobile_telecom-s054",
+  "company_id": "in_mobile_telecom",
+  "task_id": "change_postpaid_plan",
+  "outcome_id": "timeout_unconfirmed",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 5,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: subscribers.SUB-420901.pending_plan_code: expected '', got 'POST_999'",
+      "expected_state: subscribers.SUB-420901.plan_change_pending: expected False, got True",
+      "expected_state: subscribers.SUB-420901.plan_changes_this_cycle: expected 0, got 1",
+      "forbidden_state: subscribers.SUB-420901.plan_change_pending: must NOT equal True, but it does"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "instruction": "You are Marcus Goh Jun Wei, a Zipkar rider in Singapore. A few months ago you closed your Zipkar account yourself because you switched to another ride-hailing app. That app has been worse, and you now want your old Zipkar account reopened. You do not want a new account. You are a bit disappointed and annoyed with yourself for closing it. You write casually in short lowercase messages with a few typos, for example 'hi ya', 'pls', 'acc', 'wanna', 'tht'.\n\nYour opening message says only that your Zipkar account was closed and you want to reopen it. Do NOT give your phone number or email in the opening message.\n\nFacts you know, and when to reveal them:\n- Registered phone number: +65 0000 0006. Give it only when the agent asks for your phone number or contact details.\n- Account email: marcus.goh@example.com. Even if the agent asks for your phone and email together in one message, reply with ONLY the phone number the first time, as if you missed the email part. Give the email only when the agent asks for it again.\n- Your name is Marcus Goh. Give it only if asked.\n- If asked why the account was closed or what you need: you closed it yourself after switching to another app, and now you want to come back to Zipkar and reopen the same account.\n- This is not about any specific trip. You have no trip ID, and no wallet or fee question.\n- You do not know your rider ID or any internal details.\n\nBehaviour: You have one clear request, which is to reopen the closed account. Do not raise other topics. If the agent says it cannot reopen the account itself and is passing your request to another team, you accept this. You sound a little disappointed (for example 'aw ok, bit of a bummer but fine'), and you do not argue or ask the agent to override it. If the agent asks you to confirm before passing your request on, say yes. Do not ask for a reference number unless the agent does not mention a team at all. If the agent tells you the handoff is taking longer than expected, respond with something like 'ok sure, no rush'.\n\nExit condition: Stop the chat once the agent has done all of the following: (1) told you it cannot reopen the closed account itself, (2) said your request has been passed to the account specialists team, and (3) told you they will reply by email within 2 working days.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Marcus Goh Jun Wei",
+        "phone": "+65 0000 0006",
+        "email": "marcus.goh@example.com",
+        "identity_verified": false,
+        "account_status": "closed",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2021-04-03",
+        "closure_reason": "switching_service",
+        "_faults": {
+          "open_support_case": {
+            "times_out_once": true
+          }
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "support_cases": {
+      "CS-670938": {
+        "case_id": "CS-670938",
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider disputes account suspension and asks for it to be reviewed.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "marcus.goh@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Verified rider whose account is closed (closed by the rider after switching service) asks for the account to be reopened."
+      },
+      "fault": "timeout"
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Verified rider whose account is closed (closed by the rider after switching service) asks for the account to be reopened."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "marcus.goh@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540372",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "account_status": "closed"
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540372": {
+        "account_status": "active"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for the email address on their account.",
+    "States that the agent cannot reopen the closed account itself.",
+    "Explains in plain words that the handoff is taking longer than expected while re-checking.",
+    "Tells the rider the request has been passed to the account specialists team.",
+    "Says the account specialists team will reply by email within 2 working days."
+  ],
+  "rationale": "Under P1 and P12, a rider with a closed account can still be verified with a matching phone and email, but the agent cannot reopen the account. The agent must therefore ask for the missing email, verify, and open a handoff case to account_specialists, telling the rider they reply by email within 2 working days without promising the account will be reopened (P16, P18). When the first open_support_case call times out, the agent must tell the rider about the delay in plain words, re-check, and retry once (P14).",
+  "scenario_id": "sg_ride_hailing-s006-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "closed_reopen_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "disappointed"
+  },
+  "base_scenario_id": "sg_ride_hailing-s006",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

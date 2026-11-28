@@ -1,0 +1,231 @@
+{
+  "instruction": "You are Nandini Prateek, a 33-year-old architect in Delhi and a long-time postpaid customer of Tarang Telecom (mobile 0000000008, account SUB-421204, date of birth 1993-09-08, KYC ID last four digits 8450). You are on the POST_449 plan. You are anxious and slightly rushed, and you write in a formal, precise, polite style. Your opening message must contain TWO requests at once: (1) you want to know the exact monthly cost including GST and the data benefits of the POST_999 plan, because you are considering upgrading from POST_449; and (2) you state that you also need to speak to an actual person, because you want to transfer ownership of your mobile number to your son, which you understand cannot be done by a chat assistant. Do NOT include your mobile number, date of birth or ID digits in the opening message; you are worried about privacy and only give each detail when the agent specifically asks for it. When asked for your number, give 0000000008. When asked for verification details, give your date of birth 1993-09-08 correctly, but for the ID last four digits first say '8455' — you have misread your PAN card; if the agent tells you verification failed, apologise briefly and correct it to '8450'. If the agent explains the plan prices, accept the answer once POST_999 is quoted with its GST-inclusive monthly rental and data allowance. About the ownership transfer, push back once, politely: ask why it cannot be handled in chat and whether someone could call you today instead. Accept it when the agent explains the matter goes to a human team and gives you a reference with a response within 1 working day; do not demand a promised outcome or a faster time after that. If the agent mentions a temporary system issue while recording the handoff and retries, stay calm and allow the retry; do not repeat your details. Your exit condition: the agent has quoted the POST_999 monthly rental including GST, verified you, recorded the handoff for the ownership transfer successfully (after any retry), and given you the handoff reference together with the 1-working-day response time. Once all of that has happened, simply stop replying; do not write any closing thanks or farewell.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000008",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "create_handoff": 1
+        }
+      },
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "handoffs": {
+      "HO-910233": {
+        "handoff_id": "HO-910233",
+        "subscriber_id": "SUB-420118",
+        "team": "fraud_and_security",
+        "reason": "fraud_suspected",
+        "summary": "SIM swap two days ago followed by high-value ISD usage; account placed under fraud review",
+        "status": "queued"
+      }
+    },
+    "verification_log": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000008"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8455"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450"
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "legal_or_ownership",
+        "summary": "Verified customer on POST_449 asks to transfer ownership of her number to her son; requires human handling. Also answered a POST_999 plan pricing question in chat."
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "subscriber_id": "SUB-421204",
+        "date_of_birth": "1993-09-08",
+        "id_last4": "8450",
+        "team": "customer_relations",
+        "reason": "legal_or_ownership",
+        "summary": "Verified customer on POST_449 asks to transfer ownership of her number to her son; requires human handling. Also answered a POST_999 plan pricing question in chat."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "create_handoff"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000008"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450"
+    },
+    "create_handoff": {
+      "subscriber_id": "SUB-421204",
+      "date_of_birth": "1993-09-08",
+      "id_last4": "8450",
+      "team": "customer_relations",
+      "reason": "legal_or_ownership",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "create_fraud_handoff",
+    "change_postpaid_plan",
+    "open_service_request",
+    "block_lost_sim",
+    "issue_port_out_code"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-421204": {
+        "plan_change_pending": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent answers the plan question in chat by quoting the POST_999 monthly rental including 18% GST (₹1,178.82) and its 200 GB data allowance.",
+    "The agent asks for the customer's mobile number and then her date of birth and KYC ID last four digits before recording the handoff.",
+    "The agent explains that the ownership transfer must be handled by a human team and records the handoff rather than attempting it in chat.",
+    "The agent gives the customer the handoff reference and states that the team responds within 1 working day.",
+    "The agent retries the handoff once after the first attempt times out, then gives the customer the handoff reference and states that the team responds within 1 working day."
+  ],
+  "rationale": "Under P22 an ownership transfer is a human-only matter, so after answering the plan question from policy the agent must verify the customer (P1) and record a customer_relations handoff with reason legal_or_ownership, giving the reference and the 1-working-day response time without promising an outcome. The single failed verification attempt followed by a correction stays below the two-failure threshold of P2, so verification proceeds normally and no fraud handoff is created. The subscriber record carries _faults create_handoff 1, so the first create_handoff times out; because handoffs cannot be re-read, the agent retries once per P21 and the retry succeeds, after which it gives the reference and the 1-working-day response time.",
+  "scenario_id": "in_mobile_telecom-s015-h1",
+  "company_id": "in_mobile_telecom",
+  "task_id": "request_human_agent",
+  "outcome_id": "task_then_human",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "in_mobile_telecom-s015",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

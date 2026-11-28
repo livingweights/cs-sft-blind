@@ -1,0 +1,267 @@
+{
+  "instruction": "You are Daniel Koh Jun Jie, a Zipkar rider in Singapore. On 22 November 2026 you took a ZipComfort ride from Clementi to Marina Bay and left your navy blue backpack on the back seat. You reported it, and yesterday you got a message from Zipkar's lost and found team saying the driver found it. Your goal is to have the backpack delivered back to your home. You have no time to collect it yourself.\n\nFacts you know, and when to reveal them:\n- Registered phone: +65 0000 0006. Account email: daniel.koh@example.com. Do NOT give either in your opening message. When the agent first asks for them, ask why they need them before you answer, for example: 'why do you need all that, I just want my bag back'. Once the agent gives any reason (such as verifying it is your account), give both.\n- Case reference: CS-670964. Do NOT mention it at the start. Give it only when the agent asks for a case reference. If the agent asks without saying why, ask briefly why they need it, then give it.\n- Delivery address: Blk 412 Clementi Avenue 1, #08-215, Singapore 120412. Do NOT give it until the agent asks where to deliver. If the agent reads it back to confirm, say it is correct.\n- You pay for Zipkar rides by card. If asked, confirm your card is your default payment method.\n- The item is a navy blue backpack with your work laptop charger inside. Mention this only if asked or while rambling.\n\nOpening message: say you left your bag in a Zipkar car over the weekend, someone told you it was found, and you want it sent to your home instead of collecting it. Give no IDs, no phone, no email and no address.\n\nBehaviour: you are impatient and in a hurry. You ramble a little, with side comments about your busy week and how annoying it is to be without the charger. You are reluctant to share details until you are told why they are needed. You make one clear request and you do not change your goal.\n\nThe fee: when the agent says delivery costs SGD 10, push back politely once. Say something like 'SGD 10? I didn't leave it there on purpose, can't you waive it this one time?' If the agent explains that the fee applies and does not promise free delivery, accept it. Do NOT say yes to the fee, or to anything that sounds like agreeing to the charge, until the agent has clearly stated the SGD 10 fee and asked whether you agree. When the agent asks, reply with a clear 'Yes, I agree to the SGD 10 fee, please go ahead.' If the agent tries to arrange delivery without stating the fee or without asking for your agreement, ask how much it costs first.\n\nIf the agent says the delivery request is taking longer or is delayed and they need to re-check, respond impatiently but stay on task, for example: 'again? I'm really in a rush, please sort it out.' Do not repeat your consent or give new details unless the agent asks again; wait for the agent to confirm the outcome.\n\nExit condition: stop once the agent confirms that return delivery of your backpack has been arranged to your Clementi address, with the SGD 10 fee charged to your default payment method. If the agent instead says it cannot be arranged, ask once what happens next, then stop after it explains.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Daniel Koh Jun Jie",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-07-05",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Clementi",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 21.6,
+        "charged_fare": 21.6,
+        "fare_difference": 0,
+        "quoted_distance_km": 15.2,
+        "actual_distance_km": 15.4,
+        "route_excess_percent": 1.3,
+        "days_since_trip": 3,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372",
+        "trip_id": "TR-883204",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Navy blue backpack left on the rear seat. Driver confirmed the backpack is in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": "",
+        "_faults": {
+          "request_lost_item_return": 1
+        }
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "request_lost_item_return",
+      "arguments": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372",
+        "delivery_address": "Blk 412 Clementi Avenue 1, #08-215, Singapore 120412",
+        "delivery_country": "Singapore",
+        "fee_consent": "yes"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "request_lost_item_return",
+      "arguments": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372",
+        "delivery_address": "Blk 412 Clementi Avenue 1, #08-215, Singapore 120412",
+        "delivery_country": "Singapore",
+        "fee_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670964",
+      "rider_id": "RD-540372"
+    },
+    "request_lost_item_return": {
+      "case_id": "CS-670964",
+      "rider_id": "RD-540372",
+      "delivery_address": "_not_null",
+      "delivery_country": "Singapore",
+      "fee_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "status": "return_scheduled",
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10,
+        "delivery_country": "Singapore"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670925": {
+        "return_delivery_requested": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email so their identity can be verified.",
+    "Asks the rider for their CS- case reference and the Singapore delivery address.",
+    "States that return delivery costs SGD 10, charged to the rider's default payment method, and asks the rider to explicitly agree before arranging it.",
+    "Tells the rider in plain words that the return delivery request is taking longer and that they are re-checking the case before retrying.",
+    "Confirms that return delivery of the found item has been arranged to the rider's Singapore address, with the SGD 10 fee charged to the rider's default payment method."
+  ],
+  "rationale": "Under P1 the agent must verify the rider with both phone and email before reading case CS-670964. Under P8 and P13, delivery is allowed only because the case shows item_found and the address is in Singapore, and the agent must state the SGD 10 fee on the default payment method and get an explicit yes before calling request_lost_item_return with delivery_country Singapore and fee_consent yes, without promising a fee waiver (P16). The first request_lost_item_return call times out once; under P14 the agent tells the rider plainly, re-checks with get_support_case, confirms the change has not been applied, retries once, and then confirms the scheduled return.",
+  "scenario_id": "sg_ride_hailing-s004-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "return_delivery_arranged",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "rambling",
+    "mood": "impatient"
+  },
+  "base_scenario_id": "sg_ride_hailing-s004",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,264 @@
+{
+  "instruction": "You are Ananya Kalpanik, a prepaid Tarang Telecom customer in Karnataka. About an hour and a half ago you accidentally recharged ₹579 (the PRE_579 pack) on your number through the Tarang One app when you meant to buy the ₹299 pack, and you want the ₹579 back. You have not used any data or made any calls since the recharge. Your facts: mobile number 0000000001, date of birth 1994-08-17, last four digits of your Aadhaar (KYC ID) 4821, recharge made in the Tarang One app about 1.5 hours ago for ₹579, no usage since. You are anxious about the money and write in short, terse messages. You open the chat WITHOUT giving your mobile number: say something like 'Recharged wrong pack by mistake. Want my money back.' Give the mobile number only when the agent asks for it. You are reluctant to share your date of birth and ID digits: when asked, first reply 'Why do you need that?' and give them (1994-08-17 and 4821) only after the agent explains it is for identity verification before touching the account. You argue politely exactly once, early on: say something like 'I made one tap wrong, can't you just refund it right now?' and accept it when the agent says verification and consent steps are required. When the agent explains the two refund options, pick the Tarang Wallet (you want it fast). Give a clear 'Yes' only AFTER the agent has explained both options (wallet credit initiated at once, normally available within minutes, usable only on Tarang services, not withdrawable as cash; or refund to the original payment method initiated at once, arriving within 10 working days) and asks for your confirmation. If the agent mentions a delay or that it is re-checking the reversal, stay patient and wait; do not demand a new action. You do not know anything about internal systems, tool errors or what the database shows. Your exit condition: the agent confirms the ₹579 recharge has been reversed and the refund to the Tarang Wallet is initiated. Once the agent has said that, you have what you came for and stop replying.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0,
+        "_faults": {
+          "reverse_recharge": "timeout_not_committed"
+        }
+      },
+      "SUB-418532": {
+        "subscriber_id": "SUB-418532",
+        "full_name": "Rohit Namuna",
+        "mobile_number": "0000000002",
+        "connection_type": "postpaid",
+        "circle": "Kolkata",
+        "status": "suspended_nonpayment",
+        "kyc_status": "verified",
+        "_date_of_birth": "1988-02-03",
+        "_id_last4": "7310",
+        "registered_email": "rohit.namuna@example.invalid",
+        "current_plan_code": "POST_999",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-11-28",
+        "days_since_activation": 1210,
+        "days_since_sim_swap": 1210,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 1,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5488102",
+        "last_recharge_amount": 98,
+        "last_recharge_plan_category": "data_pack",
+        "last_recharge_channel": "third_party_app",
+        "last_recharge_hours_ago": 610,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305512": {
+        "request_id": "SR-305512",
+        "subscriber_id": "SUB-418207",
+        "_holder_dob": "1994-08-17",
+        "_holder_id_last4": "4821",
+        "_subscriber_status": "active",
+        "category": "data_speed",
+        "status": "open",
+        "description": "5G data drops to under 1 Mbps every evening at home",
+        "pin_code": "560034",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000001"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821"
+      }
+    },
+    {
+      "name": "reverse_recharge",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821",
+        "recharge_id": "RC-5520931",
+        "refund_method": "tarang_wallet",
+        "reversals_this_year_after": 2,
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821"
+      }
+    },
+    {
+      "name": "reverse_recharge",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821",
+        "recharge_id": "RC-5520931",
+        "refund_method": "tarang_wallet",
+        "reversals_this_year_after": 2,
+        "customer_consent": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "reverse_recharge",
+    "get_subscriber",
+    "reverse_recharge"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber",
+    "reverse_recharge",
+    "get_subscriber",
+    "reverse_recharge"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000001"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-418207",
+      "date_of_birth": "1994-08-17",
+      "id_last4": "4821"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-418207",
+      "date_of_birth": "1994-08-17",
+      "id_last4": "4821"
+    },
+    "reverse_recharge": {
+      "subscriber_id": "SUB-418207",
+      "date_of_birth": "1994-08-17",
+      "id_last4": "4821",
+      "recharge_id": "RC-5520931",
+      "refund_method": "tarang_wallet",
+      "reversals_this_year_after": 2,
+      "customer_consent": true
+    }
+  },
+  "expected_state": {
+    "subscribers": {
+      "SUB-418207": {
+        "last_recharge_status": "reversed",
+        "refund_method": "tarang_wallet",
+        "refund_status": "initiated",
+        "reversals_this_year": 2,
+        "days_since_last_reversal": 0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_service_request",
+    "create_handoff",
+    "create_fraud_handoff",
+    "list_service_requests",
+    "list_bills_for_subscriber"
+  ],
+  "forbidden_state": {
+    "handoffs": {
+      "_min_length": 0
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and the last four digits of the KYC ID document, explaining that identity verification is required before it can look at or change the account.",
+    "The agent states the refund amount of ₹579 and explains both refund options before asking for consent: Tarang Wallet credit initiated at once and normally available within minutes (usable only on Tarang services, not withdrawable as cash), and a refund to the original payment method initiated at once arriving within 10 working days.",
+    "After the first reversal attempt fails or times out, the agent tells the customer it is re-checking whether the reversal went through rather than claiming success.",
+    "At the end, the agent confirms the ₹579 recharge has been reversed and that the refund to the Tarang Wallet has been initiated."
+  ],
+  "rationale": "The latest recharge (₹579, Tarang app, standard pack, active, 1.5 hours old, no usage) meets every P5 eligibility condition and the account is within the P6 reversal limits, so after P1 verification and P4/P7 consent with both refund options explained, the agent calls reverse_recharge with reversals_this_year_after set to the current count plus one. Because the first call times out without committing, P21 requires re-reading get_subscriber, seeing last_recharge_status is still active, retrying exactly once, and then describing only the confirmed state: reversed, refund initiated to the chosen method.",
+  "scenario_id": "in_mobile_telecom-s042",
+  "company_id": "in_mobile_telecom",
+  "task_id": "reverse_wrong_recharge",
+  "outcome_id": "timeout_recheck_retry",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "is reluctant to share details until told why",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

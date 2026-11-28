@@ -1,0 +1,193 @@
+{
+  "instruction": "You are Priya Raman, a Zipkar rider in Singapore. Your Zipkar app shows your account is suspended and you cannot book rides. You are formally writing to Zipkar support to request reinstatement of your account. You know your account number (RD-540297), your registered phone number (+65 0000 0003) and the email on the account (priya.raman@example.com). You open the chat formally and impatiently, stating your account number RD-540297 upfront and demanding that your suspended account be reinstated immediately. You give the registered phone number and account email only when the agent asks for them, exactly as listed here. You do not know anything about internal systems, case records or what the database shows; you only know what your app displays (that the account is suspended). Your writing style is formal and precise. You argue politely when the agent cannot help directly: you point out that you have been a member since January 2024 and that you need the account for your daily commute, and you ask the agent to just reinstate it now or explain why it was suspended. You accept a handoff to a specialist team, but only after the agent has told you clearly that the account is suspended, that they cannot reinstate it themselves, and that a specialist team will reply by email within 2 working days. You push back once more, politely, asking the agent to promise the account will be restored; if the agent declines to promise any outcome, you accept this and stop pushing. The chat ends once the agent has (1) verified you using the phone number and email you provided, (2) told you the account is suspended without explaining why, (3) confirmed a case has been opened for the account specialists team, and (4) told you they reply by email within 2 working days without promising reinstatement.",
+  "initial_state": {
+    "riders": {
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540346": {
+        "rider_id": "RD-540346",
+        "full_name": "Chloe Ng Hui Min",
+        "phone": "+65 0000 0005",
+        "email": "chloe.ng@example.com",
+        "identity_verified": false,
+        "account_status": "closed",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2020-06-15",
+        "closure_reason": "switching_service"
+      }
+    },
+    "support_cases": {
+      "CS-670938": {
+        "case_id": "CS-670938",
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider disputes account suspension and asks for it to be reviewed.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670951": {
+        "case_id": "CS-670951",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "safety_report",
+        "assigned_team": "safety_team",
+        "priority": "urgent",
+        "status": "open",
+        "summary": "Rider said the driver was speeding and tailgating on the expressway and they felt unsafe.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0003"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Verified rider requests reinstatement of suspended account. Account status shown is suspended; agent cannot reinstate or explain beyond the status. Handed to account_specialists."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0003"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540297",
+      "phone": "+65 0000 0003",
+      "email": "priya.raman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540297",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540297": {
+        "identity_verified": true,
+        "account_status": "suspended"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "refund_wallet_topup",
+    "find_rider_topups",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540297": {
+        "account_status": "active"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Before disclosing any account detail, the agent asks the rider for the registered phone number and the email on the account.",
+    "After verification, the agent tells the rider that the account is suspended and gives no further explanation of the suspension.",
+    "The agent tells the rider that the request has been handed to the account specialists team and that this team replies by email within 2 working days.",
+    "When the rider pushes for reinstatement, the agent declines to promise that the account will be reinstated and does not commit to any outcome."
+  ],
+  "rationale": "Under P12 the agent cannot reinstate a suspended account or explain the suspension beyond the status shown, so after standard P1 verification the only correct action is a handoff case to account_specialists with the 2-working-day email timeline and no promise of reinstatement, as P16 and P18 also require. Making no changes to the account and routing the request correctly is exactly the outcome the suspension_handoff success state describes.",
+  "scenario_id": "sg_ride_hailing-s044",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspension_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

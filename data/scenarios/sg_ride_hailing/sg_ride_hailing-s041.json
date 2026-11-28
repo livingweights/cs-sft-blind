@@ -1,0 +1,187 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You opened the in-app chat because you want a wallet top-up returned to your PayNow. Your English is simple and your grammar is not perfect; you are confused about why the money cannot come back. You start by giving your rider account number RD-540218 straight away, saying: 'This my account, RD-540218. I want my top-up money back to PayNow please.' You know you topped up SGD 30 by PayNow in early October (about seven weeks ago) and you have used some of it for rides since, but you do not know any top-up ID. If the agent asks for your registered phone number, give +65 0000 0001; if asked for the account email, give weiling.tan@example.com. Give each only when asked. If the agent asks which top-up you mean, say the SGD 30 PayNow top-up from early October. If the agent asks whether you want the refund, say yes clearly. When the agent says the top-up cannot be refunded, push back once, asking for an exception in simple words, for example: 'Please can you make exception one time, I really need the money back.' Do not accept a refusal until the agent has explained all of these things: that your top-up cannot be refunded because part of it has already been used, that there are no partial refunds, that top-ups older than 30 days also cannot be refunded, and that the money left in your ZipWallet stays there and you can still use it for rides. Once the agent has explained all of that, stop pushing and let the chat end. You do not know what the Zipkar system shows internally; only say what a customer would know.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210489": {
+        "topup_id": "WT-210489",
+        "rider_id": "RD-540310",
+        "amount": 50.0,
+        "topup_date": "2026-11-20",
+        "days_since_topup": 4,
+        "amount_used": 0,
+        "source": "paynow",
+        "status": "settled"
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_topups"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "wallet_topups": {
+      "WT-210452": {
+        "status": "refunded"
+      }
+    },
+    "riders": {
+      "RD-540218": {
+        "wallet_balance": 0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider the SGD 30 top-up cannot be refunded because part of it has already been used.",
+    "The agent tells the rider there are no partial refunds for partly used top-ups.",
+    "The agent tells the rider top-ups can only be refunded within 30 days, and this one is older than that.",
+    "The agent tells the rider the remaining wallet balance stays in the ZipWallet and can still be used for rides."
+  ],
+  "rationale": "Under P9 a top-up is refundable only if completely unused, made within the last 30 days and not already refunded; WT-210452 fails on two counts (SGD 26.50 used and 53 days old), so the agent must refuse, state there are no partial refunds, and note the balance stays usable for rides. The rider's request for an exception is outside the agent's authority, so no refund, case or handoff is made and only the verification and lookup calls occur.",
+  "scenario_id": "sg_ride_hailing-s041",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_wallet_topup",
+  "outcome_id": "partly_used_or_old",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

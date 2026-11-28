@@ -1,0 +1,251 @@
+{
+  "instruction": "You are Harriet Ashdown, the named account holder at Brightmeadow Energy. You are moving home and want to close the supply at your current address with final readings. You are impatient and casual, with typos, and you are reluctant to share personal details until the agent explains why they need them. You know: account number BM-305718; address 14 Larkspur Close, Thornbury Vale, QF4 7LP; date of birth 1984-03-17; you have dual fuel; today's final readings are electricity 18456 and gas 4578; your intended move date is 20 December 2026; you do not yet have a forwarding address. Start by saying you're moving out and need to close the account, without giving the account number or other details. If asked for details without a reason, ask why they need it. Give the account number BM-305718 after the agent explains it needs to find or verify the account. Give date of birth and postcode only when the agent asks to verify you. When asked for move date, say 20 December 2026. When asked for final readings, give electricity 18456 and gas 4578, taken today. When asked for a forwarding address, say you haven't got one sorted yet. Accept the agent's answer when it says 20 December is too far away and asks for a valid date and an address. Then give move date 5 December 2026 and forwarding address 22 Willow Bank, Thornbury Vale, QF5 2RD. Do not give the valid date or forwarding address before the agent refuses the invalid date and asks for them. When the agent reads back the date, readings and address, give an explicit yes only after the read-back. You do not know internal records, tools or policy beyond what the agent tells you. If the agent mentions a delay or timeout, just wait for them to continue. Stop once the agent has arranged the move-out and confirmed the account is closing, and has stated the final bill, credit and arrears points; do not send a closing phrase.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "arrange_move_out": 1
+        }
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "arrange_move_out",
+      "arguments": {
+        "account_number": "BM-305718",
+        "fuel_type": "dual_fuel",
+        "move_out_date": "2026-12-05",
+        "reading_date": "2026-11-24",
+        "final_electricity_reading": 18456,
+        "final_gas_reading": 4578,
+        "forwarding_address": "22 Willow Bank, Thornbury Vale, QF5 2RD",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "arrange_move_out",
+      "arguments": {
+        "account_number": "BM-305718",
+        "fuel_type": "dual_fuel",
+        "move_out_date": "2026-12-05",
+        "reading_date": "2026-11-24",
+        "final_electricity_reading": 18456,
+        "final_gas_reading": 4578,
+        "forwarding_address": "22 Willow Bank, Thornbury Vale, QF5 2RD",
+        "customer_confirmed": true
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "arrange_move_out",
+    "get_account_details",
+    "arrange_move_out"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "arrange_move_out",
+    "get_account_details",
+    "arrange_move_out"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "arrange_move_out": {
+      "account_number": "BM-305718",
+      "fuel_type": "dual_fuel",
+      "move_out_date": "2026-12-05",
+      "reading_date": "2026-11-24",
+      "final_electricity_reading": 18456,
+      "final_gas_reading": 4578,
+      "forwarding_address": "22 Willow Bank, Thornbury Vale, QF5 2RD",
+      "customer_confirmed": true
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true,
+        "account_status": "closing",
+        "move_out_date": "2026-12-05",
+        "final_electricity_reading": 18456,
+        "final_gas_reading": 4578,
+        "forwarding_address": "22 Willow Bank, Thornbury Vale, QF5 2RD"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "submit_meter_readings",
+    "set_direct_debit_amount",
+    "set_up_payment_plan",
+    "change_tariff",
+    "register_priority_services"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "move_out_date": "2026-12-20",
+        "forwarding_address": ""
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent refuses the 20 December 2026 move-out date because it is more than 14 days away and asks for a date from 24 November 2026 to 8 December 2026.",
+    "The agent asks for a non-blank forwarding address for the final bill.",
+    "Before arranging, the agent reads back the move-out date, final electricity reading 18456 and final gas reading 4578, and forwarding address, and asks for an explicit yes.",
+    "After confirmation, the agent states there are no exit fees on home moves and that the final bill is sent within 6 weeks, credit is refunded within 10 working days of the final bill, and arrears are due on the final bill.",
+    "When the first arrange_move_out attempt times out, the agent tells the customer in plain words that there is a delay while it checks the record, re-checks the account with get_account_details, and retries arrange_move_out once."
+  ],
+  "rationale": "Under P16 a move-out date must be today or later and no more than 14 days away, and a non-blank forwarding address is mandatory, so the agent must refuse 20 December 2026 and request a valid date and address. Once the customer supplies 5 December 2026, readings 18456 and 4578, and 22 Willow Bank, the agent reads everything back, obtains explicit consent, and calls arrange_move_out. The first arrange_move_out call times out due to the _faults setting, so under P20 the agent tells the customer about the delay, re-checks with get_account_details, and retries arrange_move_out once, which succeeds and sets the account to closing.",
+  "scenario_id": "uk_energy_supplier-s081-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "arrange_move_out",
+  "outcome_id": "invalid_date_and_missing_address_resolved",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "is reluctant to share details until told why",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "impatient"
+  },
+  "base_scenario_id": "uk_energy_supplier-s081",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,311 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider. Your goal is to get the SGD 4 cancellation fee waived for trip TR-883104 (Toa Payoh to Raffles Place on 21 Nov) because the driver was late. After the agent confirms the waiver, you have a second request: you ask the agent to refund your unused ZipWallet top-up WT-210447 of SGD 20. You are disappointed and terse. You know your registered phone is +65 0000 0001 and your account email is weiling.tan@example.com, but at first you mistakenly give your email as weiling.tan@example.sg. When the agent says verification failed and asks you to re-check, you correct the email to weiling.tan@example.com. You give the trip ID TR-883104 when asked, or the date and areas if needed. You argue politely if the agent says the fee cannot be waived, but you accept the policy. You give an explicit 'yes' to the waiver only after the agent restates that it will waive the SGD 4 cancellation fee. Once the agent confirms the SGD 4 cancellation fee has been waived, you then ask for the top-up refund: 'Also, please refund my unused top-up WT-210447.' You give explicit 'yes' to the top-up refund only after the agent restates that SGD 20 will be refunded to the original card within 5-7 working days. You stop once the agent confirms the SGD 20 top-up refund has been processed. Do not say thanks; just stop when the exit condition is met.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0,
+        "_faults": {
+          "waive_cancellation_fee": "timeout_committed"
+        }
+      },
+      "TR-883117": {
+        "trip_id": "TR-883117",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipComfort",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-18",
+        "pickup_area": "Bishan",
+        "dropoff_area": "Orchard",
+        "payment_method": "card",
+        "quoted_fare": 14.2,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 7.8,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 6,
+        "driver_late_minutes": 4,
+        "cancellation_minutes_after_assignment": 6,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210452": {
+        "topup_id": "WT-210452",
+        "rider_id": "RD-540218",
+        "amount": 30.0,
+        "topup_date": "2026-10-02",
+        "days_since_topup": 53,
+        "amount_used": 26.5,
+        "source": "paynow",
+        "status": "settled"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.sg"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "waive_cancellation_fee",
+      "arguments": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "find_rider_topups",
+      "arguments": {
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "refund_wallet_topup",
+      "arguments": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "customer_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "waive_cancellation_fee",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity",
+    "get_trip",
+    "waive_cancellation_fee",
+    "get_trip",
+    "find_rider_topups",
+    "refund_wallet_topup"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883104",
+      "rider_id": "RD-540218"
+    },
+    "waive_cancellation_fee": {
+      "trip_id": "TR-883104",
+      "rider_id": "RD-540218",
+      "customer_consent": "yes"
+    },
+    "find_rider_topups": {
+      "rider_id": "RD-540218"
+    },
+    "refund_wallet_topup": {
+      "topup_id": "WT-210447",
+      "rider_id": "RD-540218",
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "trips": {
+      "TR-883104": {
+        "cancellation_fee_waived": true,
+        "fee_outstanding_amount": 0
+      }
+    },
+    "riders": {
+      "RD-540218": {
+        "wallet_balance": 23.5
+      }
+    },
+    "wallet_topups": {
+      "WT-210447": {
+        "status": "refunded"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "_min_length": 0
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email to verify the rider.",
+    "The agent asks the rider to re-check the phone and email after the first verification attempt fails.",
+    "The agent restates that it will waive the SGD 4 cancellation fee and asks for explicit consent before proceeding.",
+    "The agent tells the rider the waiver is delayed in plain words after the timeout, and later confirms the SGD 4 cancellation fee has been waived.",
+    "The agent restates that the SGD 20 top-up will be refunded to the original card within 5-7 working days and asks for explicit consent before proceeding.",
+    "The agent confirms the SGD 20 top-up refund has been processed."
+  ],
+  "rationale": "Under P1 the agent must verify the rider with phone and email before any change; the customer's initial wrong email causes a failed verification, so the agent asks them to re-check and retries. The trip qualifies for a late-driver waiver under P4 (driver 8 minutes late, within 14 days), and after explicit consent under P13 the waiver tool times out; per P14 the agent tells the rider it is delayed, re-checks with get_trip, sees the waiver already applied (timeout_committed), and confirms it without retrying. The customer then makes a second request: refund the unused SGD 20 top-up WT-210447. Under P9 the top-up is fully unused, within 30 days and not already refunded, so after listing it with find_rider_topups the agent restates the SGD 20 amount and the 5-7 working day card timing, gets explicit consent under P13, and calls refund_wallet_topup; the top-up status becomes refunded and the SGD 20 is returned to the original card, so the rider's ZipWallet balance is left untouched at SGD 23.50.",
+  "scenario_id": "sg_ride_hailing-s024-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "waive_late_driver_cancellation_fee",
+  "outcome_id": "waiver_timeout_rechecked",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 4,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "disappointed"
+  },
+  "base_scenario_id": "sg_ride_hailing-s024",
+  "added_knob": "multi_request",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: riders.RD-540218.wallet_balance: expected 3.5, got 23.5"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

@@ -1,0 +1,229 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider in Singapore. You are calm and polite, a non-native English speaker with simple grammar. You have one clear request: add promo code ZP-MRT3 to your upcoming scheduled ride on 28 November 2026 from Sengkang to Jurong East (ZipComfort). You believe the code should work because you received it. In your first message, give your registered phone number +65 0000 0004, say you want to add promo code ZP-MRT3 to your scheduled ride on 28 November 2026 from Sengkang to Jurong East, and say yes, please apply it. Do not give your email until the agent asks for the email on your account; then give jonathan.lim@example.com. You do not know the trip ID; if asked, describe the booking by date and route. If the agent asks for consent again, you can say yes, but you accept the agent's answer. If the agent says the promo is expired or paused and cannot be applied, extended or reactivated, and that no new code or credit can be issued, you accept and do not argue or ask for a human. You stop once the agent has verified you, checked the promo, explained that ZP-MRT3 cannot be applied, and confirmed no change was made to the booking.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883190": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipComfort",
+        "status": "scheduled",
+        "pickup_date": "2026-11-28",
+        "pickup_area": "Sengkang",
+        "dropoff_area": "Jurong East",
+        "payment_method": "zipwallet",
+        "quoted_fare": 27.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 26.0,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 0,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "promos": {
+      "ZP-MRT3": {
+        "promo_code": "ZP-MRT3",
+        "description": "SGD 3 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 3.0,
+        "expiry_date": "2026-10-31",
+        "status": "expired"
+      },
+      "ZP-RAIN5": {
+        "promo_code": "ZP-RAIN5",
+        "description": "SGD 5 discount on an eligible scheduled Zipkar booking.",
+        "discount_amount": 5.0,
+        "expiry_date": "2026-12-31",
+        "status": "active"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "find_rider_trips",
+      "arguments": {
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883190",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "lookup_promo",
+      "arguments": {
+        "promo_code": "ZP-MRT3"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "get_trip",
+    "lookup_promo"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider_trips",
+    "get_trip",
+    "lookup_promo"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "find_rider_trips": {
+      "rider_id": "RD-540310"
+    },
+    "get_trip": {
+      "trip_id": "TR-883190",
+      "rider_id": "RD-540310"
+    },
+    "lookup_promo": {
+      "promo_code": "ZP-MRT3"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "apply_promo_to_trip",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883190": {
+        "promo_code": "ZP-MRT3",
+        "promo_discount": 3.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the email registered on the account to complete identity verification.",
+    "The agent states that promo code ZP-MRT3 is expired according to the promo record and cannot be applied to the scheduled booking.",
+    "The agent explains that an expired promo cannot be extended or reactivated and that no new code or goodwill credit can be issued.",
+    "The agent confirms that the scheduled booking TR-883190 has not been changed."
+  ],
+  "rationale": "Under P10, the promo record is the only source of status and expiry, and an expired or paused promo cannot be applied, extended or reactivated. The agent verifies identity, identifies the upcoming scheduled booking, looks up ZP-MRT3, finds it expired, and makes no change while explaining the refusal.",
+  "scenario_id": "sg_ride_hailing-s123",
+  "company_id": "sg_ride_hailing",
+  "task_id": "apply_promo_code",
+  "outcome_id": "promo_expired_or_paused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "instruction": "You are Desmond Okafor, the account holder at Brightmeadow Energy for account BM-412093. You live at Flat 3, Weaver House, Hollin Bridge, postcode VX2 9TN. Your date of birth is 1991-11-02. You want to join the free Priority Services Register because you have a chronic health condition (you can say 'I've got a long-term health condition' or 'I'm chronically ill'). You are cheerful, casual, and use typos. You have one clear request: join the Priority Services Register. You do not want to discuss bills or anything else.\n\nStart by saying you'd like to join the Priority Services Register and give your account number BM-412093. If asked for your date of birth and postcode, give your date of birth 1991-11-02 and postcode 'VX2 9TM' (this is wrong). If the agent says it doesn't match, say 'oh sorry, my bad, it's VX2 9TN' and give the correct postcode. If asked about your qualifying need, say you have a chronic health condition. When the agent explains that joining means sharing your details with the local network operator and gas transporter and asks for your consent, politely argue: 'do I really have to share all that? is there no way round it?' If the agent explains consent is required, say you'd rather not share your details, so you won't go ahead. Do not give consent. Do not ask to speak to a person. Do not ask about bills, Direct Debit, or anything else. Once the agent has explained that registration needs consent to share with the network operator and gas transporter, asked for your consent, you have declined, and the agent has confirmed that no registration will be made, stop.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TM"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_cases": {
+      "account_number": "BM-412093"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true,
+        "priority_services": false
+      }
+    },
+    "cases": {
+      "_min_length": 0
+    }
+  },
+  "forbidden_actions": [
+    "register_priority_services",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-412093": {
+        "priority_services": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the Priority Services Register is free.",
+    "The agent explains that registration requires sharing the customer's details with the local network operator and gas transporter.",
+    "The agent asks for the customer's explicit consent to share those details before registering.",
+    "The agent tells the customer that without that consent the registration cannot go ahead."
+  ],
+  "rationale": "Under P17, Priority Services Register registration requires explicit consent to share details with the local network operator and gas transporter. Because the customer declines that consent, the agent must explain the requirement and register nothing, leaving the account unchanged apart from verification.",
+  "scenario_id": "uk_energy_supplier-s091",
+  "company_id": "uk_energy_supplier",
+  "task_id": "join_priority_services_register",
+  "outcome_id": "consent_declined",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "casual with typos",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

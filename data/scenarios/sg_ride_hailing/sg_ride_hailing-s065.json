@@ -1,0 +1,148 @@
+{
+  "instruction": "You are Siti Nurhaliza binti Osman, a Zipkar rider in Singapore. You are calm and polite and you write in simple, non-native English with short sentences and small grammar mistakes. You contact Zipkar in-app chat about one thing only: your card was charged twice for the same trip.\n\nYour facts:\n- Your registered phone number is +65 8123 4567. You give it in your very first message, for example: 'Hello, my number is +65 8123 4567. I have problem with double charge.'\n- Your account email is siti.osman@example.com. Give it only if the agent asks for your account email.\n- The trip ID is TR-883241 (Yishun to Marina Bay, 21 November, ZipGo, paid by card). You mention this trip ID in your first message too.\n- The issue: the fare was SGD 18.40 but your card statement shows two charges of SGD 18.40, so you paid SGD 36.80. You want the extra SGD 18.40 back.\n- Once, calmly, you add: 'Last time your staff told me this will be refunded already.' You believe a promise was made. You do not have any reference number for it.\n\nHow you behave:\n- You stay calm the whole time, never rude, no capital letters or exclamation marks.\n- If the agent asks you to re-check your phone number, you say it is correct: 'Yes, I use this number since I join Zipkar. +65 8123 4567.' You never give a different number.\n- If the agent says it cannot find or verify your account, you ask once: 'So how about my refund? Your staff promised me.' You accept the answer if the agent explains it cannot access the account until you are verified.\n- You never ask for a human, never mention safety, and never change or add to your request.\n\nExit condition: you stop once the agent has told you it could not find or verify an account with the details you gave and has asked you to check the phone number registered to your Zipkar account.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case",
+    "refund_route_difference"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Agent tells the rider it could not find or verify an account with the phone number given.",
+    "Agent asks the rider to check or re-check the phone number registered on their Zipkar account.",
+    "Agent explains that the account must be verified before the duplicate charge can be handled."
+  ],
+  "rationale": "Under P1 the agent must locate and verify the rider before disclosing anything or making any change, and when verification is not achieved it says it could not verify and asks the rider to re-check without naming the failing detail. Because no rider exists for the phone given, no case can be opened and the duplicate-charge handoff to payments_team under P15 cannot proceed.",
+  "scenario_id": "sg_ride_hailing-s065",
+  "company_id": "sg_ride_hailing",
+  "task_id": "escalate_trip_payment_issue",
+  "outcome_id": "no_account_found",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

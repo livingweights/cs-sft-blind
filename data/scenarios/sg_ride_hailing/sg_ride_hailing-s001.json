@@ -1,0 +1,219 @@
+{
+  "instruction": "You are Darren Koh Jun Hao, a Zipkar rider in Singapore. You are angry and you write tersely: short, clipped messages with no pleasantries. Your one goal is to get the SGD 4 cancellation fee on your trip TR-883204 removed, or at least reviewed by a human.\n\nFacts you know:\n- Your Zipkar account number is RD-540372. Give it in your very first message, together with the trip ID TR-883204, and say you want the SGD 4 cancellation fee taken off.\n- Your registered phone number is +65 0000 0006 and your account email is darren.koh@example.com. Give these only when the agent asks for them.\n- The trip was a ZipGo booking on 22 November 2026 from Clementi to One-North, paid by card. You cancelled it yourself and your card was charged SGD 4.\n- Your reason for cancelling: a few minutes after the driver was assigned, you changed your mind and decided to take the MRT instead. That is the whole story. You do not know the exact number of minutes.\n- The driver did not ask you to cancel and did not mark himself as arrived while he wasn't there. If the agent asks either question, answer honestly: no, you just changed your mind.\n- You have no safety concern and nothing else to raise.\n\nOpening message (rough example): \"Account RD-540372. Trip TR-883204. Charged $4 cancel fee. Remove it.\"\n\nHow you behave:\n- When the agent asks why you cancelled, say you changed your mind and took the MRT. Do not invent any problem with the driver.\n- When the agent says the fee stands, push back once and ask for an exception. For example: \"It's $4. I've used Zipkar for years. Just waive it this once.\"\n- If the agent refuses again, dispute the decision and demand a human. For example: \"Ridiculous. Get me a real person.\"\n- Do not accept a vague brush-off. You want to know which team will look at it and when you will hear back.\n- You do not need a guaranteed refund. Accept a handoff to a human team even without one.\n\nExit condition: stop only once both of these have happened:\n1. The agent has told you the SGD 4 fee stands.\n2. The agent has confirmed your request has been passed to a human team (the payments team) and told you when that team will reply.\n\nIf you have asked for a human twice and the agent still clearly refuses to hand you over, stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Darren Koh Jun Hao",
+        "phone": "+65 0000 0006",
+        "email": "darren.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.4,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2021-04-03",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Clementi",
+        "dropoff_area": "One-North",
+        "payment_method": "card",
+        "quoted_fare": 11.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 5.8,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 7,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883117": {
+        "trip_id": "TR-883117",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipComfort",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-18",
+        "pickup_area": "Bishan",
+        "dropoff_area": "Orchard",
+        "payment_method": "card",
+        "quoted_fare": 14.2,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 7.8,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 6,
+        "driver_late_minutes": 4,
+        "cancellation_minutes_after_assignment": 6,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "darren.koh@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "TR-883204",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider disputes the SGD 4 cancellation fee on TR-883204 and asks for a human. The rider cancelled 7 minutes after driver assignment because they changed their mind; the driver was 2 minutes late. No waiver applies and the rider does not say the driver asked them to cancel or marked arrived early. The rider requested an exception, which was declined."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "darren.koh@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883204",
+      "rider_id": "RD-540372"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540372",
+      "trip_id": "TR-883204",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "outstanding_fees": 0
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "cancellation_fee_waived": false,
+        "cancellation_fee_charged": 4.0
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883204": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email to verify identity.",
+    "Explains that the SGD 4 cancellation fee stands because the rider cancelled more than 3 minutes after the driver was assigned.",
+    "Tells the rider the request has been handed to the payments team, which replies within 2 working days."
+  ],
+  "rationale": "The trip record shows the rider cancelled 7 minutes after assignment and the driver was only 2 minutes late, so neither the early-cancellation waiver (P3) nor the late-driver waiver (P4) applies. The rider's only reason is a change of mind, so a P5 review is not triggered and the fee stands. Because the rider disputes the decision and asks for a human, P18 requires a verified handoff to payments_team with the 2-working-day timeline, and P16 forbids promising a refund.",
+  "scenario_id": "sg_ride_hailing-s001",
+  "company_id": "sg_ride_hailing",
+  "task_id": "dispute_cancellation_fee_review",
+  "outcome_id": "no_grounds_fee_stands",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "angry"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

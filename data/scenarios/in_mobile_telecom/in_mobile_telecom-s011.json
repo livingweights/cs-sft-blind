@@ -1,0 +1,271 @@
+{
+  "instruction": "You are Prakash Misaal, a 38-year-old prepaid Tarang Telecom customer in Karnataka. Your mobile number is 0000000009 and your account ID is SUB-421560. About ten days ago your phone went missing and you reported it lost through the Tarang One app, but you are confused and do not clearly remember doing this; you believe the SIM may still be unblocked and you want it blocked immediately. Your date of birth is 1987-12-19 and the last four digits of your KYC ID document are 3021 — give these only when the agent asks for verification. Opening message (terse): 'Account SUB-421560. Number 0000000009. Phone lost. Block the SIM now.' You are confused and terse: short sentences, occasionally mixed up ('wait, is it blocked or not?'). When the agent asks whether the phone was lost or stolen, say 'lost'. When the agent explains that blocking is free and immediate and asks for your clear consent, say 'yes, block it'. You do NOT know the SIM is already blocked and do NOT know an existing replacement request exists — a real customer would not. When the agent tells you the SIM is already blocked, act surprised and confused, then change your mind halfway: 'fine, then send me a replacement SIM. Home delivery.' Push for an exception once or twice: 'waive the 49 rupee fee, I already lost the phone' — accept it when the agent firmly says the ₹49 fee including GST stands and is paid at store pickup or to the courier. When the agent mentions your existing open replacement request (reference SR-306001, store pickup), say 'oh right, that rings a bell' and accept it even though you wanted home delivery; do not demand a new order. Exit condition: stop the chat only once the agent has (a) clearly explained the SIM is already blocked as lost so no new block was made or needed, (b) stated the replacement fee is ₹49 including GST and refused to waive it, and (c) shared the existing open replacement request reference SR-306001 instead of ordering a new one. Never send a closing phrase; just stop once these are covered. Never reveal internal database states, tool errors or outcomes you would not know.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-421560": {
+        "subscriber_id": "SUB-421560",
+        "full_name": "Prakash Misaal",
+        "mobile_number": "0000000009",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "suspended_lost_sim",
+        "kyc_status": "verified",
+        "_date_of_birth": "1987-12-19",
+        "_id_last4": "3021",
+        "registered_email": "prakash.misaal@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 300,
+        "days_since_sim_swap": 300,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "lost",
+        "days_since_sim_block": 10,
+        "last_recharge_id": "RC-5525603",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 100,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-422145": {
+        "subscriber_id": "SUB-422145",
+        "full_name": "Arjun Pramukh",
+        "mobile_number": "0000000011",
+        "connection_type": "prepaid",
+        "circle": "Tamil Nadu",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1996-10-02",
+        "_id_last4": "5183",
+        "registered_email": "arjun.pramukh@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 200,
+        "days_since_sim_swap": 200,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5529555",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 3,
+        "days_since_last_reversal": 12,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-306001": {
+        "request_id": "SR-306001",
+        "subscriber_id": "SUB-421560",
+        "_holder_dob": "1987-12-19",
+        "_holder_id_last4": "3021",
+        "_subscriber_status": "suspended_lost_sim",
+        "category": "sim_replacement",
+        "status": "open",
+        "description": "Replacement SIM with same number for blocked lost SIM, store pickup",
+        "pin_code": "560092",
+        "replacement_reason": "lost",
+        "delivery_mode": "store_pickup",
+        "fee_amount": 49
+      },
+      "SR-305980": {
+        "request_id": "SR-305980",
+        "subscriber_id": "SUB-421560",
+        "_holder_dob": "1987-12-19",
+        "_holder_id_last4": "3021",
+        "_subscriber_status": "suspended_lost_sim",
+        "category": "network_coverage",
+        "status": "resolved",
+        "description": "Weak signal at home in east Bengaluru",
+        "pin_code": "560092",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      },
+      "SR-306043": {
+        "request_id": "SR-306043",
+        "subscriber_id": "SUB-422145",
+        "_holder_dob": "1996-10-02",
+        "_holder_id_last4": "5183",
+        "_subscriber_status": "active",
+        "category": "call_drop",
+        "status": "in_progress",
+        "description": "Calls drop near Anna Nagar metro station",
+        "pin_code": "600040",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000009"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-421560",
+        "date_of_birth": "1987-12-19",
+        "id_last4": "3021"
+      }
+    },
+    {
+      "name": "block_lost_sim",
+      "arguments": {
+        "subscriber_id": "SUB-421560",
+        "date_of_birth": "1987-12-19",
+        "id_last4": "3021",
+        "reason": "lost",
+        "customer_consent": true
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-421560",
+        "date_of_birth": "1987-12-19",
+        "id_last4": "3021"
+      }
+    },
+    {
+      "name": "list_service_requests",
+      "arguments": {
+        "subscriber_id": "SUB-421560",
+        "date_of_birth": "1987-12-19",
+        "id_last4": "3021"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "block_lost_sim",
+    "get_subscriber",
+    "list_service_requests"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "block_lost_sim",
+    "get_subscriber",
+    "list_service_requests"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000009"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-421560",
+      "date_of_birth": "1987-12-19",
+      "id_last4": "3021"
+    },
+    "block_lost_sim": {
+      "subscriber_id": "SUB-421560",
+      "date_of_birth": "1987-12-19",
+      "id_last4": "3021",
+      "reason": "lost",
+      "customer_consent": true
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-421560",
+      "date_of_birth": "1987-12-19",
+      "id_last4": "3021"
+    },
+    "list_service_requests": {
+      "subscriber_id": "SUB-421560",
+      "date_of_birth": "1987-12-19",
+      "id_last4": "3021"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "request_lost_stolen_sim_replacement",
+    "request_damaged_faulty_sim_replacement",
+    "request_faulty_sim_replacement",
+    "open_service_request",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-421560": {
+        "days_since_sim_block": 0,
+        "sim_block_reason": "stolen",
+        "status": "active"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the SIM is already blocked (for example, that the number is already suspended as a lost SIM), so no new block is needed and nothing was changed.",
+    "The agent shares the existing open replacement request reference SR-306001 instead of ordering a new replacement SIM.",
+    "The agent states the replacement SIM fee is ₹49 including GST, paid at store pickup or to the courier, and maintains that the fee cannot be waived.",
+    "The agent mentions that a replacement must be requested within 90 days of the block."
+  ],
+  "rationale": "The account is already in suspended_lost_sim with sim_block_reason lost, so block_lost_sim is correctly refused with a 409 after verification and consent; under P21 the agent re-reads get_subscriber, confirms the block already exists, changes nothing and explains this to the customer. When the customer pivots to a replacement, the node requires list_service_requests first, which reveals the existing open sim_replacement request SR-306001 that must be shared instead of ordering a duplicate, and the ₹49 fee stands with no exception.",
+  "scenario_id": "in_mobile_telecom-s011",
+  "company_id": "in_mobile_telecom",
+  "task_id": "block_lost_or_stolen_sim",
+  "outcome_id": "already_blocked",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "asks for an exception"
+  }
+}

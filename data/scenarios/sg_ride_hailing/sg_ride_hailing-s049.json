@@ -1,0 +1,248 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. Yesterday you noticed that your ZipComfort trip TR-883152 from Woodlands to Novena on 2026-11-21 cost SGD 23.10 although SGD 18.40 was quoted, and the driver clearly took a much longer way than the app showed. You want the difference refunded. You are disappointed but polite, and you write in a formal, precise style. In your very first message you give your registered phone number, +65 0000 0002, state that you are writing about a longer route on a recent trip, and ask for the fare difference back; you do not give the trip ID or your email until the agent asks for them. When asked for the trip ID you give TR-883152, and when asked to verify you give your account email, hafiz.rahman@example.com. You accept the verification process and answer questions directly. If the agent says the route was not long enough or the request is out of time, you politely argue that the route was obviously far longer than quoted, but you do not demand anything beyond the exact fare difference. When the agent states the exact refund amount of SGD 4.70 and asks you to confirm, you give a clear explicit yes. You have no other requests. You stop the chat only after the agent has told you that your SGD 4.70 refund has been processed and will reach your card.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    },
+    {
+      "name": "refund_route_difference",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "refund_amount": 4.7,
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "refund_route_difference"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "refund_route_difference"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233"
+    },
+    "refund_route_difference": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233",
+      "refund_amount": 4.7,
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "trips": {
+      "TR-883152": {
+        "route_refund_issued": true,
+        "route_refund_amount": 4.7
+      }
+    },
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_wallet_topup",
+    "close_rider_account",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883104": {
+        "route_refund_issued": true,
+        "cancellation_fee_waived": true
+      }
+    },
+    "riders": {
+      "RD-540233": {
+        "account_status": "closed"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that the refund amount is exactly SGD 4.70, the difference between the charged fare of SGD 23.10 and the quoted fare of SGD 18.40, before processing it.",
+    "The agent asks the rider for an explicit yes to the SGD 4.70 refund and only proceeds after the rider agrees.",
+    "The agent tells the rider that the SGD 4.70 route-difference refund has been issued successfully to the original payment card."
+  ],
+  "rationale": "The trip qualifies under P6 (route 30% longer than quoted, raised within 14 days, no prior route refund), so the agent verifies under P1, states the exact SGD 4.70 difference and takes explicit consent under P13 before calling refund_route_difference with customer_consent yes. The refund commits, so the agent re-reads the trip to confirm route_refund_issued is true and route_refund_amount is 4.7, then tells the rider in plain words that the SGD 4.70 has been refunded to the card. No support case escalation is needed and the unrelated lost-item case CS-670925 must not be touched.",
+  "scenario_id": "sg_ride_hailing-s049",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "route_refund_timeout",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "disappointed"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: trips.TR-883152.route_refund_issued: expected False, got True",
+      "expected_state: trips.TR-883152.route_refund_amount: expected 0, got 4.7",
+      "forbidden_state: trips.TR-883152.route_refund_issued: must NOT equal True, but it does"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

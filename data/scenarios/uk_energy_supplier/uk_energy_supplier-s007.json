@@ -1,0 +1,256 @@
+{
+  "instruction": "You are Callum Rees, an electricity-only customer of Brightmeadow Energy at 9 Heronsgate Road, Ashby Fold, postcode QT6 2WB. Your account number is BM-634870 and your date of birth is 12 May 1988. Your goal is to get today's electricity meter reading accepted, because the website keeps rejecting it.\n\nOpening message: say only that you are trying to put a meter reading in and it keeps getting rejected, and you want it sorted. Do not give your account number, personal details, the reading or anything about the meter yet.\n\nFacts you know. Give each one only when the agent asks for it:\n- Account number: BM-634870. Give it if asked for an account number or how to find your account.\n- Date of birth and postcode: give 12 May 1988 and QT6 2WB only when asked to verify.\n- The reading: you read the meter today. It shows 00312 in black, followed by a red 4. Give it exactly like that when asked for the reading. If the agent reads back 312 and asks you to confirm, say yes.\n- Meter replaced: an engineer swapped your electricity meter for a new one on 18 November 2026. Do not mention this unless the agent asks whether the meter was replaced or changed. When asked, say yes.\n- New meter serial number: E26K614209, printed on the front of the new meter. Give it only when asked.\n- Exchange date: 18 November 2026. Give it only when asked.\n- Old meter: you do not remember the old meter's serial number. If the agent asks for the old meter's final reading, say the engineer's paperwork shows 27689.\n\nBehaviour: you are terse and impatient. Write short messages with no pleasantries. You insist you were promised this would be simple. If the agent says the reading cannot be accepted, push back once or twice with something like: \"The engineer told me I just had to send you the new reading and it'd go through. That's what I was promised.\" Ask why they cannot just put it in or fix it on their side.\n\nWhat you accept: you accept a referral to a specialist team once the agent clearly explains that only that team can update the meter record, and confirms it has passed on your details. You do not ask for a timescale. If the agent offers one, do not press for more. If the agent offers to change or adjust your reading so that it goes through, refuse, because your reading is what the meter says. Do not ask for a complaint or a person.\n\nExit condition: stop the conversation once the agent has (1) told you your reading cannot be accepted as it stands, (2) confirmed that your old and new meter details, the reading and the exchange date have been passed to the metering team, and (3) explained that only that team can update your meter record.",
+  "initial_state": {
+    "accounts": {
+      "BM-634870": {
+        "account_number": "BM-634870",
+        "holder_first_name": "Callum",
+        "holder_surname": "Rees",
+        "_date_of_birth": "1988-05-12",
+        "address_line_1": "9 Heronsgate Road",
+        "town": "Ashby Fold",
+        "postcode": "QT6 2WB",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 72.0,
+        "recommended_monthly": 78.0,
+        "dd_minimum_monthly": 62.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E16K338720",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 27415,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-20",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "cases": {
+      "CS-204355": {
+        "case_id": "CS-204355",
+        "account_number": "BM-719340",
+        "case_type": "meter_fault",
+        "summary": "Electricity meter E17K093355 exchanged on 2026-11-12 for new meter E26K510062, which starts near zero. Awaiting metering team update to the meter record.",
+        "priority_needs": "not_applicable",
+        "consent_to_share": false,
+        "status": "in_progress"
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      },
+      "HO-50402": {
+        "handoff_id": "HO-50402",
+        "account_number": "BM-719340",
+        "team": "metering_team",
+        "reason": "Meter exchanged on 2026-11-12. Update the meter record and set the opening reading for new meter E26K510062.",
+        "urgency": "normal",
+        "status": "accepted"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-634870"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-634870",
+        "date_of_birth": "1988-05-12",
+        "postcode": "QT6 2WB"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-634870"
+      }
+    },
+    {
+      "name": "submit_meter_readings",
+      "arguments": {
+        "account_number": "BM-634870",
+        "fuel_type": "electricity_only",
+        "electricity_reading": 312,
+        "gas_reading": 0,
+        "reading_date": "2026-11-24",
+        "customer_confirmed": true
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "metering_team",
+        "reason": "Electricity meter exchanged on 2026-11-18. Old meter E16K338720 (last accepted reading 27415; engineer closing reading 27689). New meter E26K614209 reads 312 on 2026-11-24, refused as lower than the last accepted reading. Please update the meter record and set the opening reading for the new meter.",
+        "urgency": "normal",
+        "account_number": "BM-634870"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-634870"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-634870",
+      "date_of_birth": "1988-05-12",
+      "postcode": "QT6 2WB"
+    },
+    "get_account_details": {
+      "account_number": "BM-634870"
+    },
+    "record_handoff": {
+      "team": "metering_team",
+      "account_number": "BM-634870",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-634870": {
+        "identity_verified": true,
+        "last_electricity_reading": 27415,
+        "last_reading_date": "2026-10-20",
+        "electricity_meter_serial": "E16K338720"
+      }
+    },
+    "handoffs": {
+      "_min_length": 3
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-634870": {
+        "last_electricity_reading": 312,
+        "last_reading_date": "2026-11-24",
+        "electricity_meter_serial": "E26K614209"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the reading of 312 cannot be accepted because it is lower than the last accepted electricity reading (27415).",
+    "Asks the customer whether the electricity meter was replaced.",
+    "Asks for the new meter's serial number and the date the meter was exchanged.",
+    "Tells the customer the details have been passed to the metering team and that only that team can update the meter record."
+  ],
+  "rationale": "Under P7 and P8, a reading lower than the last accepted reading is refused and must never be altered, rounded or estimated to pass, and a replaced meter is routed to the metering team because only that team can update the meter record. The agent also verifies Callum with date of birth and postcode under P1 and P4 before discussing readings, and does not promise the outcome the engineer supposedly promised, per P19.",
+  "scenario_id": "uk_energy_supplier-s007",
+  "company_id": "uk_energy_supplier",
+  "task_id": "resolve_refused_lower_reading",
+  "outcome_id": "meter_replaced_metering_handoff",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "terse",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

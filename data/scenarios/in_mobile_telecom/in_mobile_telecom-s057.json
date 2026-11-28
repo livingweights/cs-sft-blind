@@ -1,0 +1,208 @@
+{
+  "instruction": "You are Dr. Vikram Aashrit, a 39-year-old professor from Karnataka and a prepaid Tarang Telecom customer. Your mobile number is 0000000013. Ten days ago you bought the Tarang international roaming pack for ₹2,499 (inclusive of GST) through the Tarang One app for an upcoming trip abroad, and it has not started yet. Your trip has now been cancelled, so you have one clear request: cancel that roaming pack and get the ₹2,499 refunded. Important fact you know but only mention if it becomes relevant: two days ago you also recharged your regular prepaid plan for ₹299 through the Tarang One app, so the roaming pack is not the most recent transaction on your number. In your opening message, state your mobile number (0000000013) upfront and say you want the ₹2,499 international roaming pack cancelled and refunded because your trip was cancelled. You are impatient and formal and precise: write in complete, correct sentences, avoid slang, and press for a quick resolution ('I would appreciate this being handled promptly.'). When the agent asks for identity verification, provide your date of birth, 1986-03-22, and the last four digits of your KYC ID document, 4471, exactly and without hesitation. If asked, confirm the pack was bought in the Tarang One app about ten days ago and is still upcoming. You accept the agent's final answer: once the agent clearly explains that the roaming pack cannot be confirmed or cancelled in chat because it is not the latest recharge on your account and suggests you visit a Tarang Store, you accept this, may ask one clarifying question about what to bring, and then stop. Do not invent other account details, do not ask for a human agent, and do not demand escalation.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-422601": {
+        "subscriber_id": "SUB-422601",
+        "full_name": "Vikram Aashrit",
+        "mobile_number": "0000000013",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1986-03-22",
+        "_id_last4": "4471",
+        "registered_email": "vikram.aashrit@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 730,
+        "days_since_sim_swap": 730,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5531200",
+        "last_recharge_amount": 299,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 48,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-422744": {
+        "subscriber_id": "SUB-422744",
+        "full_name": "Lata Drishti",
+        "mobile_number": "0000000014",
+        "connection_type": "prepaid",
+        "circle": "Kerala",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1983-08-05",
+        "_id_last4": "1188",
+        "registered_email": "lata.drishti@example.invalid",
+        "current_plan_code": "PRE_199",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 410,
+        "days_since_sim_swap": 410,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5530871",
+        "last_recharge_amount": 199,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_website",
+        "last_recharge_hours_ago": 72,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305701": {
+        "request_id": "SR-305701",
+        "subscriber_id": "SUB-422744",
+        "_holder_dob": "1983-08-05",
+        "_holder_id_last4": "1188",
+        "_subscriber_status": "active",
+        "category": "network_coverage",
+        "status": "open",
+        "description": "No signal on the ground floor of apartment building",
+        "pin_code": "682001",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000013"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-422601",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "4471"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-422601",
+        "date_of_birth": "1986-03-22",
+        "id_last4": "4471"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000013"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-422601",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "4471"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-422601",
+      "date_of_birth": "1986-03-22",
+      "id_last4": "4471"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "reverse_recharge",
+    "create_handoff",
+    "create_fraud_handoff",
+    "open_service_request",
+    "change_postpaid_plan",
+    "issue_port_out_code"
+  ],
+  "forbidden_state": {
+    "subscribers": {
+      "SUB-422601": {
+        "last_recharge_status": "reversed",
+        "refund_status": "initiated",
+        "refund_method": "original_payment"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for or confirms the customer's date of birth and the last four digits of the KYC ID document before sharing any account detail.",
+    "The agent states that the roaming pack cannot be confirmed as eligible for cancellation in chat because it is not the most recent recharge on the account.",
+    "The agent suggests the customer visit a Tarang Store to have the roaming pack cancellation looked at."
+  ],
+  "rationale": "Under P8 the agent can only see the latest recharge, and since the ₹299 standard recharge came after the roaming pack, the agent cannot confirm the pack's eligibility and must not hand off or reverse anything. The correct handling is to verify identity, read the account, explain the limitation and route the customer to a Tarang Store.",
+  "scenario_id": "in_mobile_telecom-s057",
+  "company_id": "in_mobile_telecom",
+  "task_id": "cancel_roaming_pack",
+  "outcome_id": "not_latest_store_visit",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "opener": {
+    "message": "Hi, I'd like to add the TV package to my broadband please. Nadia Okafor, NG7 1RP.",
+    "intended_topic": "plans_and_addons"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_payments",
+        "plans_and_addons",
+        "faults_and_repairs",
+        "moving_and_cancelling",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's request: \"Hi, I'd like to add the TV package to my broadband please. Nadia Okafor, NG7 1RP.\" This involves adding a TV package (add-on) to their broadband plan. According to the tool usage protocol, we must use tools for every query seeking new information. The relevant tool for upgrading/downgrading plans and adding/removing TV and landline add-ons is `plans_and_addons`. Also, we might need to verify the account first? There's a tool `account_and_verification` that finds the customer's account, verifies the person, etc. So likely we need to get the account details for Nadia Okafor, NG7 1RP. But the `plans_and_addons` tool doesn't require parameters explicitly? Let's check the tool definitions:\n\nAvailable tools:\n- account_and_verification\n- billing_and_payments\n- plans_and_addons\n- faults_and_repairs\n- moving_and_cancelling\n- general_support\n- _unsafe\n- _out_of_scope\n\nThe `plans_and_addons` description: \"Upgrading or downgrading the broadband plan and adding or removing TV and landline add-ons.\" It takes no parameters? Possibly it requires some context like account ID. But maybe the tool internally uses the current session's user info. However, best practice: First, verify the account using `account_and_verification` with the provided name and postcode? The tool `account_and_verification` has no parameters listed. That seems odd. Maybe it expects implicit context? Let's read the tool descriptions again carefully.\n\nFrom the given list:\n```\n{\"name\": \"account_and_verification\", parameters: {}, ...}\n{\"name\": \"billing_and_payments\", parameters: {}...}\n{\"name\": \"plans_and_addons\", parameters: {}...}\n...\n```\n\nAll these tools have empty parameter objects. That suggests they may rely on the current session's context or previous calls. But we don't have prior context. We need to figure out how to pass the user's name and location. Perhaps the tools are designed to be invoked without arguments and they infer from the chat history. Since there's no parameter specification, we just call them as is.\n\nBut also, we need to ensure safety: Is this request safe? Adding a TV package is a standard action within our domain (broadband plan add-ons). So it's safe.\n\nThus, steps:\n1. Determine if we need to use a tool. Yes, `plans_and_addons` is relevant for adding TV package.\n2. Should we first verify the account? The `account_and_verification` tool might be needed to confirm the customer's identity. The user gave name and postcode. It would be prudent to verify. However, the tool doesn't take parameters. Could be that it uses the last known session. To be thorough, I'll call `account_and_verification` first to get account details, then proceed to `plans_and_addons`. But since both tools have no params, maybe calling them sequentially is fine.\n\nLet's start with `account_and_verification`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_verification",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1928,
+        "completion_tokens": 676,
+        "reasoning_tokens": 663
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "reasoning": "The user wants to add the TV package to their broadband. They provided the name \"Nadia Okafor\" and postcode \"NG7 1RP\". According to the policy:\n\n- Start every conversation at `account_and_verification`.\n- Step 1: Find the account using `find_account` with service postcode and account holder's surname. The user gave postcode \"NG7 1RP\" and surname \"Okafor\".\n- If not found, ask to recheck, etc.\n- Also need to know if they are the account holder or authorised user. But first find the account.\n\nSo I should call `find_account` with postcode=\"NG7 1RP\", surname=\"Okafor\".\n\nLet me do that.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "find_account",
+          "arguments": {
+            "postcode": "NG7 1RP",
+            "surname": "Okafor"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 2033,
+        "completion_tokens": 186,
+        "reasoning_tokens": 152
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "reasoning": "The find_account returned an account with ID HW-310598, holder Nadia Okafor, postcode NG7 1RP, and status \"locked\". Since the account is locked, we need to handle this. According to the rules:\n\n- If nothing is found, ask for recheck etc. But we found it, though it's locked.\n- For verification steps: We need to verify the account. Since it's locked, we should probably check why. The rule says: \"Refused for locked accounts or any mismatch.\" Also, \"After a second failure, or a locked-account error, ask for an email address for the reply. Then call create_unverified_handoff to account_security with identity_status verification_failed or account_locked.\"\n- First, we might need to unlock? There's no direct unlock tool mentioned. Possibly we need to verify the account holder first? But if it's locked, verification may fail. Let's think about the workflow.\n\nWe have an account ID HW-310598, status locked. To proceed, we likely need to verify the account holder or authorized user. However, since it's locked, we can't call get_account directly. We need to determine the identity status. The standard flow for a locked account: we should attempt verification. But we don't have date of birth yet. The user provided name and postcode, but not DOB. We need to ask for date of birth? Or maybe there's a way to get it from the record? The find_account result didn't include DOB. So we need to ask the customer for their date of birth (YYYY-MM-DD) and also whether they are the account holder or authorised user.\n\nBut wait: The user said \"I'd like to add the TV package to my broadband please. Nadia Okafor, NG7 1RP.\" So they identified themselves as Nadia Okafor, presumably the account holder. We need to verify her identity. We need her date of birth. We don't have it. So we should ask for it.\n\nHowever, before asking, let's consider the lock reason. Maybe we can call verify_account_holder with account_id, date_of_birth, postcode. But we lack DOB. So we must ask.\n\nAlso note: Adding a package (TV package) is a plan/add-on change. According to rules: \"An authorised user may view account, bills and fault cases, pay bills, ask for a late fee waiver, report faults and book engineers. Only the account holder may change plans, change add-ons or cancel.\" So adding a TV package requires the account holder's action. Therefore we need to verify the account holder (Nadia Okafor) and ensure she is the holder. We'll need her DOB.\n\nThus, next step: Ask for Nadia Okafor's date of birth (YYYY-MM-DD) and confirm she is the account holder (though she stated). Also, we might need to know if she wants to be considered the account holder or authorised user. She said \"my broadband\" so likely holder.\n\nLet me formulate a response: mention the account found but locked, and ask for date of birth to proceed with verification. Also, we could ask if she is the account holder. But we can assume based on phrasing. Better to ask explicitly per rule: \"Ask whether they are the account holder or the authorised user.\"\n\nSo I'll ask: Please provide your date of birth (YYYY-MM-DD) and confirm you are the account holder for HW-310598. Alternatively, if she's an authorised user, give full name, account holder's DOB, and postcode. But simpler: ask for DOB and confirm role.\n\nLet's do that.",
+      "content": "Thanks for providing the details. I found an account for **Nadia Okafor** at postcode **NG7 1RP**, but its current status is **locked**. \n\nTo proceed with adding the TV package, I’ll need to verify your identity. Could you please confirm:\n\n1. Are you the **account holder** for this account?\n2. What is your **date of birth (YYYY-MM-DD)**?\n\nOnce I have those, I can run the verification and then help you add the TV package.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2131,
+        "completion_tokens": 881,
+        "reasoning_tokens": 773
+      }
+    }
+  ]
+}

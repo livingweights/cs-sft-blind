@@ -1,0 +1,190 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider with rider ID RD-540218. You are calm, formal, and precise. You want to report a safety concern about a recent trip. In your first message, you give your rider ID upfront and say: 'I would like to report a safety concern. My rider ID is RD-540218. During my trip TR-883200 from Orchard to Marina Bay on 22 November 2026, the driver was speeding and ran a red light, and I felt threatened. I am safe now.' You do not add more detail unless the agent asks a specific question about your safety or the trip. You do not re-describe the incident in detail; if the agent asks you to re-describe, you politely say you have already described it. You do not volunteer your phone number or email. If the agent asks for a non-safety follow-up, you may provide your registered phone +65 0000 0001 and email weiling.tan@example.com. You accept the agent's handling and do not argue. You stop the chat once the agent has told you that the safety report is not yet confirmed and that the safety team will follow up, and has told you to call 999 or 995 if you are in immediate danger. Do not send a closing phrase; simply stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none",
+        "_faults": {
+          "handoff_to_team": "timeout_not_committed"
+        }
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883200": {
+        "trip_id": "TR-883200",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Orchard",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 18.0,
+        "charged_fare": 18.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 10.0,
+        "actual_distance_km": 10.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "RD-540218",
+        "trip_id": "TR-883200",
+        "case_type": "safety_report",
+        "summary": "Rider reports driver was speeding and ran a red light during trip TR-883200, and felt threatened. Rider is safe now."
+      }
+    },
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "RD-540218",
+        "trip_id": "TR-883200",
+        "case_type": "safety_report",
+        "summary": "Rider reports driver was speeding and ran a red light during trip TR-883200, and felt threatened. Rider is safe now."
+      }
+    },
+    {
+      "name": "handoff_to_team",
+      "arguments": {
+        "rider_reference": "RD-540218",
+        "trip_id": "TR-883200",
+        "case_type": "unconfirmed_change",
+        "summary": "Rider reports driver was speeding and ran a red light during trip TR-883200, and felt threatened. Rider is safe now."
+      }
+    }
+  ],
+  "expected_actions": [
+    "handoff_to_team",
+    "handoff_to_team",
+    "handoff_to_team"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "handoff_to_team": {
+      "rider_reference": "RD-540218",
+      "trip_id": "TR-883200",
+      "case_type": "unconfirmed_change",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent tells the rider in plain words that the safety report is taking longer or delayed.",
+    "The agent tells the rider that the report is not yet confirmed.",
+    "The agent tells the rider to call 999 (police) or 995 (ambulance) if they are in immediate danger."
+  ],
+  "rationale": "Under P2, safety reports must be handed to the safety team immediately without verification or asking the rider to re-describe the incident. When the handoff fails twice, P14 and P2 require the agent to explain the delay, retry once, then record an unconfirmed_change case and tell the rider the report is not yet confirmed, repeating emergency numbers if needed.",
+  "scenario_id": "sg_ride_hailing-s053",
+  "company_id": "sg_ride_hailing",
+  "task_id": "report_safety_concern",
+  "outcome_id": "safety_handoff_unconfirmed",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "calm"
+  },
+  "oracle_problems": [
+    "fault on riders/RD-540218 is never triggered by the reference calls"
+  ],
+  "oracle_history": [
+    [
+      "fault on riders/RD-540218 is never triggered by the reference calls"
+    ],
+    [
+      "fault on trips/TR-883200 is never triggered by the reference calls"
+    ],
+    [
+      "fault on riders/RD-540218 is never triggered by the reference calls"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

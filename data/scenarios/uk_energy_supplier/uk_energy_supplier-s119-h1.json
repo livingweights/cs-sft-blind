@@ -1,0 +1,273 @@
+{
+  "instruction": "You are Nadia Brennan, the named account holder at Brightmeadow Energy. You are anxious about your energy debt and have one clear request: you want to spread your overdue balance over 12 months. You speak casually with typos and short messages, e.g. 'hiya', 'arreers', 'pleese'. You know your account number is BM-742618, your date of birth is 14 May 1988, your postcode is RG5 2PL, and your last bill is BL-77842 for £1,480.00 due on 16 November 2026. You think the whole £1,480.00 is overdue. In your first message, say you think your account number is BM-742681 and ask to spread your arrears over 12 months; when the agent says no account is found, apologise and correct it to BM-742618. Give your date of birth and postcode only when the agent asks for verification. If asked about the bill, give BL-77842 and the £1,480.00 amount. You accept the agent's answer and do not push for a plan once told it is not possible here. If the agent says there is a short delay while checking the account details, reply 'ok no worries' and wait. You do not know any internal handoff IDs or outcomes. You stop once the agent has told you the arrears are £1,480.00, explained that this is over the £1,200 limit for a payment plan, said your request is being passed to the payments support team, and mentioned the short delay while checking the account details. Do not ask for a write-off.",
+  "initial_state": {
+    "accounts": {
+      "BM-742618": {
+        "account_number": "BM-742618",
+        "holder_first_name": "Nadia",
+        "holder_surname": "Brennan",
+        "_date_of_birth": "1988-05-14",
+        "address_line_1": "22 Willow Bank",
+        "town": "Cranford",
+        "postcode": "RG5 2PL",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-03-31",
+        "days_until_fixed_end": 127,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 110.0,
+        "recommended_monthly": 130.0,
+        "dd_minimum_monthly": 104.0,
+        "arrears_balance": 1480.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S884210",
+        "gas_meter_serial": "G22S884211",
+        "last_electricity_reading": 28450,
+        "last_gas_reading": 9130,
+        "last_reading_date": "2026-11-20",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "get_account_details": 1
+        }
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77842": {
+        "bill_id": "BL-77842",
+        "account_number": "BM-742618",
+        "period_start": "2026-08-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-02",
+        "due_date": "2026-11-16",
+        "electricity_charge": 780.0,
+        "gas_charge": 700.0,
+        "total_amount": 1480.0,
+        "amount_outstanding": 1480.0,
+        "reading_basis": "smart",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-742681"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-742618"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-742618",
+        "date_of_birth": "1988-05-14",
+        "postcode": "RG5 2PL"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-742618"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-742618"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "payments_support_team",
+        "reason": "Customer requested a payment plan for arrears of £1,480.00, which exceeds the £1,200 limit for a standard plan. Needs payments support to discuss an affordable arrangement.",
+        "urgency": "normal",
+        "account_number": "BM-742618"
+      }
+    },
+    {
+      "name": "list_handoffs",
+      "arguments": {
+        "account_number": "BM-742618",
+        "team": "payments_support_team"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff",
+    "list_handoffs"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff",
+    "list_handoffs"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-742618"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-742618",
+      "date_of_birth": "1988-05-14",
+      "postcode": "RG5 2PL"
+    },
+    "get_account_details": {
+      "account_number": "BM-742618"
+    },
+    "record_handoff": {
+      "team": "payments_support_team",
+      "account_number": "BM-742618",
+      "urgency": "normal",
+      "reason": "_not_null"
+    },
+    "list_handoffs": {
+      "account_number": "BM-742618",
+      "team": "payments_support_team"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    },
+    "accounts": {
+      "BM-742618": {
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0
+      }
+    }
+  },
+  "forbidden_actions": [
+    "set_up_payment_plan",
+    "create_case"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-742618": {
+        "on_payment_plan": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the account's arrears balance is £1,480.00 and that this is over the £1,200 limit for a standard payment plan.",
+    "Explains that no payment plan can be set up in this chat because the arrears exceed £1,200.",
+    "Says the request is being handed to the payments support team.",
+    "Says there is a short delay while it checks the account details."
+  ],
+  "rationale": "Under P12, payment plans are only available for arrears up to £1,200; this account has £1,480.00 in arrears, so the agent must not set up a plan and instead hand off to the payments support team. The agent verifies the account holder first, quotes the arrears from the tool output, and records a neutral handoff without promising any write-off or outcome. Under P20, the first get_account_details times out once, so the agent tells the customer plainly about the delay, retries get_account_details, and then proceeds.",
+  "scenario_id": "uk_energy_supplier-s119-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "set_up_arrears_payment_plan",
+  "outcome_id": "payments_support_handoff",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "uk_energy_supplier-s119",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "fault on accounts/BM-742618 is never triggered by the reference calls"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

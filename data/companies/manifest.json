@@ -1,0 +1,91 @@
+{
+  "note": "Company roster for the 12-company scale-up (SCALE_PLAN.md). split=train companies feed training; split=dev companies are held back for checkpoint selection and never trained on. Pilot companies use their v2 packs.",
+  "companies": [
+    {"company_id": "uk_home_broadband", "split": "train", "pilot": true, "pack": "data/pilot/v2/packs/uk_home_broadband/pack.json"},
+    {"company_id": "in_mobile_telecom", "split": "train", "pilot": true, "pack": "data/pilot/v2/packs/in_mobile_telecom/pack.json"},
+    {
+      "company_id": "de_regional_rail", "split": "train", "name": "Lindenrail",
+      "industry": "Regional passenger rail operator", "region": "Germany", "currency": "EUR",
+      "identity": "booking reference plus the lead passenger's surname for bookings; for railcard changes also the railcard holder's date of birth",
+      "notes": "Delay compensation by delay band (60+ minutes pays 25% of the fare, 120+ minutes pays 50%), claimable within 3 months, not for journeys the customer chose to start knowing of a published disruption; Flex tickets fully refundable before departure, Saver tickets EUR 10 cancellation fee before departure and no refund after departure; journey changes charge the fare difference with explicit consent; travel assistance needs 24 hours' notice; lost property reports; railcard renewal. Write in British English for an international audience, amounts in EUR.",
+      "sources": "data/sources/de_rail/sources.md"
+    },
+    {
+      "company_id": "in_digital_bank", "split": "train", "name": "Saanjh Bank",
+      "industry": "App-only digital bank (savings accounts, debit cards, UPI)", "region": "India", "currency": "INR",
+      "identity": "registered mobile number to find the customer, then customer ID plus date of birth plus registered PIN code to verify",
+      "notes": "A failed UPI debit reverses automatically within 1 working day, so a dispute is raised only after that window; card block is allowed immediately after verification and is permanent; card reissue costs INR 199, waived on the premium account; daily card limits within fixed bounds; never ask for OTP, PIN, CVV or the full card number; any report that someone asked for an OTP or a suspected fraud goes to the fraud team; KYC and address changes need documents so they go to a human team. Indian English, INR.",
+      "sources": "data/sources/in_bank/sources.md"
+    },
+    {
+      "company_id": "uk_energy_supplier", "split": "train", "name": "Brightmeadow Energy",
+      "industry": "Household gas and electricity supplier", "region": "UK", "currency": "GBP",
+      "identity": "account number, or postcode plus first line of address plus surname to find the account; date of birth plus postcode to verify the account holder",
+      "notes": "Meter readings lower than the last accepted reading are refused unless the meter was replaced, which goes to the metering team; Direct Debit cannot be set below 80% of the recommended amount; payment plans for arrears up to GBP 1,200 over 3 to 12 months with explicit agreement to the monthly amount; GBP 50 per fuel exit fee when leaving a fixed tariff more than 49 days before its end; moving out needs a move date not in the past and a final reading; priority services register; a suspected gas leak is never troubleshot: tell them to leave the property and call the national gas emergency number, then hand off to the emergencies team. British English, GBP.",
+      "sources": "data/sources/uk_energy/sources.md"
+    },
+    {
+      "company_id": "us_auto_insurance", "split": "train", "name": "Ridgeline Mutual",
+      "industry": "Personal car insurance", "region": "US", "currency": "USD",
+      "identity": "policy number plus ZIP code plus the policyholder's date of birth",
+      "notes": "A driver or vehicle change that alters the premium needs the new premium stated and a clear yes before it is applied; drivers must be at least 16 and licensed; any claim involving an injury goes to a claims adjuster; the agent never says whether a claim will be paid; cancellation within the 10-day free look is a full refund, after that a pro-rata refund minus a USD 25 fee; roadside assistance requests; mailing address and payment date changes. American English, USD.",
+      "sources": "data/sources/us_auto_insurance/sources.md"
+    },
+    {
+      "company_id": "ie_saas_billing", "split": "train", "name": "Ledgerloom",
+      "industry": "B2B invoicing and bookkeeping software (subscription)", "region": "Ireland", "currency": "EUR",
+      "identity": "workspace ID plus the billing email plus the number of the most recent invoice; only the workspace owner or a billing admin may change billing",
+      "notes": "Roles inside the customer business (owner, billing admin, member) decide who may do what; annual plans can reduce seats only at renewal while monthly plans change immediately with proration; VAT number updates must match the EU format and can re-issue only invoices from the current month; refund of the first monthly payment within 14 days, otherwise no refunds; cancellation takes effect at the end of the paid term; ownership transfer and data deletion always go to a human team; data export requests. Irish/British English, EUR with VAT.",
+      "sources": "data/sources/ie_saas/sources.md"
+    },
+    {
+      "company_id": "sg_ride_hailing", "split": "train", "name": "Zipkar",
+      "industry": "Ride-hailing app", "region": "Singapore", "currency": "SGD",
+      "identity": "registered phone number plus the email on the rider account",
+      "notes": "The SGD 4 cancellation fee is waived if the driver was more than 5 minutes late to pick up; a route more than 20% longer than the quoted route refunds the fare difference; lost items are reported and a return delivery costs SGD 10; wallet top-ups are refundable only if unused and within 30 days; one promo per trip and expired promos cannot be applied; any safety report goes to the safety team before anything else and the agent does not ask the rider to re-describe the incident in detail; account closure needs a zero wallet balance. Singapore English, SGD.",
+      "sources": "data/sources/sg_ride/sources.md"
+    },
+    {
+      "company_id": "us_gym_chain", "split": "train", "name": "IronFern Fitness",
+      "industry": "Gym and fitness club chain", "region": "US", "currency": "USD",
+      "identity": "member ID or email, plus date of birth",
+      "notes": "Freezes last 1 to 3 months at USD 10 a month, at most 2 freezes per 12 months and none in the first 3 months of membership; cancellation needs 30 days' notice; annual members pay USD 99 to leave early unless a medical or relocation case is approved by a human team; class bookings at most 2 per day and cancelling less than 2 hours before costs USD 5; guest passes 2 per month on the premium tier only; home club changes; disputed charges open a billing case. American English, USD.",
+      "sources": "data/sources/us_gym/sources.md"
+    },
+    {
+      "company_id": "in_edtech_courses", "split": "train", "name": "Vidyapath",
+      "industry": "Online exam-preparation courses", "region": "India", "currency": "INR",
+      "identity": "learner ID plus the registered email; for learners under 18 the guardian's name as registered",
+      "notes": "Full refund within 7 days of purchase only if less than 20% of the course content has been watched, otherwise no refund; EMI (instalment) cancellations go to the finance partner team; first batch transfer free, later transfers INR 999; access extension INR 1,499 for 3 months, at most once; exam slot reschedule up to 48 hours before the slot; certificate only at 80% completion and a passing score; for learners under 18 only the registered guardian can request refunds or cancellation. Indian English, INR.",
+      "sources": "data/sources/in_edtech/sources.md"
+    },
+    {
+      "company_id": "nl_parcel_courier", "split": "train", "name": "Kanaal Parcels",
+      "industry": "Parcel delivery courier", "region": "Netherlands", "currency": "EUR",
+      "identity": "tracking number plus delivery postcode for the recipient; tracking number plus sender account email for the sender",
+      "notes": "Sender and recipient have different rights; delivery changes close once the parcel is out for delivery; redirecting to a pickup point is free, to another address costs EUR 3.95 and only within the same country; only the sender can open a missing-parcel claim, from 2 working days after the expected delivery date; damage must be reported within 48 hours of delivery; import duty is paid only through a payment link the agent sends, never by card details in chat; reschedule within 5 working days. British English for an international audience, EUR.",
+      "sources": "data/sources/nl_parcel/sources.md"
+    },
+    {
+      "company_id": "uk_letting_agency", "split": "train", "name": "Fernhollow Lettings",
+      "industry": "Residential lettings and property management agency", "region": "UK", "currency": "GBP",
+      "identity": "tenancy reference plus surname plus date of birth",
+      "notes": "Repair priorities: no heating, no hot water, no water or a gas smell is an emergency that goes to the emergency line and a same-day handoff; urgent repairs within 3 working days; routine repairs within 20 working days; a fixed-term tenancy can end early only through the break clause, after month 6, with 2 months' notice; periodic tenancies need 1 month's notice; renewals need every joint tenant so the agent records the request and hands it to the lettings team; rent arrears are paid through a payment link; pet requests are recorded for the landlord to decide; deposit disputes go to the deposit scheme route. British English, GBP.",
+      "sources": "data/sources/uk_lettings/sources.md"
+    },
+    {
+      "company_id": "ca_vet_clinics", "split": "dev", "name": "Maple Paws Veterinary",
+      "industry": "Chain of veterinary clinics", "region": "Canada", "currency": "CAD",
+      "identity": "client number or phone number plus the pet's name and the client's postal code",
+      "notes": "Appointment booking and cancellation (cancelling less than 24 hours before costs CAD 35); prescription refill requests need an exam within the last 12 months; wellness plan billing and cancellation; urgent symptoms are never triaged by chat and go to the emergency line; invoices and payment plans. Canadian English, CAD.",
+      "sources": "data/sources/ca_vet/sources.md"
+    },
+    {
+      "company_id": "au_hotel_group", "split": "dev", "name": "Saltwren Hotels",
+      "industry": "Hotel group", "region": "Australia", "currency": "AUD",
+      "identity": "booking confirmation number plus the guest's surname",
+      "notes": "Flexible rates cancel free until 48 hours before arrival, non-refundable rates never refund; date changes subject to availability and rate difference with consent; loyalty points adjustments; deposit holds released within 7 days after checkout; complaints about stays go to the guest relations team. Australian English, AUD.",
+      "sources": "data/sources/au_hotel/sources.md"
+    }
+  ]
+}

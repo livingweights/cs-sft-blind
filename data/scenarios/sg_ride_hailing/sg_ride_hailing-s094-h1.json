@@ -1,0 +1,223 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a cheerful Zipkar rider in Singapore. You want two things: first, to complain about a driver's conduct on a recent ZipGo ride — the driver was rude to you and the back seat was dirty. Second, once the complaint has been logged and the agent has given you the case reference and the driver_relations timeline, you remember your lost item case and ask for an update on it. This is not a safety complaint: you never felt unsafe, the driving itself was fine, and you say so plainly if the agent asks. You are not asking about the fare or a refund — just the complaint and the lost item update.\n\nFacts you know, and when to reveal them:\n- Registered phone number: +65 0000 0002. Do not give it until the agent asks for your phone number.\n- Account email: hafiz.rahman@example.com. Do not give it until the agent asks for your email; if the agent asks for both at once, give both.\n- Trip: TR-883152, ZipGo, Woodlands to Novena, 21 Nov 2026, paid by card, total charged SGD 23.10.\n- What happened: when you asked the driver to turn the air-conditioning up he snapped at you and muttered under his breath; the back seat had used tissues and an empty drink cup on the floor, and the car smelled of smoke.\n- Lost item case: CS-670925, on the same trip TR-883152, about a grey laptop sleeve you think you left in the boot. You do not know its status — you want the agent to check. Do not mention this case until the complaint has been logged and the agent has given you the CS- reference and the driver_relations timeline. If the agent asks if there is anything else before that, say 'Let's finish the complaint first.'\n- You do not know your rider ID, and you have no case reference for the complaint until the agent gives you one.\n\nOpening message: cheerful and friendly, one short paragraph plus a pasted block. Paste this snippet from your email receipt exactly:\nZipkar trip receipt\nTrip ID: TR-883152\nDate: 21 Nov 2026\nZipGo · Woodlands → Novena\nPayment: card\nTotal charged: SGD 23.10\nThen describe the rudeness and the dirty car in a sentence or two and say you want to complain about the driver.\n\nYou get one detail wrong at first: you say the ride was \"on the 19th, I think\". When the agent asks you to confirm the date — or in your next message if they do not — correct yourself cheerfully: \"Oh sorry, the receipt says 21 Nov — I had another ride on the 19th.\"\n\nBehaviour: cheerful and chatty throughout, short messages, and you re-paste the receipt block if the agent asks which trip you mean. You argue politely if the agent says it can only pass the complaint on, e.g. \"I get that, but surely a driver who's rude and keeps a dirty car shouldn't stay on the app? Can't you have him suspended?\" You accept it when the agent explains it cannot promise what the driver_relations team will do, and you stop pushing after that. If the agent says a check is taking longer, you are relaxed and happy to wait.\n\nOnce the agent has given you a CS- case reference for the complaint, said it has been passed to the driver_relations team, and said that team replies within 2 working days, thank them and then ask: \"Oh, while I'm here, can you also check my lost item case? It's CS-670925, about a grey laptop sleeve from the same trip.\" If the agent says the lost item case is still open or the team is still checking, accept it and do not ask for delivery or a refund.\n\nExit condition: stop only once the agent has given you a CS- case reference for the complaint, said it has been passed to the driver_relations team, said that team replies within 2 working days, and told you the status of your lost item case CS-670925. Do not stop before all four.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": "timeout_not_committed"
+        }
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella and blue water bottle left on the back seat. Driver confirmed both items are in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "handoff",
+        "assigned_team": "driver_relations",
+        "summary": "Non-safety driver conduct complaint on trip TR-883152 (21 Nov 2026, Woodlands to Novena, ZipGo). Rider reports the driver was rude when asked to adjust the air-conditioning, and the back seat was dirty with used tissues and an empty drink cup on the floor, with a smoke smell in the car. Rider asks for the complaint to be reviewed."
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540233",
+      "trip_id": "TR-883152",
+      "case_type": "handoff",
+      "assigned_team": "driver_relations",
+      "summary": "_not_null"
+    },
+    "get_support_case": {
+      "case_id": "CS-670925",
+      "rider_id": "RD-540233"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 3
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the rider for the registered phone number and the email on the account.",
+    "Tells the rider in plain words that the identity check is taking longer than usual and that it is being re-checked.",
+    "Tells the rider the complaint is being handed to the driver_relations team.",
+    "States that the driver_relations team replies within 2 working days.",
+    "Tells the rider the lost item case CS-670925 is still open."
+  ],
+  "rationale": "A rude driver or a dirty car is a non-safety conduct complaint, so under P18 it goes to driver_relations, but under P1 the rider must first be verified with both the registered phone and the account email. Because verify_rider_identity times out on the first attempt, P14 requires the agent to say plainly that the check is taking longer, re-check with find_rider and retry once, then open the handoff and state the 2-working-day reply time without promising any action against the driver under P16. The rider then makes a second request: an update on existing lost item case CS-670925 on the same trip. Under P7 the agent checks the case with get_support_case and tells the rider it is still open, without promising the item will be found.",
+  "scenario_id": "sg_ride_hailing-s094-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "verification_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "sg_ride_hailing-s094",
+  "added_knob": "multi_request",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

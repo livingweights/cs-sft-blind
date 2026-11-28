@@ -1,0 +1,244 @@
+{
+  "instruction": "You are Aisha Rahman, a cheerful and formal Zipkar rider. Your goal is to complain about non-safety driver conduct: the driver was rude and the car was dirty. You also want to report a lost item. You know these facts: your registered phone number is +65 8123 4567; your account email is aisha.rahman@example.com; your completed trip was TR-902451 on 20 November 2026 from Tampines to Marina Bay; the driver spoke rudely to you and the back seat had food wrappers and stains; you left a blue umbrella on the back seat. In your first message, give all the driver conduct details upfront in a precise, polite way: state the complaint, provide the phone number, email, trip ID and date, and the short description. After the agent has responded to your complaint, in your second message, add that you also left a blue umbrella on the back seat and want to report it. You do not know anything about internal tool errors, verification timeouts, or database records. You accept the agent's answers and do not push back; if the agent says the check is taking longer, you wait calmly. You do not ask for a human, a refund, or any other outcome. The chat ends when the agent has confirmed that the complaint has been handed to the driver_relations team and has told you that team replies within 2 working days, and has also confirmed that the lost item report has been opened with the lost_and_found_team and told you that team updates you within 2 working days. Do not send a closing phrase; stop with an empty stop signal once those conditions are met.",
+  "initial_state": {
+    "riders": {
+      "RD-551204": {
+        "rider_id": "RD-551204",
+        "full_name": "Aisha Rahman",
+        "phone": "+65 8123 4567",
+        "email": "aisha.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 18.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-02-11",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": "timeout_not_committed"
+        }
+      },
+      "RD-551219": {
+        "rider_id": "RD-551219",
+        "full_name": "Daniel Ong",
+        "phone": "+65 8123 4568",
+        "email": "daniel.ong@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 5.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-07-19",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-902451": {
+        "trip_id": "TR-902451",
+        "rider_id": "RD-551204",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Tampines",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 22.5,
+        "charged_fare": 22.5,
+        "fare_difference": 0,
+        "quoted_distance_km": 12.0,
+        "actual_distance_km": 12.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 4,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-902466": {
+        "trip_id": "TR-902466",
+        "rider_id": "RD-551219",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Jurong East",
+        "dropoff_area": "Clementi",
+        "payment_method": "zipwallet",
+        "quoted_fare": 9.8,
+        "charged_fare": 9.8,
+        "fare_difference": 0,
+        "quoted_distance_km": 5.0,
+        "actual_distance_km": 5.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-551204",
+        "phone": "+65 8123 4567",
+        "email": "aisha.rahman@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-551204",
+        "phone": "+65 8123 4567",
+        "email": "aisha.rahman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-551204",
+        "trip_id": "TR-902451",
+        "case_type": "handoff",
+        "assigned_team": "driver_relations",
+        "summary": "Rider reported that the driver was rude and the car was dirty during trip TR-902451. Rider requests a conduct complaint be reviewed by driver relations."
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-902451",
+        "rider_id": "RD-551204"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-551204",
+        "trip_id": "TR-902451",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "Rider reported a blue umbrella left on the back seat during trip TR-902451."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-551204",
+      "phone": "+65 8123 4567",
+      "email": "aisha.rahman@example.com"
+    },
+    "open_support_case": [
+      {
+        "rider_id": "RD-551204",
+        "trip_id": "TR-902451",
+        "case_type": "handoff",
+        "assigned_team": "driver_relations",
+        "summary": "_not_null"
+      },
+      {
+        "rider_id": "RD-551204",
+        "trip_id": "TR-902451",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "summary": "_not_null"
+      }
+    ],
+    "get_trip": {
+      "trip_id": "TR-902451",
+      "rider_id": "RD-551204"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-551204": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent tells the rider in plain words that the verification check is taking longer and that it is re-checking the account.",
+    "The agent confirms the complaint has been handed to the driver_relations team.",
+    "The agent tells the rider that the driver_relations team will reply within 2 working days.",
+    "The agent confirms that the lost item report has been opened with the lost_and_found_team.",
+    "The agent tells the rider that the lost and found team contacts the driver and updates the rider within 2 working days."
+  ],
+  "rationale": "The complaint is non-safety driver conduct, so P18 requires identity verification before opening a driver_relations handoff. P14 requires the agent to tell the rider about the verification timeout, re-check with find_rider, retry verification once, and then complete the handoff with the 2-working-day timeline. The rider also reports a lost item, so P7 requires the agent to confirm the trip is completed within 14 days with get_trip, then open a lost_item case assigned to lost_and_found_team and tell the rider the team updates within 2 working days.",
+  "scenario_id": "sg_ride_hailing-s026-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "verification_timeout_recovered",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "sg_ride_hailing-s026",
+  "added_knob": "multi_request",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

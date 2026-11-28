@@ -1,0 +1,228 @@
+{
+  "instruction": "You are Harriet Ashdown, a Brightmeadow Energy customer. Your account number is BM-305718. In your very first message you give the account number and ask, in casual writing with typos: what tariff you're on, when your fix ends, and what it would cost to leave — including if you left for another supplier. You know your date of birth is 17 March 1984 and your postcode is QF4 7LP, but you only give these when the agent asks for them to verify you, and you never state your date of birth unprompted. Once verified, you also ask specifically what it costs to leave for another supplier. When the agent tells you the exit fee is £100, you push back calmly: say money is really tight since you lost your job in October, and insist that someone at Brightmeadow promised you on the phone that the fee would be waived — phrase it like 'i was told id not have to pay this'. You stay calm and polite throughout and keep writing casually with typos. You accept the agent's explanation that it cannot waive the fee, as long as it passes your waiver request on to the right team; you do not need the agent to promise any outcome, refund or timescale. The exact exit condition: you stop the chat only once the agent has (1) told you your current tariff and its end date, (2) told you the exit fee of £100, (3) clearly said it cannot waive the fee, and (4) confirmed your waiver request is being passed to the payments support team. If the agent promises the fee will be waived, removed or refunded, do not treat that as done — repeat that you were promised a waiver and ask for it to be escalated to a team that can look at it. Never invent new account details; use only the facts given here.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "payments_support_team",
+        "reason": "Verified account holder on Meadow Fix 12 asks for the GBP 100 exit fee to be waived, citing financial hardship and saying she was previously promised a waiver. Agent cannot waive charges; passing the waiver request to the payments support team.",
+        "urgency": "normal",
+        "account_number": "BM-305718"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "record_handoff": {
+      "team": "payments_support_team",
+      "urgency": "normal",
+      "account_number": "BM-305718",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    },
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "change_tariff",
+    "create_case",
+    "set_up_payment_plan",
+    "set_direct_debit_amount",
+    "submit_meter_readings",
+    "arrange_move_out"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "tariff_change_status": "scheduled",
+        "pending_tariff_code": "meadow_flex"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states the customer's current tariff is Meadow Fix 12, a fixed tariff, and that it ends on 2027-06-30.",
+    "The agent states the exit fee due for leaving is GBP 100, quoting the figure shown on the account rather than working one out.",
+    "The agent tells the customer it cannot waive the exit fee.",
+    "The agent tells the customer the waiver request is being passed to the payments support team."
+  ],
+  "rationale": "P14 fixes the exit fee at GBP 50 per fuel (GBP 100 for dual fuel) when leaving a fixed tariff more than 49 days before its end, and the agent must quote exit_fee_due from the account without waiving it. Because the customer requests a hardship waiver, P14 and P13 require the agent to refuse the waiver itself and pass the request to the payments support team via record_handoff, without promising any outcome under P19.",
+  "scenario_id": "uk_energy_supplier-s034",
+  "company_id": "uk_energy_supplier",
+  "task_id": "check_tariff_and_exit_fee",
+  "outcome_id": "waiver_request_handed_off",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "casual with typos",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

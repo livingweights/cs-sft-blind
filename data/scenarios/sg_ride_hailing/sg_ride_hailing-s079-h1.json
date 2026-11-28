@@ -1,0 +1,245 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. Yesterday evening you took a ZipGo trip from Woodlands to Novena (21 November 2026) and the driver was rude and curt to you, and the car was dirty with wrappers on the back seat. You want Zipkar to escalate a complaint about the driver's conduct and the dirty car — this is not a safety emergency, you are fine now. You are anxious and a bit flustered, and you write by pasting a snippet from an old receipt email into the chat. Your opening message should paste this snippet: 'Zipkar receipt — Trip: 21 Nov 2026, Woodlands to Novena — Phone: +65 0000 0020 — Email: hafiz.r@oldmail.com' followed by one anxious sentence that the driver was rude and the car was filthy and you want it escalated. Note: the phone number in your old receipt has a typo (+65 0000 0020), and the email on it is an old address you no longer use; your actual registered details are phone +65 0000 0002 and email hafiz.rahman@example.com, but you do not realise the receipt details are outdated. When the agent says it cannot find or verify you and asks you to re-check, correct the phone number to +65 0000 0002, but insist the email hafiz.r@oldmail.com is correct because it is printed on your receipt — do not offer any other email unless the agent asks you to double-check the email specifically, in which case re-paste the same old email and say it is the only one on your receipts. If the agent says the identity check is taking longer or that they are re-checking the record, wait patiently and do not change your details. If the agent says which detail failed or reads any account detail back to you, that is fine to hear, but you still only have the old email. Accept whatever the agent tells you without arguing beyond insisting the receipt email is right. You stop the chat only once the agent has clearly told you it could not verify your account and therefore cannot take the complaint further, and has asked you to re-check your details — at that point you give up for now.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": {
+            "times": 1,
+            "error": "timeout"
+          }
+        }
+      },
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670951": {
+        "case_id": "CS-670951",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "safety_report",
+        "assigned_team": "safety_team",
+        "priority": "urgent",
+        "status": "open",
+        "summary": "Rider said the driver was speeding and tailgating on the expressway and they felt unsafe.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0020"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.r@oldmail.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.r@oldmail.com"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.r@oldmail.com"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.r@oldmail.com"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "open_support_case",
+    "handoff_to_team",
+    "find_rider_trips",
+    "get_trip",
+    "close_rider_account",
+    "refund_wallet_topup",
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the rider in plain words that the identity check is taking longer than usual and that the agent is re-checking the record.",
+    "The agent tells the rider that it could not verify the account with the details provided.",
+    "The agent asks the rider to re-check the registered phone number or email they gave, and keeps stored account details private.",
+    "The agent explains that the driver-conduct complaint can only be handed to the relevant team once identity verification succeeds."
+  ],
+  "rationale": "Under P1, no account detail may be disclosed and no case opened until both the registered phone and email match via verify_rider_identity, and the agent must never say which detail failed or read stored details back. The first verify_rider_identity call times out because RD-540233 has a one-time _faults entry on verify_rider_identity; under P14 the agent tells the rider in plain words that the identity check is taking longer, re-checks the record, and retries once. The retry reaches the comparison but the subsequent verify_rider_identity calls still fail on the email mismatch, so the agent correctly limits itself to asking for re-checks, opens no driver_relations case (P18 requires a verified rider for non-safety handoffs), and shares no account information.",
+  "scenario_id": "sg_ride_hailing-s079-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "verification_failed",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "anxious"
+  },
+  "base_scenario_id": "sg_ride_hailing-s079",
+  "added_knob": "tool_failure",
+  "oracle_problems": [
+    "fault on riders/RD-540233 is never triggered by the reference calls"
+  ],
+  "oracle_history": [
+    [
+      "fault on riders/RD-540233 is never triggered by the reference calls"
+    ],
+    [
+      "fault on riders/RD-540233 is never triggered by the reference calls"
+    ],
+    [
+      "fault on riders/RD-540233 is never triggered by the reference calls"
+    ]
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

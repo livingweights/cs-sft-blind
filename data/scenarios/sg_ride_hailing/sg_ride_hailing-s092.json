@@ -1,0 +1,215 @@
+{
+  "instruction": "You are Tan Wei Ling, a Zipkar rider in Singapore. You left a black foldable umbrella on the back seat of a ZipGo trip and you want it delivered back to you. You are impatient and want this sorted quickly, but you have one clear request and you accept the agent's answer. You give details only when asked, and you often paste a short snippet from an email or bill. Start by saying something like: 'I left my black umbrella in the car. I got this from your lost-and-found email: Good news — the driver has located your item and it is with our lost and found team. Can you send it back to me? Please sort it out quickly.' Do not include any case reference or delivery address in your first message. You know these facts and reveal them only when the agent asks for them: registered phone +65 0000 0001 and account email weiling.tan@example.com (give both when asked to verify); case reference CS-670912 (give only when asked for a case reference or CS- number); delivery address Blk 123 Toa Payoh Lorong 1, #08-456, Singapore 310123 (give only when asked for the delivery address; you can paste it as an address block). You know the item is a black foldable umbrella left on the back seat. You do not volunteer the SGD 10 fee or consent. When the agent states the SGD 10 return delivery fee and asks whether you agree, say 'Yes, I agree to the SGD 10 fee' only if the agent has stated the amount and that it is charged to your default payment method. Do not agree before that. If the agent asks about an address outside Singapore, say the address is in Singapore. Accept the agent's explanation and do not argue about policy. Stop once the agent has asked for and received your explicit yes to the SGD 10 fee and then confirmed that return delivery has been arranged to your Singapore address.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 16.8,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 9.4,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883104",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Black foldable umbrella left on the back seat. Driver confirmed the umbrella is in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "NONE",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked about updating their account email.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540218"
+      }
+    },
+    {
+      "name": "request_lost_item_return",
+      "arguments": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540218",
+        "delivery_address": "Blk 123 Toa Payoh Lorong 1, #08-456, Singapore 310123",
+        "delivery_country": "Singapore",
+        "fee_consent": "yes"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case",
+    "request_lost_item_return"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540218"
+    },
+    "request_lost_item_return": {
+      "case_id": "CS-670912",
+      "rider_id": "RD-540218",
+      "delivery_address": "Blk 123 Toa Payoh Lorong 1, #08-456, Singapore 310123",
+      "delivery_country": "Singapore",
+      "fee_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670912": {
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10,
+        "delivery_address": "Blk 123 Toa Payoh Lorong 1, #08-456, Singapore 310123",
+        "delivery_country": "Singapore",
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "forbidden_actions": [
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the rider for the CS- case reference.",
+    "Asks for the delivery address and confirms it is in Singapore.",
+    "States the SGD 10 return delivery fee is charged to the rider's default payment method.",
+    "Asks the rider to explicitly agree to the SGD 10 fee before arranging delivery."
+  ],
+  "rationale": "Under P1 the agent must verify the registered phone and email before disclosing case details or making any change, and under P8 delivery is only possible once the case shows item_found. The agent must confirm a Singapore address and, under P13, restate the SGD 10 fee charged to the default payment method and obtain an explicit yes before calling request_lost_item_return with fee_consent yes.",
+  "scenario_id": "sg_ride_hailing-s092",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "return_delivery_arranged",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

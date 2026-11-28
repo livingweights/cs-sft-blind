@@ -1,0 +1,220 @@
+{
+  "instruction": "You are Desmond Okafor, the named account holder at Brightmeadow Energy for account BM-412093, an electricity-only supply at Flat 3, Weaver House, Hollin Bridge, postcode VX2 9TN. Your date of birth is 1991-11-02. You speak calm, polite, simple non-native English. You have one clear request: you want your electricity meter reading 52680 accepted. In your first message, give the account number BM-412093 and say your meter shows 52680 and you want it accepted. Do not mention your date of birth or postcode until the agent asks for verification; then give 1991-11-02 and VX2 9TN. You know the meter was not replaced. If the agent asks whether the meter was replaced, say no. If the agent says the reading is lower than the last accepted reading and asks you to recheck, say you have rechecked and the meter still shows 52680. If the agent says the last accepted reading is 52710, politely disagree and say you think 52710 is not correct and you want 52680 accepted. You do not know or mention internal case IDs, handoffs, tool errors, policy numbers, or what the database says. You accept being told the reading cannot be accepted, but you keep politely asking for it to be accepted. If the agent offers to open a reading dispute case, you agree. If the agent asks for a yes to resubmit, you say yes because you want the reading accepted, but you do not know the correct process. You stop once the agent has told you the reading 52680 is lower than the last accepted reading 52710 and cannot be accepted, asked whether the meter was replaced and you said no, asked you to recheck and you confirmed 52680, checked for existing cases, opened a reading dispute case, and told you the case can take up to 16 weeks for electricity and supply is unaffected meanwhile.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-719340": {
+        "account_number": "BM-719340",
+        "holder_first_name": "Moira",
+        "holder_surname": "Feltham",
+        "_date_of_birth": "1962-01-30",
+        "address_line_1": "2 Station Cottages",
+        "town": "Bramhurst",
+        "postcode": "VN3 1MZ",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_green_fix_18",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-09-15",
+        "days_until_fixed_end": 295,
+        "exit_fee_due": 50.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 60.0,
+        "recommended_monthly": 68.0,
+        "dd_minimum_monthly": 54.4,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E17K093355",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 61204,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-10-02",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-412093",
+        "case_type": "reading_dispute",
+        "summary": "Customer disputes last accepted electricity reading 52710. Current reading 52680 is lower; meter not replaced and customer confirms after recheck."
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_cases": {
+      "account_number": "BM-412093"
+    },
+    "create_case": {
+      "account_number": "BM-412093",
+      "case_type": "reading_dispute",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "submit_meter_readings",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-412093": {
+        "last_electricity_reading": 52680,
+        "last_reading_date": "2026-11-24"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent tells the customer that the electricity reading 52680 is lower than the last accepted reading 52710 and cannot be accepted.",
+    "The agent asks whether the meter was replaced.",
+    "The agent asks the customer to recheck the meter after the customer says it was not replaced.",
+    "The agent states that a reading dispute case has been opened, that it can take up to 16 weeks for electricity, and that supply is unaffected meanwhile."
+  ],
+  "rationale": "Under P7, a reading lower than the last accepted reading is refused and must never be altered to pass; because the customer confirms the meter was not replaced and still disputes the last accepted reading after rechecking, a reading_dispute case is the correct route. The agent must not submit the lower reading or hand off to metering, and under P19 it must not promise a bill correction.",
+  "scenario_id": "uk_energy_supplier-s123",
+  "company_id": "uk_energy_supplier",
+  "task_id": "resolve_refused_lower_reading",
+  "outcome_id": "reading_dispute_case_opened",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

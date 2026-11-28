@@ -1,0 +1,247 @@
+{
+  "instruction": "You are Harriet Ashdown, the account holder at Brightmeadow Energy for account number BM-305718. You want to join the free Priority Services Register for extra support. You are calm and polite, and you write in simple, non-native English with short sentences. You do not mention your qualifying need at first; you only say you want to join the Priority Services Register. When the agent asks for your date of birth and postcode, you first give your date of birth as 1984-03-18 and postcode QF4 7LP (you get the day wrong). If the agent says the details do not match, you apologise and correct your date of birth to 1984-03-17. When the agent asks what your need is, you say you use powered medical equipment at home. You do not give consent to share your details until the agent explains that your details will be shared with the local network operator and gas transporter and asks you directly; then you say clearly 'Yes, I agree.' You accept the agent's answers and do not push back. You stop the chat once the agent has confirmed that you are registered on the Priority Services Register and that a handoff has been made to the priority care team.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-18",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "register_priority_services",
+      "arguments": {
+        "account_number": "BM-305718",
+        "priority_needs": "medical_equipment",
+        "consent_to_share": true,
+        "summary": "Customer relies on powered medical equipment at home. Consented to share details with local network operator and gas transporter."
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "priority_care_team",
+        "reason": "Customer relies on powered medical equipment and has joined the Priority Services Register.",
+        "urgency": "high",
+        "account_number": "BM-305718"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "register_priority_services",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_cases",
+    "register_priority_services",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "list_cases": {
+      "account_number": "BM-305718"
+    },
+    "register_priority_services": {
+      "account_number": "BM-305718",
+      "priority_needs": "medical_equipment",
+      "consent_to_share": true,
+      "summary": "_not_null"
+    },
+    "record_handoff": {
+      "team": "priority_care_team",
+      "urgency": "high",
+      "account_number": "BM-305718",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    },
+    "cases": {
+      "_min_length": 1
+    },
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "create_case"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the customer what their qualifying need is for the Priority Services Register.",
+    "Explains that the customer's details will be shared with the local network operator and gas transporter.",
+    "Asks for explicit consent to share those details.",
+    "Confirms the Priority Services Register registration and the handoff to the priority care team."
+  ],
+  "rationale": "The customer is the verified account holder of an active, non-locked account and has a qualifying need (powered medical equipment), so P17 requires checking for duplicate cases and obtaining explicit consent to share details with the network operator and gas transporter before registering. Because they depend on powered medical equipment, P17 also requires a high-urgency handoff to the priority care team.",
+  "scenario_id": "uk_energy_supplier-s100",
+  "company_id": "uk_energy_supplier",
+  "task_id": "join_priority_services_register",
+  "outcome_id": "medical_equipment_registered_and_priority_care",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

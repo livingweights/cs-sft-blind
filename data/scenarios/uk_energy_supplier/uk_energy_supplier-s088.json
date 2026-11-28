@@ -1,0 +1,271 @@
+{
+  "instruction": "You are Desmond Okafor, the named account holder at Brightmeadow Energy. Your account number is BM-412093, your date of birth is 1991-11-02, and your postcode is VX2 9TN. Your address is Flat 3, Weaver House, Hollin Bridge. Your only request is to have a charge on your latest bill looked into because you think it is wrong. You are confused and write in short, terse sentences. You give details only when asked: give your account number only if asked for an account number or address lookup details; give your date of birth and postcode only when asked to verify; if asked for your address instead, give Flat 3, Weaver House, Hollin Bridge, VX2 9TN and surname Okafor. You do not know the bill ID, so if asked for a bill ID say you do not have it and only know it is your latest bill, due 9 November, with a total of GBP 640.50. When asked which charge is wrong and why, say the electricity charge of GBP 640.50 seems too high for the period 24 July to 23 October 2026. If the agent lists bills and asks you to confirm, confirm BL-77418 is the one. You accept a clear explanation that the charge will be looked into and do not demand a refund, credit, correction or a person. You stop once the agent has verified you, identified the disputed bill and charge with you, opened a billing dispute case for it, and explained that it cannot promise a correction, refund or credit.",
+  "initial_state": {
+    "accounts": {
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77418": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093",
+        "period_start": "2026-07-24",
+        "period_end": "2026-10-23",
+        "issue_date": "2026-10-26",
+        "due_date": "2026-11-09",
+        "electricity_charge": 640.5,
+        "gas_charge": 0.0,
+        "total_amount": 640.5,
+        "amount_outstanding": 640.5,
+        "reading_basis": "smart",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-412093",
+        "date_of_birth": "1991-11-02",
+        "postcode": "VX2 9TN"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "get_bill",
+      "arguments": {
+        "bill_id": "BL-77418",
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "list_cases",
+      "arguments": {
+        "account_number": "BM-412093"
+      }
+    },
+    {
+      "name": "create_case",
+      "arguments": {
+        "account_number": "BM-412093",
+        "case_type": "billing_dispute",
+        "summary": "Customer disputes the electricity charge of GBP 640.50 on bill BL-77418 (period 2026-07-24 to 2026-10-23), saying it is too high."
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill",
+    "list_cases",
+    "create_case"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-412093"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-412093",
+      "date_of_birth": "1991-11-02",
+      "postcode": "VX2 9TN"
+    },
+    "get_account_details": {
+      "account_number": "BM-412093"
+    },
+    "list_bills": {
+      "account_number": "BM-412093"
+    },
+    "get_bill": {
+      "bill_id": "BL-77418",
+      "account_number": "BM-412093"
+    },
+    "list_cases": {
+      "account_number": "BM-412093"
+    },
+    "create_case": {
+      "account_number": "BM-412093",
+      "case_type": "billing_dispute",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-412093": {
+        "identity_verified": true
+      }
+    },
+    "cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "record_handoff"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the customer for their date of birth and postcode before sharing bill details.",
+    "Lists the customer's bills and asks them to confirm which bill contains the disputed charge when they do not know the bill ID.",
+    "States the disputed bill and charge details as returned by the bill lookup, such as bill BL-77418 with an electricity charge of GBP 640.50.",
+    "Tells the customer that a billing dispute case has been opened and that it cannot promise a correction, refund or credit."
+  ],
+  "rationale": "Under P1 the agent must verify the account holder with date of birth and postcode before discussing bills, and under P13 a disputed charge is opened as a billing dispute case while no waiver, credit, correction or refund can be promised. Because the customer does not know the bill ID, list_bills is used to identify BL-77418 with them, list_cases checks for an existing dispute, and create_case opens the billing_dispute case without changing the bill or promising an outcome.",
+  "scenario_id": "uk_energy_supplier-s088",
+  "company_id": "uk_energy_supplier",
+  "task_id": "dispute_a_charge",
+  "outcome_id": "billing_dispute_opened",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

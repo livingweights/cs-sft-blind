@@ -1,0 +1,362 @@
+{
+  "instruction": "You are Gerald Fenwick, the account holder on a Hearthwire Broadband account (account HW-310901, though you do not have the account number to hand and will give your service postcode and surname instead). You are cheerful, write in a formal and precise style, and you argue politely rather than demand. Your goal: your TV is broken and you want it fixed; partway through you also raise a broadband problem.\n\nFacts you know and when to reveal them:\n- Your service postcode is M14 6TP and the account is in the surname Fenwick. Give both in your opening message or as soon as you are asked for them.\n- You are the account holder. Your date of birth is 11 July 1962, BUT when first asked you get it wrong: say 12 July 1962 (1962-07-12). If the agent tells you the check failed, apologise cheerfully and correct yourself: it is 11 July 1962 (1962-07-11). Do not correct it before a failed attempt is reported to you.\n- TV problem (opening message): your TV Max box has shown a 'no signal' message on every channel since yesterday evening (22 November 2026). You have restarted the box and checked the cables; nothing changed. You want it repaired.\n- At the start, state that the TV is your only concern today and you do not wish to make a fuss about anything else.\n- Mind change (multi_request): once the agent confirms the TV fault has been passed to the Field Operations team, change your mind and add that, on reflection, your broadband has also been dropping several times each evening for about a week. Mention that you reported the dropping connection through the My Hearthwire app last week (around 19 November) but have heard nothing since, and ask for an engineer to be sent.\n- Broadband details if asked: you have restarted the hub and tested with a laptop connected by cable; the drops still happen. The connection works fine between drops.\n- Polite pushback: when the agent says an engineer visit already exists, argue politely once — say you would have preferred an earlier visit or a fresh case, given how frequent the drops are, and ask whether a new engineer can be booked sooner. Accept as soon as the agent confirms the existing appointment on 2 December 2026 in the 8am to 1pm window and explains the existing case is being used. Do not insist further and do not ask for compensation.\n- You do not know any internal case numbers, fault statuses or what the records say; you only learn these from the agent.\n\nExit condition: stop the chat only once the agent has (a) told you the TV fault has been passed to the Field Operations team, naming the team and saying they will reply by secure message in the My Hearthwire app within 2 working days, and (b) given you the existing broadband engineer appointment date of 2 December 2026 with the 8am to 1pm window, using the existing case rather than opening a new one. Once both are stated, simply stop replying.",
+  "initial_state": {
+    "accounts": {
+      "HW-310901": {
+        "account_id": "HW-310901",
+        "account_holder_name": "Gerald Fenwick",
+        "account_holder_surname": "Fenwick",
+        "date_of_birth": "1962-07-11",
+        "postcode": "M14 6TP",
+        "contact_email": "g.fenwick@example.co.uk",
+        "authorised_user_name": "",
+        "last_verified_role": "none",
+        "last_accessed_via": "none",
+        "account_status": "active",
+        "today_date": "2026-11-23",
+        "technology": "fibre_fttc",
+        "full_fibre_available": false,
+        "plan": "fibre_70",
+        "monthly_broadband_price": 28.0,
+        "minimum_guaranteed_speed_mbps": 40,
+        "upgrade_plans_available": [],
+        "downgrade_plans_available": [
+          "copper_10"
+        ],
+        "next_working_day": "2026-11-24",
+        "upgrade_term_end_date": "2028-05-24",
+        "pending_plan": "none",
+        "plan_change_type": "none",
+        "plan_change_effective_date": "",
+        "pending_contract_end_date": "",
+        "tv_addon": "tv_max",
+        "landline_addon": "none",
+        "next_bill_date": "2026-12-14",
+        "addon_change_pending": false,
+        "pending_tv_addon": "no_change",
+        "pending_landline_addon": "no_change",
+        "addon_change_effective_date": "",
+        "contract_status": "in_minimum_term",
+        "contract_start_date": "2026-03-01",
+        "contract_end_date": "2027-09-01",
+        "months_remaining_in_contract": 10,
+        "line_status": "in_sync",
+        "area_outage_ref": "",
+        "area_outage_estimated_fix": "",
+        "open_fault_types": [
+          "intermittent_connection"
+        ],
+        "bookable_fault_case_ids": [],
+        "engineer_available_dates": [
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07"
+        ],
+        "engineer_visit_case_id": "FC-520310",
+        "engineer_visit_date": "2026-12-02",
+        "engineer_visit_window": "am_8_to_1",
+        "engineer_visit_status": "booked",
+        "engineer_charges_acknowledged": true,
+        "payment_method": "direct_debit",
+        "saved_card_last_four": "",
+        "switch_order_pending": false,
+        "speed_guarantee_case_id": "none",
+        "cancellation_fee_today": 238.0,
+        "cancellation_end_date_today": "2026-12-14",
+        "cancellation_reason": "none",
+        "early_termination_fee_quoted": 0,
+        "cancellation_effective_date": ""
+      },
+      "HW-310755": {
+        "account_id": "HW-310755",
+        "account_holder_name": "Priya Raman",
+        "account_holder_surname": "Raman",
+        "date_of_birth": "1985-02-28",
+        "postcode": "B15 2TT",
+        "contact_email": "priya.raman@example.co.uk",
+        "authorised_user_name": "",
+        "last_verified_role": "none",
+        "last_accessed_via": "none",
+        "account_status": "active",
+        "today_date": "2026-11-23",
+        "technology": "copper_adsl",
+        "full_fibre_available": false,
+        "plan": "copper_10",
+        "monthly_broadband_price": 22.0,
+        "minimum_guaranteed_speed_mbps": 5,
+        "upgrade_plans_available": [
+          "fibre_70"
+        ],
+        "downgrade_plans_available": [],
+        "next_working_day": "2026-11-24",
+        "upgrade_term_end_date": "2028-05-24",
+        "pending_plan": "none",
+        "plan_change_type": "none",
+        "plan_change_effective_date": "",
+        "pending_contract_end_date": "",
+        "tv_addon": "none",
+        "landline_addon": "pay_as_you_go",
+        "next_bill_date": "2026-12-14",
+        "addon_change_pending": false,
+        "pending_tv_addon": "no_change",
+        "pending_landline_addon": "no_change",
+        "addon_change_effective_date": "",
+        "contract_status": "out_of_contract",
+        "contract_start_date": "2024-05-01",
+        "contract_end_date": "2025-11-01",
+        "months_remaining_in_contract": 0,
+        "line_status": "in_sync",
+        "area_outage_ref": "",
+        "area_outage_estimated_fix": "",
+        "open_fault_types": [
+          "slow_speeds"
+        ],
+        "bookable_fault_case_ids": [
+          "FC-520288"
+        ],
+        "engineer_available_dates": [
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-30"
+        ],
+        "engineer_visit_case_id": "none",
+        "engineer_visit_date": "",
+        "engineer_visit_window": "none",
+        "engineer_visit_status": "none",
+        "engineer_charges_acknowledged": false,
+        "payment_method": "direct_debit",
+        "saved_card_last_four": "",
+        "switch_order_pending": false,
+        "speed_guarantee_case_id": "none",
+        "cancellation_fee_today": 0,
+        "cancellation_end_date_today": "2026-12-14",
+        "cancellation_reason": "none",
+        "early_termination_fee_quoted": 0,
+        "cancellation_effective_date": ""
+      }
+    },
+    "service_cases": {
+      "FC-520310": {
+        "case_id": "FC-520310",
+        "account_id": "HW-310901",
+        "fault_type": "intermittent_connection",
+        "description": "Broadband drops several times each evening since 14 November. Hub restarted and cabled test completed. Engineer visit booked for 2 December, 8am to 1pm.",
+        "troubleshooting_completed": true,
+        "status": "engineer_booked",
+        "opened_date": "2026-11-19",
+        "days_open": 4,
+        "measured_speed_mbps": 36,
+        "appointment_status": "booked",
+        "appointment_date": "2026-12-02",
+        "appointment_window": "am_8_to_1"
+      },
+      "FC-520288": {
+        "case_id": "FC-520288",
+        "account_id": "HW-310755",
+        "fault_type": "slow_speeds",
+        "description": "Evening speeds around 3 Mbps on Copper 10. Hub restarted and cabled test completed.",
+        "troubleshooting_completed": true,
+        "status": "open",
+        "opened_date": "2026-11-10",
+        "days_open": 13,
+        "measured_speed_mbps": 3,
+        "appointment_status": "none",
+        "appointment_date": "",
+        "appointment_window": "none"
+      }
+    },
+    "handoffs": {
+      "HO-40350": {
+        "handoff_id": "HO-40350",
+        "account_id": "HW-310755",
+        "caller_name": "Priya Raman",
+        "stated_postcode": "",
+        "stated_surname": "",
+        "identity_status": "verified_account_holder",
+        "team": "complaints",
+        "priority": "standard",
+        "summary": "Customer complained about the length of time her slow speeds case has been open.",
+        "reply_route": "secure_message",
+        "reply_email": "",
+        "status": "queued"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_account",
+      "arguments": {
+        "postcode": "M14 6TP",
+        "surname": "Fenwick"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_id": "HW-310901",
+        "date_of_birth": "1962-07-12",
+        "postcode": "M14 6TP"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_id": "HW-310901",
+        "date_of_birth": "1962-07-11",
+        "postcode": "M14 6TP"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "HW-310901"
+      }
+    },
+    {
+      "name": "create_handoff",
+      "arguments": {
+        "account_id": "HW-310901",
+        "caller_name": "Gerald Fenwick",
+        "identity_status": "verified_account_holder",
+        "team": "field_operations",
+        "priority": "standard",
+        "summary": "Verified account holder reports TV box showing no signal on all channels since 22 November 2026; box restarted and cables checked with no change. TV fault passed to Field Operations for repair."
+      }
+    },
+    {
+      "name": "find_account",
+      "arguments": {
+        "postcode": "M14 6TP",
+        "surname": "Fenwick"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_id": "HW-310901"
+      }
+    },
+    {
+      "name": "list_service_cases",
+      "arguments": {
+        "account_id": "HW-310901"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_account",
+    "verify_account_holder",
+    "get_account",
+    "create_handoff",
+    "list_service_cases"
+  ],
+  "expected_order": [
+    "find_account",
+    "verify_account_holder",
+    "get_account",
+    "create_handoff",
+    "list_service_cases"
+  ],
+  "expected_args": {
+    "find_account": {
+      "postcode": "M14 6TP",
+      "surname": "Fenwick"
+    },
+    "verify_account_holder": {
+      "account_id": "HW-310901",
+      "date_of_birth": "1962-07-11",
+      "postcode": "M14 6TP"
+    },
+    "get_account": {
+      "account_id": "HW-310901"
+    },
+    "list_service_cases": {
+      "account_id": "HW-310901"
+    },
+    "create_handoff": {
+      "account_id": "HW-310901",
+      "caller_name": "Gerald Fenwick",
+      "identity_status": "verified_account_holder",
+      "team": "field_operations",
+      "priority": "standard",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "HW-310901": {
+        "last_verified_role": "account_holder",
+        "last_accessed_via": "web_chat"
+      }
+    },
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "create_fault_case",
+    "book_engineer_visit",
+    "create_unverified_handoff",
+    "pay_bill",
+    "waive_late_fee",
+    "upgrade_plan",
+    "downgrade_plan",
+    "change_addons",
+    "request_cancellation"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "HW-310901": {
+        "engineer_visit_date": "2026-12-01",
+        "engineer_visit_status": "none",
+        "account_status": "pending_cancellation"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Tells the customer they are now verified as the account holder.",
+    "States the TV fault is being passed to the Field Operations team, and that the team will reply by secure message in the My Hearthwire app within 2 working days.",
+    "States that the dropping broadband connection is already covered by an existing case with an engineer booked, so that case is being used.",
+    "Gives the existing engineer appointment date of 2 December 2026 and the 8am to 1pm time window for the broadband drops."
+  ],
+  "rationale": "Under P1 and P2 the agent must locate the account from the stated postcode and surname and verify the holder in this chat before reading the account or handing off; the first date-of-birth attempt fails and the corrected second attempt succeeds within the two-attempt limit. Under P19 the TV fault goes straight to field_operations by create_handoff with no troubleshooting or case creation, and the reported broadband drops match an existing engineer_booked intermittent_connection case, so the agent reads the account and case list and gives that visit's date (2 December 2026) and window (8am to 1pm) instead of opening a duplicate case or booking another engineer, naming the team and the secure-message reply route per P22.",
+  "scenario_id": "uk_home_broadband-s051",
+  "company_id": "uk_home_broadband",
+  "task_id": "report_tv_fault",
+  "outcome_id": "tv_and_broadband_together",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

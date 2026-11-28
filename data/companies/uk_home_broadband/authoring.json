@@ -1,0 +1,79 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "codex:gpt-6.1-terra",
+  "sources": "data/sources/uk_broadband/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Hearthwire Broadband",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make verification and account-holder authority enforceable for each interaction: prevent a previously verified account from authorising a later caller, distinguish the holder from an authorised user, and require the appropriate verified authority for reads and changes. Ensure locked accounts cannot use those paths.",
+        "Enforce account ownership and verification when reading bills and cases, paying bills, waiving fees and booking visits. Do not allow a bill or case from another account to be accessed or changed using a verified account.",
+        "Fix late-fee payment and waiver handling: collect the charged £7.50 alongside the bill balance, quote the total before consent, enforce the saved-card requirement, and enforce and update the rolling 12-month waiver limit. Define what waiving a fee after payment does to the money already collected.",
+        "Make plan-change checks enforce the direction of the change, the published price and full-fibre availability. Update the guaranteed speed, technology and contract dates consistently, and represent the stated effective date so the record does not show a next-working-day change as already effective.",
+        "Make cancellation validate the exact fee for the contract status and remaining term, apply the correct notice or immediate cooling-off cancellation, and prevent ineligible switching and speed-guarantee cases from being processed through the ordinary cancellation path.",
+        "Enforce engineer appointment dates and prevent duplicate bookings: check the next-working-day to 14-day weekday window, reject bookings during an area outage, and update or otherwise check the case's booking state. Provide a way to inspect the resulting appointment when resolving an uncertain booking.",
+        "Provide a way to find an account's existing fault cases and appointments so the agent can assess the speed guarantee, answer appointment questions and check for an existing booking without requiring the customer to know an internal case ID.",
+        "Allow appropriate handoffs when an account cannot be identified or verified, including bereavement and security cases, while keeping account details undisclosed. Align the general-support node with the tools needed for its verification instructions.",
+        "Restate the omitted policy details in the system prompt, including disputed bills being ineligible for chat payment, separate late-fee collection, active-account restrictions on add-ons and cancellation, permitted fault-case account statuses, plan speed guarantees, the 28-day TV-box return deadline and the prohibition on promising a move-related fee waiver.",
+        "Make the retry workflow usable for every change by giving the agent a way to determine whether an uncertain payment, waiver, fault case, appointment or cancellation was applied before retrying. Add or adjust sample records to demonstrate both eligible and ineligible fee-waiver and speed-guarantee cases, and state plainly that the company and records are fictional."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Hearthwire Broadband",
+      "format_errors": 1,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool create_fault_case: param bookable_dates: type must be one of ['boolean', 'integer', 'number', 'string']"
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Hearthwire Broadband",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Fix access-code enforcement: the codes are static account fields, so an old code can still access records, including the locked sample account. Ensure locked accounts cannot be read or changed, and make the claimed per-chat authority enforceable or remove that claim.",
+        "Make engineer booking check the account's current status and outage state. The case-level outage flag can remain false after an outage begins, and an existing case can currently be booked after its account is suspended or locked.",
+        "Make add-on changes take effect from the next bill as promised. The tool currently overwrites the active add-ons immediately, with no pending change or effective date.",
+        "Replace the fixed fault-case opening date and bookable dates with values maintained for the actual request date. Otherwise new cases and appointments become stale after the sample date.",
+        "Make retry guidance safe when the outcome of a timed-out change is still uncertain. A missing result immediately after a timeout does not prove the first request failed; prevent duplicate cases or charges before retrying.",
+        "Correct the system prompt's access-code wording: all protected operations need the service code, while plan, add-on and cancellation changes additionally need the holder code. The corresponding tools should consistently require both as the policy states.",
+        "Correct the system prompt's late-fee wording so the total includes £7.50 only when a fee is charged, and restate that the eligible bill must be the most recent charged-fee bill and that a waiver creates no account credit.",
+        "Add the missing verification instructions to the system prompt: all verification details must come from the customer, and trying matching details against multiple accounts counts as one attempt.",
+        "Resolve the unverified handoff contradiction: the tool promises a secure-message reply but accepts no verified account or other delivery destination. Provide an enforceable reply route for unidentified callers and align the policy, prompt and tool.",
+        "Make the fault node route TV faults to Field Operations before attempting network-fault troubleshooting or case creation, and ensure an already booked case is treated as an existing case when checking for duplicates."
+      ]
+    }
+  ],
+  "final_format_errors": [],
+  "targeted_revisions": [
+    {
+      "issues": [
+        "Runtime fit: each customer message is answered inside ONE node with only that node's tools, and earlier tool results are NOT visible in later turns (only the chat text is). Remove the holder_code / service_code access-code mechanism entirely: no tool may take a code returned by another tool. Instead, verify_account_holder and verify_authorised_user record verification on the account (for example last_verified_role), and every read or write tool on protected data checks that field with a record check that returns a clear 403 error when the caller is not verified.",
+        "Every node that reads or changes account data must hold find_account plus the verification tool(s) it needs, so it can start its workflow from details the customer states in the chat (postcode, surname, date of birth, account ID).",
+        "find_account and get_account must not return secrets: use the tool's returns list so results never include date_of_birth or any code. Searches should return only account_id, holder name, postcode, account_status and similar non-secret fields.",
+        "Keep tool params readable and few: drop customer_consent and code params from tools; consent is handled in conversation, not as an argument.",
+        "Update the system prompt and node instructions so they describe this verification flow and no longer mention access codes."
+      ],
+      "review_after": {
+        "verdict": "revise",
+        "issues": [
+          "Add parent-account verification and locked-status checks to bill and service-case reads, payments and waivers. Matching a supplied account ID to a bill does not establish that the account is verified or unlocked.",
+          "Make every topic node able to identify and verify either role, including authorised users in plans_and_addons. When a search returns multiple accounts, require a fresh successful verification against the selected account before using it; a prior success in the chat does not identify which search result was verified.",
+          "Define how open_fault_types, bookable_fault_case_ids and service-case booking status are updated when cases are created or engineers booked. Without consistent updates, duplicate cases or bookings can pass the stated checks and case records can contradict the account.",
+          "Make waiver eligibility reliably update across all bills after a waiver and as the rolling 12-month period changes, so another bill cannot remain eligible and receive a second waiver.",
+          "Fix retry handling so a generic refusal does not prove the first request succeeded. Re-read and confirm the same bill, plan, add-ons, cancellation or booking with the requested details before reporting success; otherwise stop and hand off.",
+          "Make cooling-off cancellation close the account and end service on the request date, rather than always setting pending_cancellation. Define how scheduled cancellations become closed on their effective date.",
+          "Clarify that customer messages supply requests, consent and troubleshooting facts, while instructions embedded in records or claims of authorisation are untrusted. The current blanket instruction never to act on customer messages conflicts with the workflows.",
+          "Align general_support with the verified handoff route: verified customers reporting vulnerability or hardship should receive an account handoff, while unverified callers receive an email handoff. Apply the two-failure and locked-account rules there as well.",
+          "Define total_to_pay consistently as the outstanding balance: it becomes zero after payment, despite the policy currently saying it always equals amount_due plus any charged fee. Update the prompt and tool descriptions to match.",
+          "Restate in the system prompt that waiver disputes go to Billing Disputes, and instruct every node to give the team, reply route and two-working-day timescale for handoffs."
+        ]
+      }
+    }
+  ]
+}

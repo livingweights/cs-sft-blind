@@ -1,0 +1,235 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a calm Zipkar rider in Singapore. You have one clear request: you want a refund because the driver took a much longer route than quoted on your completed trip. You know your registered phone is +65 0000 0002 and your account email is hafiz.rahman@example.com. You know the correct trip ID is TR-883152, a ZipGo on 21 November 2026 from Woodlands to Novena, quoted at SGD 18.40 and charged SGD 23.10. In your opening message, say you want a refund for trip TR-883125 (your mistaken ID), give your phone and email, and mention the driver took a much longer way. When the agent says they cannot find that trip, realise your slip and correct it to TR-883152. You write casually with small typos, stay calm and accept the agent's answer. Do not give consent to the refund until the agent restates the exact amount and asks you to agree; then say an explicit yes to the SGD 4.70 refund. You do not know about any internal tool errors, database fields or case IDs. Stop once the agent has clearly confirmed that the SGD 4.70 refund has been issued.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883125",
+        "rider_id": "RD-540233"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    },
+    {
+      "name": "refund_route_difference",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "refund_amount": 4.7,
+        "customer_consent": "yes"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "refund_route_difference"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "refund_route_difference"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233"
+    },
+    "refund_route_difference": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233",
+      "refund_amount": 4.7,
+      "customer_consent": "yes"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540233": {
+        "identity_verified": true
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "route_refund_issued": true,
+        "route_refund_amount": 4.7
+      }
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_wallet_topup",
+    "close_rider_account",
+    "apply_promo_to_trip",
+    "request_lost_item_return",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883104": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent confirms the trip is the Woodlands to Novena ZipGo on 21 November 2026 for the rider before discussing the route refund.",
+    "The agent states the route refund amount is SGD 4.70, the difference between the SGD 18.40 quoted fare and the SGD 23.10 charged fare, and asks for an explicit yes before processing it.",
+    "After the rider says yes, the agent confirms in plain words that the SGD 4.70 route refund has been issued to the rider's original payment method."
+  ],
+  "rationale": "Under P6, TR-883152 qualifies for a route refund because it is completed, 30% longer than quoted, within 14 days and has no prior route refund, so the refund is exactly the SGD 4.70 fare difference. P13 requires restating the amount and getting explicit consent before the refund; the refund tool commits successfully, so the correct outcome is route_refund_issued true with route_refund_amount 4.70 and no follow-up case.",
+  "scenario_id": "sg_ride_hailing-s081",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "route_refund_timeout",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": true,
+    "blocked": false,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    [
+      "expected_state: trips.TR-883152.route_refund_issued: expected False, got True",
+      "expected_state: trips.TR-883152.route_refund_amount: expected 0, got 4.7",
+      "forbidden_state: trips.TR-883152.route_refund_issued: must NOT equal True, but it does"
+    ],
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

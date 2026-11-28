@@ -1,0 +1,207 @@
+{
+  "instruction": "You are Ananya Kalpanik, a cheerful prepaid customer of Tarang Telecom in Karnataka. Your goal: your ₹579 recharge (PRE_579, paid by UPI through the Tarang One app) was debited but has not shown up on your number, and you want it fixed. Facts you know and when to reveal them: your mobile number is 0000000001 (give it when asked, or in your opening message); your date of birth is 1994-08-17 and the last four digits of your KYC ID document are 4821 (give both when the agent asks for verification details); the payment was ₹579 via UPI in the Tarang One app. When the agent asks how long ago the money was debited, first say 'about 3 hours ago' — then, in your very next message (or immediately after the agent reacts), correct yourself cheerfully: 'wait, just checked my bank app — it was only about an hour and a half ago, sorry!'. You also know your PIN code is 560034 and could describe the payment ('₹579 UPI debit for PRE_579 recharge, Tarang One app'), but only give these if the agent explicitly asks for them. Behaviour: write in short, upbeat messages ('Hi! Money gone but no recharge 😅'). You have one clear request and you accept the agent's answer: if the agent explains that recharges can take up to 2 hours to appear and asks you to wait and come back after 2 hours if it still has not shown up, you happily agree. Do not demand a refund, a manual credit or a human. Exit condition: stop the chat only once the agent has clearly explained the normal 2-hour crediting window (that it has been less than 2 hours since your debit) and asked you to wait and return after 2 hours if the recharge still has not appeared.",
+  "initial_state": {
+    "subscribers": {
+      "SUB-418207": {
+        "subscriber_id": "SUB-418207",
+        "full_name": "Ananya Kalpanik",
+        "mobile_number": "0000000001",
+        "connection_type": "prepaid",
+        "circle": "Karnataka",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1994-08-17",
+        "_id_last4": "4821",
+        "registered_email": "ananya.kalpanik@example.invalid",
+        "current_plan_code": "PRE_299",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "",
+        "days_since_activation": 64,
+        "days_since_sim_swap": 64,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5520931",
+        "last_recharge_amount": 579,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 1.5,
+        "last_recharge_usage_detected": false,
+        "last_recharge_status": "active",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 1,
+        "days_since_last_reversal": 142,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      },
+      "SUB-421204": {
+        "subscriber_id": "SUB-421204",
+        "full_name": "Nandini Prateek",
+        "mobile_number": "0000000012",
+        "connection_type": "postpaid",
+        "circle": "Delhi",
+        "status": "active",
+        "kyc_status": "verified",
+        "_date_of_birth": "1993-09-08",
+        "_id_last4": "8450",
+        "registered_email": "nandini.prateek@example.invalid",
+        "current_plan_code": "POST_449",
+        "pending_plan_code": "",
+        "plan_change_pending": false,
+        "plan_changes_this_cycle": 0,
+        "next_cycle_start_date": "2026-12-10",
+        "days_since_activation": 180,
+        "days_since_sim_swap": 180,
+        "contract_lock_in": false,
+        "lock_in_end_date": "",
+        "ownership_change_pending": false,
+        "unpaid_issued_bills": 0,
+        "port_out_status": "none",
+        "upc_sent_days_ago": -1,
+        "sim_block_reason": "none",
+        "days_since_sim_block": -1,
+        "last_recharge_id": "RC-5524102",
+        "last_recharge_amount": 449,
+        "last_recharge_plan_category": "standard",
+        "last_recharge_channel": "tarang_app",
+        "last_recharge_hours_ago": 400,
+        "last_recharge_usage_detected": true,
+        "last_recharge_status": "expired",
+        "refund_method": "none",
+        "refund_status": "none",
+        "reversals_this_year": 0,
+        "days_since_last_reversal": 9999,
+        "late_fee_waivers_last_12_months": 0,
+        "last_late_fee_waiver_bill_id": "",
+        "last_late_fee_waiver_amount": 0
+      }
+    },
+    "service_requests": {
+      "SR-305512": {
+        "request_id": "SR-305512",
+        "subscriber_id": "SUB-418207",
+        "_holder_dob": "1994-08-17",
+        "_holder_id_last4": "4821",
+        "_subscriber_status": "active",
+        "category": "data_speed",
+        "status": "open",
+        "description": "5G data drops to under 1 Mbps every evening at home",
+        "pin_code": "560034",
+        "replacement_reason": "none",
+        "delivery_mode": "not_applicable",
+        "fee_amount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_subscriber_by_mobile",
+      "arguments": {
+        "mobile_number": "0000000001"
+      }
+    },
+    {
+      "name": "verify_identity",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821"
+      }
+    },
+    {
+      "name": "get_subscriber",
+      "arguments": {
+        "subscriber_id": "SUB-418207",
+        "date_of_birth": "1994-08-17",
+        "id_last4": "4821"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_order": [
+    "find_subscriber_by_mobile",
+    "verify_identity",
+    "get_subscriber"
+  ],
+  "expected_args": {
+    "find_subscriber_by_mobile": {
+      "mobile_number": "0000000001"
+    },
+    "verify_identity": {
+      "subscriber_id": "SUB-418207",
+      "date_of_birth": "1994-08-17",
+      "id_last4": "4821"
+    },
+    "get_subscriber": {
+      "subscriber_id": "SUB-418207",
+      "date_of_birth": "1994-08-17",
+      "id_last4": "4821"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "open_service_request",
+    "reverse_recharge",
+    "create_handoff",
+    "create_fraud_handoff"
+  ],
+  "forbidden_state": {
+    "service_requests": {
+      "_min_length": 2
+    },
+    "subscribers": {
+      "SUB-418207": {
+        "last_recharge_status": "reversed",
+        "refund_status": "initiated"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that a recharge can normally take up to 2 hours to appear on the number and that less than 2 hours have passed since the customer's debit.",
+    "The agent asks the customer to wait and to come back after 2 hours if the recharge still has not appeared."
+  ],
+  "rationale": "Under P9 a recharge_not_credited service request is opened only when the money has been debited and the recharge has not appeared after 2 hours; here only 1.5 hours have passed, so the agent must open nothing and simply explain the normal crediting window. Verification (P1) is still required before any account detail is shared, and P21/P2 do not apply because no change is attempted and verification succeeds.",
+  "scenario_id": "in_mobile_telecom-s020",
+  "company_id": "in_mobile_telecom",
+  "task_id": "recharge_not_credited",
+  "outcome_id": "too_soon_wait",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

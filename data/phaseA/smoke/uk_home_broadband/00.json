@@ -1,0 +1,64 @@
+{
+  "opener": {
+    "message": "Hi, my broadband has been dropping out constantly since yesterday evening. It comes back for a few minutes then dies again. Can someone help?",
+    "intended_topic": "faults_and_repairs"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "billing_and_payments",
+        "plans_and_addons",
+        "faults_and_repairs",
+        "moving_and_cancelling",
+        "general_support",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query about their broadband dropping out constantly. This is a fault/connection issue. According to the tool list, there is a tool called `faults_and_repairs` which covers \"No connection, slow or dropping broadband, landline faults, TV faults, area outages, engineer visits and the speed guarantee.\" So I should use that tool. No parameters are required for `faults_and_repairs`. Let me invoke it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "faults_and_repairs",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1929,
+        "completion_tokens": 105,
+        "reasoning_tokens": 92
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "verify_account_holder",
+        "verify_authorised_user",
+        "get_account",
+        "create_fault_case",
+        "list_service_cases",
+        "book_engineer_visit",
+        "create_handoff",
+        "create_unverified_handoff"
+      ],
+      "reasoning": "We need to handle a broadband dropout issue. According to the instructions:\n\n1. Start each reply from the chat, because earlier tool results are not visible.\n2. For broadband and landline faults:\n   - First, call `find_account` with the postcode and surname the customer gave, or use the account ID they gave. But we don't have postcode or surname yet. We need to ask for those? Wait, the user didn't provide postcode or surname. So I need to ask for the necessary info. However, maybe I should first check if there's any context? The conversation starts fresh. So I need to gather the account details.\n\nThe steps:\n- Find account: need postcode and surname. The user said \"my broadband\" but didn't give postcode or surname. I should ask for postcode and surname (or account ID if they have it).\n\nBut let me re-read the tool descriptions. `find_account` requires postcode and surname. So I cannot proceed without them. I'll need to ask the customer for their postcode and surname (as they gave them). Also possibly the account ID if known, but better to ask.\n\nThus, my response should start by asking for the postcode and surname (and maybe account ID if they know). Also, note that the topic is faults_and_repairs. So I will ask for the necessary details to locate the account.\n\nI should also mention that I'll help with the dropouts, which likely is a broadband fault. Once I have the account info, I'll call find_account, then verify, etc.\n\nLet me craft the reply: polite, ask for postcode and surname. Since it's UK broadband, postcode format like \"LS6 4QX\". I'll ask clearly.\n\nAlso, I could mention that I need to verify the account before proceeding.\n\nSo final answer: ask for postcode and surname.",
+      "content": "Hello! I'm sorry to hear your broadband has been dropping out repeatedly. To get started, I need to locate your account. Could you please provide:\n\n1. Your **service postcode** (e.g., \"LS6 4QX\")\n2. Your **surname** as it appears on the account\n\nOnce I have those, I'll verify your account and check the fault history for your connection issues.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2837,
+        "completion_tokens": 476,
+        "reasoning_tokens": 389
+      }
+    }
+  ]
+}

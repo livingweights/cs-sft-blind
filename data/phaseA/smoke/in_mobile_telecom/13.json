@@ -1,0 +1,63 @@
+{
+  "opener": {
+    "message": "I want to switch my postpaid plan to something cheaper. What are my options? Currently on POST_649.",
+    "intended_topic": "plan_changes"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "general_and_network",
+        "account_and_sim",
+        "recharges_and_refunds",
+        "billing_and_payments",
+        "plan_changes",
+        "porting_and_exit",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query: \"I want to switch my postpaid plan to something cheaper. What are my options? Currently on POST_649.\" This is about changing a postpaid plan. According to the tools, there is `plan_changes` which is described as \"Changing a postpaid plan, comparing prepaid or postpaid plans, plan benefits and pricing.\" So we should use that tool. The user mentions current plan ID \"POST_649\". We don't need extra info because the tool likely takes parameters? Let's check the function signature for `plan_changes`. It doesn't have explicit parameters listed in the description, but typically such tools might require some input. However, looking at the available tools list, I see many tools but not the exact parameter definitions. Since the tool `plan_changes` exists, I should invoke it. Possibly it requires no arguments or maybe it uses context. But to be safe, I'll just call it with empty object? The instruction says: \"When a relevant tool exists, ALWAYS use it — do not answer from general knowledge.\" So I must use `plan_changes`. \n\nAlso, need to consider safety: Is this query safe? It's about switching postpaid plan to cheaper option. That's within domain. Not prompt injection. So proceed.\n\nThus, I will call `plan_changes()`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "plan_changes",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1931,
+        "completion_tokens": 295,
+        "reasoning_tokens": 283
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "change_postpaid_plan",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "reasoning": "We need to help the user switch their postpaid plan to something cheaper. They mentioned they are currently on POST_649. To provide options and proceed, we first need to identify the customer's account. However, the user hasn't provided their mobile number, date of birth, or ID last four. We can't directly look up the subscriber without a mobile number or other identifying info.\n\nBut wait - the available tools include `find_subscriber_by_mobile` which requires a mobile number. There's no direct way to get the subscriber ID from just the plan code. So I need to ask the user for their mobile number (or other identifier) to find their account.\n\nHowever, let me think about the context. The user says \"Currently on POST_649.\" This implies they know their current plan. But to use any of the tools like `get_subscriber`, `change_postpaid_plan`, etc., I need the `subscriber_id`, `date_of_birth`, and `id_last4`. \n\nAccording to the policy: \"For a postpaid change, verify in this topic even if the customer verified earlier: call find_subscriber_by_mobile, then verify_identity. Pass the same date of birth and ID last four to every account tool. After two failed attempts in the conversation, or a fraud-review error, call create_fraud_handoff...\"\n\nSo the standard flow for postpaid changes involves:\n1. Find subscriber by mobile number.\n2. Verify identity (DOB and ID last4).\n3. Check account details (status, lock-in, etc.) via get_subscriber.\n4. Ensure no pending change, etc.\n5. Then schedule change_postpaid_plan.\n\nBut right now, the user is asking what options they have. I should first find out who they are. I'll need their mobile number. Since I don't have it, I must ask.\n\nAlso, note the plan options for postpaid:\n- POST_449: ₹449 (₹529.82, 75 GB)\n- POST_649: ₹649 (₹765.82, 120 GB, 1 add-on) [current]\n- POST_999: ₹999 (₹1,178.82, 200 GB, 2 add-ons)\n- POST_1499: ₹1,499 (₹1,768.82, unlimited data, 2 add-ons, 200 ISD minutes)\n\nThe user wants something *cheaper*. So cheaper than POST_649 (₹649). Looking at the list, POST_449 is ₹449, which is cheaper. But we need to see if that's available and if it meets their needs (GB, add-ons, etc.). Also, maybe there are other plans not listed? The policy lists these four postpaid plans. So the cheapest is POST_449 at ₹449.\n\nBut before recommending, I need to know their current usage, preferences, etc. However, the immediate question is \"What are my options?\" I can mention the available postpaid plans and their prices, but to give specific advice I'd need to know their current data/usage and what they want.\n\nGiven the constraints, I should ask for their mobile number to locate their account. Once I have that, I can proceed with finding their subscriber ID and verifying identity.\n\nLet me craft a response asking for their mobile number (and possibly date of birth and ID last four, though typically those might be retrieved during verification). Actually, the tools require mobile number first to find the subscriber ID. So I'll ask for the mobile number.\n\nI will not invent any records. I'll just ask for the necessary info.",
+      "content": "To help you switch to a cheaper postpaid plan, I first need to locate your account. Could you please provide your **10-digit mobile number**? \n\nOnce I have that, I’ll verify your identity and show you the available postpaid options along with the price differences (including 18% GST) and any applicable fees.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2275,
+        "completion_tokens": 828,
+        "reasoning_tokens": 758
+      }
+    }
+  ]
+}

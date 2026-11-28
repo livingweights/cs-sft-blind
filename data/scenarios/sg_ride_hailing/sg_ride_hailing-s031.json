@@ -1,0 +1,241 @@
+{
+  "instruction": "You are Jonathan Lim Kok Seng, a Zipkar rider in Singapore. You are formal, precise and slightly confused: you received an update that made you believe the laptop bag you left in a Zipcar has been found, and you want it delivered back to you. Your facts: registered phone +65 0000 0004, account email jonathan.lim@example.com, trip TR-883166 from Punggol to Changi Airport on 19 November, item a navy blue laptop bag left in the boot, and your lost item case reference, which you misremember at first as CS-670943. You are happy to pay the SGD 10 return delivery fee and want delivery to Blk 128 Bedok North Street 2 #07-345, Singapore 460128. In your opening message, state formally that you wish to arrange return delivery of your found item, give the case reference CS-670943, give the delivery address, and say you consent to the SGD 10 fee. When the agent asks you to verify, give your phone and email exactly. When the agent says the case reference cannot be found, re-check your records and correct it to CS-670934. When the agent explains that the case still shows the item has not been confirmed as found and the team is still checking, accept the explanation calmly and do not argue, demand delivery, or ask for exceptions; you may ask one clarifying question about what happens next, then stop once the agent has explained that delivery cannot be arranged yet because the item is not confirmed found and the team is still checking. Never invent details you were not given, and never mention internal system information.",
+  "initial_state": {
+    "riders": {
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883166": {
+        "trip_id": "TR-883166",
+        "rider_id": "RD-540310",
+        "ride_type": "ZipXL",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Punggol",
+        "dropoff_area": "Changi Airport",
+        "payment_method": "cash",
+        "quoted_fare": 32.5,
+        "charged_fare": 34.3,
+        "fare_difference": 1.8,
+        "quoted_distance_km": 24.6,
+        "actual_distance_km": 27.5,
+        "route_excess_percent": 11.8,
+        "days_since_trip": 5,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670934": {
+        "case_id": "CS-670934",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Navy blue laptop bag possibly left in the boot after airport trip. Driver has been contacted and is checking the vehicle.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670912": {
+        "case_id": "CS-670912",
+        "rider_id": "RD-540310",
+        "trip_id": "TR-883166",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "resolved",
+        "summary": "Black foldable umbrella left on the back seat. Item found and returned to rider.",
+        "return_delivery_requested": true,
+        "return_delivery_fee": 10,
+        "delivery_address": "Blk 128 Bedok North Street 2 #07-345, Singapore 460128",
+        "delivery_country": "Singapore"
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0004"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540310",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670943",
+        "rider_id": "RD-540310"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670934",
+        "rider_id": "RD-540310"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0004"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540310",
+      "phone": "+65 0000 0004",
+      "email": "jonathan.lim@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670934",
+      "rider_id": "RD-540310"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540310": {
+        "identity_verified": true
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return",
+    "open_support_case",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670934": {
+        "return_delivery_requested": true,
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The assistant asks the customer for their registered phone number and account email before sharing any case details.",
+    "The assistant states that return delivery can only be arranged once the case shows the item has been found, and that the item has not been confirmed as found yet.",
+    "The assistant states that the lost and found team is still checking the case and will update the rider within 2 working days."
+  ],
+  "rationale": "Under P8, return delivery is available only after the case status shows item_found; CS-670934 is still open, so the agent must check the case and tell the rider the team is still looking, arranging no delivery and giving no finding guarantees per P7 and P16. Identity must be verified with phone and email before any case detail is disclosed (P1), and the SGD 10 fee and address are only relevant once the item is confirmed found, so no request_lost_item_return call is made.",
+  "scenario_id": "sg_ride_hailing-s031",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "item_not_found_yet",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "formal and precise",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

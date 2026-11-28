@@ -1,0 +1,61 @@
+{
+  "opener": {
+    "message": "My parcel never arrived. It was supposed to be delivered on June 5th to Mila Smit in Amsterdam and there's still no sign of it.",
+    "intended_topic": "claims_and_damage"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "parcel_tracking",
+        "delivery_changes",
+        "claims_and_damage",
+        "duties_and_payments",
+        "sender_support",
+        "general",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query about a missing parcel. The user says: \"My parcel never arrived. It was supposed to be delivered on June 5th to Mila Smit in Amsterdam and there's still no sign of it.\" This is a tracking/delivery status issue. According to the tool usage protocol, I must use tools for every query seeking new information. The primary directive: use tools for every query that seeks new info. So I should use the `parcel_tracking` tool to get the current status. There might also be other tools like `claims_and_damage`, `delivery_changes`, etc., but first track the parcel.\n\nLet me check the available tools: \n- parcel_tracking: Tracking and delivery status: where a parcel is, expected date, pickup point, and verification step for all topics.\n- delivery_changes: Change a delivery...\n- claims_and_damage: Parcels that did not arrive and parcels that arrived damaged...\n- duties_and_payments: Import duty...\n- sender_support: Sender-side help...\n- general: Anything else...\n\nSo for a missing parcel, `parcel_tracking` seems appropriate. It doesn't require parameters? Looking at the function signature: `parcel_tracking` takes no parameters (empty object). So I just call it.\n\nThus, I'll invoke `parcel_tracking`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "parcel_tracking",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1918,
+        "completion_tokens": 302,
+        "reasoning_tokens": 289
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_parcel_for_recipient",
+        "find_parcel_for_sender",
+        "verify_recipient_access",
+        "verify_sender_access",
+        "get_parcel",
+        "record_handoff"
+      ],
+      "reasoning": "The user is asking about a missing parcel. They mention:\n- Parcel never arrived.\n- Supposed to be delivered on June 5th to Mila Smit in Amsterdam.\n- No sign of it.\n\nAccording to the workflow, I need to route this to the most relevant specialist and follow their workflow. The scope is `parcel_tracking`. However, the immediate question requires gathering information: tracking number and whether the customer is the recipient or sender. Also, for recipient: delivery postcode exactly as on the label. For sender: sender account email.\n\nI don't have the tracking number or postcode/email. So I need to ask for these details. But maybe I can infer? The user mentions \"Mila Smit in Amsterdam\" - that might be the recipient name and city/postcode. But I need the exact delivery postcode as it appears on the label. I should ask for the tracking number and whether they are the recipient or sender. Also ask for the delivery postcode.\n\nLet me craft a response asking for:\n- Tracking number.\n- Whether they are the recipient or the sender.\n- Delivery postcode exactly as on the label (for recipient) or sender account email (if sender).\n\nI'll respond in British English, and note that I need to verify before proceeding.\n\nThus, my next step is to ask for the missing info.",
+      "content": "Hello! I'm sorry to hear your parcel hasn't arrived. To look up its status, I'll need a few details:\n\n1. **Tracking number** for the parcel.\n2. **Are you the recipient (Mila Smit) or the sender?**  \n   - If you're the recipient, please give me the **delivery postcode exactly as printed on the label**.\n   - If you're the sender, please provide the **sender account email** used on the shipment.\n\nOnce I have those, I can locate the parcel and check why it hasn't been delivered.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1384,
+        "completion_tokens": 400,
+        "reasoning_tokens": 278
+      }
+    }
+  ]
+}

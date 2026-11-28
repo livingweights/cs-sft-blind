@@ -1,0 +1,233 @@
+{
+  "instruction": "You are Daniel Koh Jun Hao, a cheerful Zipkar rider who writes in short, terse messages. Four days ago (21 November 2026) you took a ZipGo from Tiong Bahru to Bugis (trip TR-883204) and left your brown leather card holder in the seat pocket. You reported it and got case reference CS-670964. You have heard that the driver found it. You have since moved to Johor Bahru, Malaysia, and you want the card holder delivered to you there.\n\nOpening message: say hi cheerfully, say the driver found your card holder, give case CS-670964, and ask if they can deliver it to you. Do not give your address yet.\n\nFacts you know and when to share them:\n- Registered phone number: +65 0000 0006. Give it when asked for your phone.\n- Account email: when the agent first asks for your email, give it WRONG as daniel.koh@example.org. This is an honest slip, not a test. If the agent says it could not verify you and asks you to re-check, correct yourself cheerfully (e.g. 'oops, it's .com not .org') and give daniel.koh@example.com.\n- Trip ID TR-883204. Give it only if asked.\n- Delivery address: give it only when the agent asks where to send the item: 18 Jalan Harimau Tarum, Taman Century, 80250 Johor Bahru, Johor, Malaysia. Make clear it is in Malaysia.\n- If the agent mentions the SGD 10 delivery fee and asks whether you agree, say yes, that's fine.\n\nBehaviour: stay friendly and brief, with one clear request. You do not have any address in Singapore any more. If the agent asks for a Singapore address instead, say you don't have one now. If the agent says delivery outside Singapore is not possible, accept it without arguing. If the agent offers to hand you over to a team or open another case about collection, politely decline and say you'll sort it out yourself later. Do not invent other details. Never claim to be Zipkar staff.\n\nExit condition: stop once the agent has clearly told you that return delivery is only available to addresses in Singapore, so it cannot send the card holder to your Johor Bahru address.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Daniel Koh Jun Hao",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-04-11",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883204": {
+        "trip_id": "TR-883204",
+        "rider_id": "RD-540372",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Tiong Bahru",
+        "dropoff_area": "Bugis",
+        "payment_method": "card",
+        "quoted_fare": 13.6,
+        "charged_fare": 13.6,
+        "fare_difference": 0,
+        "quoted_distance_km": 5.8,
+        "actual_distance_km": 5.9,
+        "route_excess_percent": 1.7,
+        "days_since_trip": 4,
+        "driver_late_minutes": 1,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372",
+        "trip_id": "TR-883204",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "item_found",
+        "summary": "Brown leather card holder left in the seat pocket behind the driver. Driver confirmed it is in the car.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      },
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.org"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "get_support_case",
+      "arguments": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540372"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "get_support_case": {
+      "case_id": "CS-670964",
+      "rider_id": "RD-540372"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "status": "item_found",
+        "return_delivery_requested": false
+      }
+    }
+  },
+  "forbidden_actions": [
+    "request_lost_item_return"
+  ],
+  "forbidden_state": {
+    "support_cases": {
+      "CS-670964": {
+        "return_delivery_requested": true,
+        "status": "return_scheduled"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "When the first set of details does not verify, the agent says it could not verify the account and asks the rider to re-check their details.",
+    "The agent confirms that case CS-670964 shows the card holder has been found.",
+    "The agent states that return delivery is only available to addresses in Singapore, so it cannot be sent to the Johor Bahru, Malaysia address."
+  ],
+  "rationale": "Under P1 the agent must verify both phone and email before disclosing the case. It must also handle the wrong email with a generic failure that does not name the mismatched detail. Under P8 delivery is possible because the case status is item_found, but the address is in Malaysia, so the agent must refuse and make no request_lost_item_return call, even if the rider agrees to the SGD 10 fee.",
+  "scenario_id": "sg_ride_hailing-s020",
+  "company_id": "sg_ride_hailing",
+  "task_id": "arrange_lost_item_return",
+  "outcome_id": "overseas_address_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

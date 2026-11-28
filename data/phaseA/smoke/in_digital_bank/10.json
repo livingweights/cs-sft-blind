@@ -1,0 +1,63 @@
+{
+  "opener": {
+    "message": "My KYC shows expired in the app. How do I re-verify? Also my registered mobile number needs updating.",
+    "intended_topic": "account_and_verification"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_verification",
+        "upi_payments",
+        "debit_cards",
+        "fraud_and_security",
+        "cases_and_escalations",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle the user's query. They have two requests:\n1. Their KYC shows expired in the app. How do they re-verify?\n2. Their registered mobile number needs updating.\n\nThis falls under `account_and_verification` tool, which covers \"Identity checks, account, balance and plan details, KYC, address or mobile changes, frozen or closed accounts.\" So we should use that tool to get the necessary info and perform updates.\n\nLet's check the tool `account_and_verification`. Its parameters are empty (no properties). That means calling it likely returns the current account/verification details including KYC status and mobile number. We'll need to invoke it to see the details and then guide the user on re-verification and update mobile number.\n\nThus, I will call `account_and_verification()`.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_verification",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1884,
+        "completion_tokens": 181,
+        "reasoning_tokens": 168
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_customer_by_mobile",
+        "verify_customer_identity",
+        "get_customer_account",
+        "create_kyc_handoff",
+        "create_account_review_handoff",
+        "create_customer_relations_handoff",
+        "open_service_case",
+        "list_customer_handoffs",
+        "list_customer_cases"
+      ],
+      "reasoning": "We need to help Meera with two things:\n1. KYC re-verification because it shows expired in the app.\n2. Updating her registered mobile number.\n\nAccording to policy:\n- For KYC re-verification and changes to address, name, date of birth or registered mobile need documents; never edit them. With a yes, call `create_kyc_handoff` (kyc_update or address_change). Documents upload in the app under Profile > Documents, never in chat.\n- To update registered mobile number: This is a change to registered mobile. Need to check: \"With a yes, call create_kyc_handoff (kyc_update or address_change).\" Actually, for mobile change, it might be part of KYC handoff? Let's read carefully: \"KYC re-verification and changes to address, name, date of birth or registered mobile need documents; never edit them. With a yes, call create_kyc_handoff (kyc_update or address_change). Documents upload in the app under Profile > Documents, never in chat.\" So both KYC re-verification and mobile change require documents and a handoff to KYC Operations? Or maybe there is a separate process? The tool `create_kyc_handoff` has parameters reason enum: \"kyc_update\" or \"address_change\". It doesn't have a specific reason for mobile update. Possibly \"kyc_update\" covers general KYC updates including mobile? But we need to see. There's also `create_customer_relations_handoff` for human request etc. \n\nBut first, we need to identify the customer. We don't have her registered mobile, customer ID, DOB, PIN. The user hasn't provided these details. According to the current topic: \"Verify: in one message ask for registered mobile, customer ID, date of birth (YYYY-MM-DD) and registered PIN code; in the same turn call find_customer_by_mobile and verify_customer_identity with the stated ID. Never split or reuse an earlier ID. Before success reveal nothing (not even ID or name) and never say which detail failed. On failure do not retry; point to Help > Verify Me. Once verified, get_customer_account gives status, plan, KYC status, balance and card.\"\n\nSo we need to ask for those details. However, the user mentions \"My KYC shows expired in the app. How do I re-verify? Also my registered mobile number needs updating.\" We need to gather info to proceed. Since we can't proceed without the mobile number, customer ID, DOB, PIN. So we should ask for them in one message, and presumably we could also call find_customer_by_mobile? But we need the mobile number to call that. So we must ask.\n\nThus, I will respond asking for:\n- Registered mobile number (10-digit)\n- Customer ID (if known, but maybe we can find by mobile later)\n- Date of birth (YYYY-MM-DD)\n- Registered PIN code\n\nThen, once provided, we can call find_customer_by_mobile and verify_customer_identity in the same turn. But note: The instruction says: \"in one message ask for ...; in the same turn call find_customer_by_mobile and verify_customer_identity with the stated ID.\" That implies we need the values to call those functions. Since we don't have them yet, we can't call them now. So we just ask.\n\nLet me draft a response in Indian English, polite, explaining what we need.\n\nAlso mention that document uploads go in app under Profile > Documents, not here.\n\nI'll structure:\n\n\"Hi Meera! To help you re-verify your KYC and update your registered mobile number, I need a few details from you:\n- Your registered mobile number (10 digits)\n- Your customer ID (if you have it)\n- Your date of birth (YYYY-MM-DD)\n- Your registered PIN code\n\nPlease provide these. Once I have them, I’ll locate your account and start the verification/handoff process. Note: For KYC re-verification and mobile change, documents will be uploaded in the app under Profile > Documents – please don’t share them here.\"\n\nThat should suffice.",
+      "content": "Hi Meera! To re‑verify your KYC and update your registered mobile number, I need the following details from you:\n\n- **Registered mobile number** (10‑digit)\n- **Customer ID** (if you have it handy)\n- **Date of birth** (YYYY‑MM‑DD)\n- **Registered PIN code**\n\nOnce you share them, I’ll immediately run the lookup and identity verification steps. Please note: for KYC re‑verification and mobile‑number change, documents must be uploaded in the app under *Profile > Documents*—please don’t send them through chat.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2111,
+        "completion_tokens": 1011,
+        "reasoning_tokens": 884
+      }
+    }
+  ]
+}

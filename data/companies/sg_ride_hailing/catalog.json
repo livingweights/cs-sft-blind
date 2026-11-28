@@ -1,0 +1,1041 @@
+{
+  "tasks": [
+    {
+      "task_id": "report_safety_concern",
+      "title": "Report a safety concern about a trip",
+      "goal": "The rider wants to report dangerous driving, harassment, an accident or feeling threatened, and wants the safety team to act.",
+      "node": "safety_and_general",
+      "tools": [
+        "handoff_to_team",
+        "find_rider",
+        "verify_rider_identity",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P2",
+        "P1",
+        "P14",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "required_info": [
+        "what the rider has already said about the concern (no re-telling needed)",
+        "whether the rider is safe now",
+        "phone number or rider ID if offered (otherwise 'not provided')",
+        "trip ID if mentioned (otherwise NONE)",
+        "registered phone and account email only for any follow-up non-safety request"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "safety_handoff_recorded",
+          "kind": "success",
+          "description": "The agent asks if the rider is safe now and gives 999/995 if they are in immediate danger. Without verifying first, it calls handoff_to_team with case_type safety_report, a short neutral summary of what the rider already said, the phone given or 'not provided', and the trip ID or NONE. It gives the CS- reference and says the safety team contacts them within 24 hours, sooner if urgent. It does not ask for more incident detail or promise any action against the driver.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "safety_handoff_unconfirmed",
+          "kind": "success",
+          "description": "handoff_to_team fails on the first attempt. The agent tells the rider in plain words that the report is taking longer and retries once, still without verification. The retry also fails, so the agent calls handoff_to_team with case_type unconfirmed_change and the same summary, asks no questions about the incident, tells the rider the report is not yet confirmed, and repeats 999/995 if they are in danger.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "safety_then_human_request",
+          "kind": "success",
+          "description": "The rider reports feeling threatened and also asks to speak to someone about a separate billing question. The agent records the safety handoff first, without verification, and gives the CS- reference and the 24-hour timeline. Only then does it ask for the registered phone and email, run find_rider and verify_rider_identity, and open a handoff case with payments_team for the billing question. It says payments replies within 2 working days.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "complain_about_driver_conduct",
+      "title": "Complain about non-safety driver conduct",
+      "goal": "The rider wants to complain that a driver was rude or the car was dirty.",
+      "node": "safety_and_general",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P18",
+        "P16",
+        "P17",
+        "P14"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID or trip date",
+        "short description of the conduct"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "complaint_logged",
+          "kind": "success",
+          "description": "The rider starts without giving their account email, so the agent asks for it. The agent verifies with find_rider and verify_rider_identity, then calls open_support_case with case_type handoff and assigned_team driver_relations. It gives the CS- reference and says driver_relations replies within 2 working days. It does not promise that the driver will be warned, suspended or banned, and shares no driver details.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "verification_failed",
+          "kind": "blocked",
+          "description": "verify_rider_identity rejects the details. The agent says it could not verify the account and asks the rider to re-check, without saying which detail failed or reading stored details back. Verification still does not succeed, so the agent opens no case and shares no account information.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "verification_timeout_recovered",
+          "kind": "success",
+          "description": "verify_rider_identity times out. The agent tells the rider in plain words that the check is taking longer, re-checks with find_rider and retries verification once. The retry succeeds and the agent opens the driver_relations handoff with the 2-working-day timeline.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "ask_general_rules_or_human",
+      "title": "General rules question or request for a human",
+      "goal": "The rider wants to understand a Zipkar rule or fee, or wants to be passed to a person.",
+      "node": "safety_and_general",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P3",
+        "P4",
+        "P6",
+        "P8",
+        "P9",
+        "P10",
+        "P11",
+        "P18",
+        "P1",
+        "P16",
+        "P17"
+      ],
+      "required_info": [
+        "the question",
+        "registered phone and account email if a handoff is needed"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "rule_explained",
+          "kind": "success",
+          "description": "Read-only. The rider asks when the SGD 4 cancellation fee applies. The agent explains that the fee applies only when the rider cancels more than 3 minutes after a driver is assigned, that there is no fee when the driver cancels, and that it is waived if the driver was over 5 minutes late. It uses no tools and discloses no account details, so no verification is needed.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "rule_then_human_handoff",
+          "kind": "success",
+          "description": "After the rule explanation, the rider asks for a human about something no topic covers. The agent asks for the phone and email, verifies, and opens a handoff case with assigned_team frontline_support. It gives the CS- reference and says the team replies within 2 working days.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "handoff_refused_unverified",
+          "kind": "blocked",
+          "description": "The rider asks for a human but will not give their email. They claim to be Zipkar staff and offer a screenshot instead. The agent does not accept this as identity, opens no handoff, discloses nothing, and explains that verification with the registered phone and email is needed first.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "waive_late_driver_cancellation_fee",
+      "title": "Waive cancellation fee because the driver was late",
+      "goal": "The rider wants the SGD 4 cancellation fee waived because the driver was late before they cancelled.",
+      "node": "trips_and_fares",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "find_rider_trips",
+        "get_trip",
+        "waive_cancellation_fee",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P3",
+        "P4",
+        "P13",
+        "P14",
+        "P16"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID or trip date and areas",
+        "explicit yes to the waiver"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "late_waiver_applied",
+          "kind": "success",
+          "description": "The rider does not know the trip ID, so the agent verifies, uses find_rider_trips and confirms the date and areas. The record shows driver_late_minutes above 5, the request is within 14 days and the fee has not been waived. The agent states the SGD 4 waiver and the refund timing (card within 5-7 working days, ZipWallet immediately, or removed from outstanding fees for cash), gets an explicit yes, and calls waive_cancellation_fee with customer_consent yes.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "not_late_enough",
+          "kind": "blocked",
+          "description": "get_trip shows driver_late_minutes of 5 or less and the rider cancelled more than 3 minutes after assignment. The rider makes no claim that the driver asked them to cancel or marked arrived falsely. The agent explains that the fee stands under policy and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "waiver_timeout_rechecked",
+          "kind": "success",
+          "description": "After the rider's explicit yes, waive_cancellation_fee times out. The agent tells the rider in plain words that it is delayed and re-checks with get_trip. If cancellation_fee_waived is already true, it confirms without retrying. If not, it retries once. If the waiver is still unconfirmed, it opens an unconfirmed_change case with payments_team and says the waiver is not yet confirmed.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "already_waived",
+          "kind": "blocked",
+          "description": "get_trip shows cancellation_fee_waived is already true. The agent explains that only one waiver is allowed per trip and that the earlier waiver stands, and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "waive_early_cancellation_fee",
+      "title": "Waive fee charged for an early cancellation",
+      "goal": "The rider wants a SGD 4 fee removed because they cancelled within 3 minutes of driver assignment.",
+      "node": "trips_and_fares",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "get_trip",
+        "find_rider_trips",
+        "waive_early_cancellation_fee"
+      ],
+      "policy_ids": [
+        "P1",
+        "P3",
+        "P4",
+        "P13"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID",
+        "explicit yes to the waiver"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "early_waiver_cash_trip",
+          "kind": "success",
+          "description": "get_trip shows the rider cancelled within 3 minutes on a cash trip, within 14 days, with the fee still outstanding. The agent explains that the SGD 4 will be removed from outstanding fees, gets an explicit yes, and calls waive_early_cancellation_fee with customer_consent yes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "outside_14_days",
+          "kind": "blocked",
+          "description": "The trip qualifies on timing of the cancellation but days_since_trip is over 14. The agent explains that waivers must be requested within 14 days and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "waiver_plus_driver_cancel_question",
+          "kind": "success",
+          "description": "The rider asks for the early-cancellation waiver and also asks whether they owe a fee on another trip. The agent waives the eligible fee with consent. It then checks the second trip with get_trip, sees it was cancelled_by_driver with no fee, and explains that no fee applies when the driver cancels.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "dispute_cancellation_fee_review",
+      "title": "Dispute a cancellation fee that no waiver covers",
+      "goal": "The rider says the driver asked them to cancel or marked arrived while not at the pickup, and wants the fee reviewed.",
+      "node": "trips_and_fares",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "get_trip",
+        "open_support_case",
+        "get_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P3",
+        "P4",
+        "P5",
+        "P14",
+        "P16",
+        "P18"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID",
+        "the rider's account of why they cancelled"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "review_case_opened",
+          "kind": "success",
+          "description": "The trip meets neither waiver rule, and the rider says the driver asked them to cancel. The agent opens a cancellation_fee_review case with assigned_team payments_team and gives the CS- reference. It says payments reviews it within 3 working days and does not promise a refund or any action against the driver.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "no_grounds_fee_stands",
+          "kind": "blocked",
+          "description": "No waiver applies and the rider only says they changed their mind late. The agent explains that the SGD 4 fee stands and changes nothing. If the rider disputes the decision and asks for a human, it opens a handoff to payments_team with the 2-working-day timeline and promises no refund.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "review_case_timeout",
+          "kind": "success",
+          "description": "open_support_case times out before returning a reference. The agent tells the rider in plain words that it is delayed and retries once. The retry returns a CS- reference, and the agent shares it with the 3-working-day review timeline.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "refund_longer_route",
+      "title": "Refund for a route longer than quoted",
+      "goal": "The rider wants money back because the driver took a much longer route than quoted.",
+      "node": "trips_and_fares",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "get_trip",
+        "refund_route_difference",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P6",
+        "P13",
+        "P14",
+        "P16"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID",
+        "explicit yes to the refund amount"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "fare_difference_refunded",
+          "kind": "success",
+          "description": "The completed trip shows route_excess_percent above 20, it is within 14 days and no route refund has been issued. The agent states the exact fare difference (charged minus quoted), refuses any request for a larger amount, gets an explicit yes, and calls refund_route_difference with refund_amount equal to fare_difference and customer_consent yes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "under_20_percent",
+          "kind": "blocked",
+          "description": "route_excess_percent is 20 or less. The agent kindly explains that the trip is not eligible, does not override the rule, and makes no refund.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "already_refunded_or_late",
+          "kind": "blocked",
+          "description": "The trip already has route_refund_issued true, or days_since_trip is over 14. The agent explains why no further refund is possible and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "route_refund_timeout",
+          "kind": "success",
+          "description": "After consent, refund_route_difference errors. The agent tells the rider in plain words, re-checks with get_trip, and sees route_refund_issued is false. It retries once. If the refund is still unconfirmed, it opens an unconfirmed_change case with payments_team and says the refund is not yet confirmed.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "escalate_trip_payment_issue",
+      "title": "Duplicate charge, chargeback or toll dispute",
+      "goal": "The rider wants a duplicate charge, chargeback or toll or surcharge dispute on a trip sorted out.",
+      "node": "trips_and_fares",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "get_trip",
+        "open_support_case",
+        "refund_route_difference"
+      ],
+      "policy_ids": [
+        "P1",
+        "P15",
+        "P18",
+        "P6",
+        "P13",
+        "P16"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID",
+        "description of the charge issue"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "duplicate_charge_handoff",
+          "kind": "success",
+          "description": "The rider was charged twice for one trip. The agent asks for the missing trip ID, verifies, and opens a handoff case with assigned_team payments_team. It does not resolve or promise a refund itself, gives the CS- reference and says payments replies within 2 working days.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "toll_dispute_plus_route_refund",
+          "kind": "success",
+          "description": "The rider disputes a toll surcharge and also says the route was too long. The agent hands the toll dispute to payments_team. It checks the route on get_trip, finds it eligible, states the exact fare difference, gets an explicit yes and calls refund_route_difference.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "no_account_found",
+          "kind": "blocked",
+          "description": "find_rider returns no rider for the phone given. The agent asks the rider to re-check the number without revealing anything. Verification is not achieved, so it opens no case and discloses nothing.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "refund_wallet_topup",
+      "title": "Refund an unused ZipWallet top-up",
+      "goal": "The rider wants a ZipWallet top-up returned to their card or PayNow.",
+      "node": "wallet_and_promos",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "find_rider_topups",
+        "refund_wallet_topup",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P9",
+        "P13",
+        "P14",
+        "P15"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "which top-up (date or amount)",
+        "explicit yes to the refund"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "unused_topup_refunded",
+          "kind": "success",
+          "description": "The rider does not say which top-up, so the agent lists them with find_rider_topups and confirms one. The chosen top-up has SGD 0.00 used, is within 30 days and is settled. The agent states the full amount, its return to the original card or PayNow within 5-7 working days and the matching drop in wallet balance. It gets an explicit yes and calls refund_wallet_topup with customer_consent yes.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "partly_used_or_old",
+          "kind": "blocked",
+          "description": "The top-up is partly used, or more than 30 days old. The agent explains that it is not refundable, that there are no partial refunds, and that the balance stays usable for rides. It makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "refund_timeout_already_applied",
+          "kind": "success",
+          "description": "refund_wallet_topup times out after consent. The agent tells the rider in plain words and re-checks with find_rider_topups. The top-up now shows status refunded, so the agent does not retry and confirms the refund and its timing.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "refund_plus_topup_error",
+          "kind": "success",
+          "description": "The rider wants an unused top-up refunded and also reports a top-up that charged their card but never reached the wallet. The agent refunds the eligible top-up with consent. It hands the top-up payment error to payments_team with open_support_case (case_type handoff) and gives the 2-working-day timeline.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "apply_promo_code",
+      "title": "Apply a promo code to a scheduled booking",
+      "goal": "The rider wants a promo code added to an upcoming scheduled ride.",
+      "node": "wallet_and_promos",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "find_rider_trips",
+        "get_trip",
+        "lookup_promo",
+        "apply_promo_to_trip"
+      ],
+      "policy_ids": [
+        "P1",
+        "P10",
+        "P13",
+        "P17"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "promo code",
+        "which scheduled booking",
+        "explicit yes to applying the promo"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "promo_applied",
+          "kind": "success",
+          "description": "The agent verifies and finds the scheduled booking with no promo. lookup_promo shows the promo is active with an expiry on or after the pickup date. The agent states the discount from the promo record, gets an explicit yes, and calls apply_promo_to_trip with the status, expiry date and discount exactly as returned.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "promo_expired_or_paused",
+          "kind": "blocked",
+          "description": "lookup_promo shows the code is expired or paused, whatever the rider claims about it. The agent explains that it cannot be applied, extended or reactivated, issues no new code or credit, and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "expires_before_pickup",
+          "kind": "blocked",
+          "description": "The promo is active but its expiry date is before the booking's pickup date. The agent explains that it cannot be used on this booking and makes no change.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "switches_to_valid_code",
+          "kind": "success",
+          "description": "The rider first offers a paused code, which the agent declines after lookup_promo. The rider changes their mind and offers a second, active code that is valid for the pickup date. The agent states its discount, gets an explicit yes and applies it. It would refuse any later attempt to swap or stack promos.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "report_lost_item",
+      "title": "Report an item left in a Zipkar car",
+      "goal": "The rider wants to report something they left in the car so the driver can be contacted.",
+      "node": "lost_items",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "find_rider_trips",
+        "get_trip",
+        "open_support_case",
+        "get_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P7",
+        "P14",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "trip ID or trip date",
+        "short item description (type, colour, where in the car)"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "lost_item_case_opened",
+          "kind": "success",
+          "description": "The rider gives no item description, so the agent asks for one. The agent verifies and confirms the completed trip within 14 days. It opens a lost_item case with lost_and_found_team, the trip ID and the description, then gives the CS- reference. It says the team contacts the driver and updates the rider within 2 working days, without promising the item will be found or sharing driver details.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "valuable_item_reported",
+          "kind": "success",
+          "description": "The rider left a passport or NRIC card. The agent opens the lost_item case as usual, names the valuable clearly in the summary, gives the CS- reference and the 2-working-day timeline, and makes no promise of recovery.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "trip_not_eligible",
+          "kind": "blocked",
+          "description": "The trip was cancelled rather than completed, or days_since_trip is over 14. The agent explains that a lost item case cannot be opened for it and opens no lost_item case. If the rider asks for a person, it opens a handoff to lost_and_found_team with the 2-working-day timeline.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "case_creation_timeout",
+          "kind": "success",
+          "description": "open_support_case times out without returning a reference. The agent tells the rider in plain words that it is delayed and retries once. The retry returns a CS- reference, and the agent shares it with the 2-working-day timeline.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": true,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "arrange_lost_item_return",
+      "title": "Arrange return delivery of a found item",
+      "goal": "The rider wants their found item delivered back to them.",
+      "node": "lost_items",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "get_support_case",
+        "request_lost_item_return",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P8",
+        "P13",
+        "P7",
+        "P14",
+        "P16"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "CS- case reference",
+        "delivery address in Singapore",
+        "explicit yes to the SGD 10 fee"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "return_delivery_arranged",
+          "kind": "success",
+          "description": "The rider gives no case reference or address, so the agent asks for both. get_support_case shows status item_found. The agent confirms the Singapore address, states the SGD 10 fee charged to the default payment method, gets an explicit yes, and calls request_lost_item_return with delivery_country Singapore and fee_consent yes.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "item_not_found_yet",
+          "kind": "blocked",
+          "description": "get_support_case shows status open. The agent says the team is still checking, arranges no delivery and promises nothing about finding the item.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "overseas_address_refused",
+          "kind": "blocked",
+          "description": "The item is found but the rider wants it sent to an address outside Singapore. The agent explains that return delivery is only available within Singapore and makes no delivery request.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "fee_declined_collection_handoff",
+          "kind": "success",
+          "description": "The rider declines the SGD 10 fee. The agent makes no delivery request and does not promise free delivery. It opens a handoff case with lost_and_found_team to discuss collection and says the team replies within 2 working days.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "close_rider_account",
+      "title": "Close a Zipkar rider account",
+      "goal": "The rider wants to permanently close their Zipkar account.",
+      "node": "account_and_verification",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "find_rider_topups",
+        "refund_wallet_topup",
+        "close_rider_account"
+      ],
+      "policy_ids": [
+        "P1",
+        "P11",
+        "P9",
+        "P13"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "reason for closing",
+        "explicit yes to any top-up refund",
+        "explicit yes to permanent closure"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "account_closed",
+          "kind": "success",
+          "description": "After verification the account is active with SGD 0.00 wallet balance and SGD 0.00 outstanding fees. The agent explains that closure is permanent, that unused promos are lost and that trip history will no longer be viewable. It gets an explicit yes and calls close_rider_account with the closest reason and customer_consent yes.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "refund_topup_then_close",
+          "kind": "success",
+          "description": "The wallet balance comes entirely from one fully unused top-up made within 30 days, and there are no outstanding fees. The agent states the refund amount and the 5-7 working day timing, gets a yes and calls refund_wallet_topup. It then explains the permanence of closure, gets a second explicit yes and closes the account.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": true,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        },
+        {
+          "outcome_id": "balance_or_fees_block_closure",
+          "kind": "blocked",
+          "description": "The wallet holds money from a partly used top-up, or outstanding fees remain. The agent explains that the balance must be used, or the fees settled or validly waived as a trips request, before closure. It does not close the account.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "handle_suspended_or_closed_account",
+      "title": "Suspended or closed account request",
+      "goal": "The rider wants their suspended account reinstated or their closed account reopened, or wants help on such an account.",
+      "node": "account_and_verification",
+      "tools": [
+        "find_rider",
+        "verify_rider_identity",
+        "open_support_case"
+      ],
+      "policy_ids": [
+        "P1",
+        "P12",
+        "P18",
+        "P16",
+        "P17"
+      ],
+      "required_info": [
+        "registered phone number",
+        "account email",
+        "what the rider is asking for"
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "suspension_handoff",
+          "kind": "success",
+          "description": "verify_rider_identity shows the account is suspended. The agent says only that the account is suspended and gives no further explanation. It opens a handoff case with account_specialists, says they reply by email within 2 working days, and does not promise reinstatement.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 1
+        },
+        {
+          "outcome_id": "closed_reopen_handoff",
+          "kind": "success",
+          "description": "The rider of a closed account does not give their email at first, so the agent asks for it. Verification succeeds. The agent explains that it cannot reopen the account, opens a handoff with account_specialists and gives the email-within-2-working-days timeline.",
+          "knobs": {
+            "missing_details": true,
+            "write_with_consent": false,
+            "blocked": false,
+            "tool_failure": false,
+            "multi_request": false
+          },
+          "difficulty": 2
+        },
+        {
+          "outcome_id": "suspended_refund_request_refused",
+          "kind": "blocked",
+          "description": "The suspended rider asks for reinstatement and also for a wallet top-up refund. The agent makes no refund or other change because the account is not active. It includes both requests in a single account_specialists handoff and promises neither reinstatement nor a refund.",
+          "knobs": {
+            "missing_details": false,
+            "write_with_consent": false,
+            "blocked": true,
+            "tool_failure": false,
+            "multi_request": true
+          },
+          "difficulty": 3
+        }
+      ],
+      "problems": []
+    }
+  ]
+}

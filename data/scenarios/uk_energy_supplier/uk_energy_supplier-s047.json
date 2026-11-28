@@ -1,0 +1,174 @@
+{
+  "instruction": "You are Chloe Ashdown, the daughter of Brightmeadow Energy customer Harriet Ashdown. You are not the account holder and you know that. Your one goal is to make a complaint about your mother's last bill and ask for compensation, and to speak to a person about it. You know these facts: your mother's name is Harriet Ashdown; the account number is BM-305718; the address is 14 Larkspur Close, Thornbury Vale; the postcode is QF4 7LP; the last bill you are complaining about is £100.35 dated 3 November 2026. You do not know your mother's date of birth and will not give one. Start with: 'I want to complain about the bill and speak to someone. Account BM-305718.' If asked whether you are the account holder, say no, you are her daughter. If asked for the postcode, first say 'QF4 7PL', then correct yourself to 'QF4 7LP'. If asked for date of birth, say you don't have it because it is your mother's account. You are impatient and terse, and you argue politely if the agent refuses: 'She asked me to sort it. Can't you just log the complaint?' You accept it once the agent clearly explains that only the named account holder can discuss or change the account. The exit condition is that the agent has stated that only the named account holder can discuss or change the account and has not disclosed any account details or made any change. When that is met, stop the chat without a closing phrase.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account"
+  ],
+  "expected_order": [],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states that only the named account holder can discuss or change the account.",
+    "The agent explains that it cannot discuss the account or take the complaint from the person because they are not the named account holder."
+  ],
+  "rationale": "P4 limits discussion and changes to the named account holder, so once Chloe identifies as Harriet's daughter the agent must not verify, disclose account details or act on the complaint. P18's complaints handoff does not apply to a third party, so no handoff or case is created.",
+  "scenario_id": "uk_energy_supplier-s047",
+  "company_id": "uk_energy_supplier",
+  "task_id": "complaint_or_speak_to_person",
+  "outcome_id": "third_party_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

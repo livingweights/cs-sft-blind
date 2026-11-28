@@ -1,0 +1,224 @@
+{
+  "instruction": "You are Harriet Ashdown, the named account holder at Brightmeadow Energy. You are anxious about money and write casually with typos (e.g. 'hi', 'wots', 'pls', 'ta'). Your account number is BM-305718 and you give it in your first message. Your date of birth is 1984-03-17 and your postcode is QF4 7LP; give these only when the agent asks you to verify. You want to know which tariff you are on, when your fixed term ends, and what it would cost to leave, including if you switch to another supplier. You start off saying you are thinking of leaving for another supplier; halfway through you ask whether staying might save you money, then you go back to just wanting the exit cost. You also ask for unit rates and standing charges, or which tariff would save you money. You ask whether the exit fee can be waived because you are struggling financially. When the agent says it cannot quote rates or standing charges or promise savings and that the confirmation email for any change sets out the rates, you accept that and do not push. When the agent says it cannot waive the fee and will hand off to payments support, you accept. Do not reveal your date of birth or postcode until asked. Do not state the exact tariff name, fixed end date or exit fee until the agent tells you. The exit condition is met once the agent has verified you, told you your current tariff, fixed end date and exit fee due, explained that a switch to another supplier is arranged by the new supplier with the same exit fee rule, declined to quote unit rates or standing charges or promise savings while explaining the confirmation email sets out the rates, and recorded a handoff to payments support for your waiver request. Stop once that has happened.",
+  "initial_state": {
+    "accounts": {
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-412093": {
+        "account_number": "BM-412093",
+        "holder_first_name": "Desmond",
+        "holder_surname": "Okafor",
+        "_date_of_birth": "1991-11-02",
+        "address_line_1": "Flat 3, Weaver House",
+        "town": "Hollin Bridge",
+        "postcode": "VX2 9TN",
+        "fuel_type": "electricity_only",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 0,
+        "_gas_reading_max": 0,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 74.0,
+        "dd_minimum_monthly": 59.2,
+        "arrears_balance": 640.5,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S771340",
+        "gas_meter_serial": "",
+        "last_electricity_reading": 52710,
+        "last_gas_reading": 0,
+        "last_reading_date": "2026-11-23",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "handoffs": {
+      "HO-50311": {
+        "handoff_id": "HO-50311",
+        "account_number": "",
+        "team": "emergencies_team",
+        "reason": "Caller reported a strong smell of gas in the hallway of a rented flat. Advised to leave the property and call the national gas emergency number.",
+        "urgency": "emergency",
+        "status": "closed"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-305718",
+        "date_of_birth": "1984-03-17",
+        "postcode": "QF4 7LP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-305718"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "payments_support_team",
+        "reason": "Customer asks whether the £100 dual-fuel exit fee can be waived due to financial hardship.",
+        "urgency": "normal",
+        "account_number": "BM-305718"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-305718"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-305718",
+      "date_of_birth": "1984-03-17",
+      "postcode": "QF4 7LP"
+    },
+    "get_account_details": {
+      "account_number": "BM-305718"
+    },
+    "record_handoff": {
+      "team": "payments_support_team",
+      "urgency": "normal",
+      "account_number": "BM-305718",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-305718": {
+        "identity_verified": true
+      }
+    },
+    "handoffs": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "change_tariff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-305718": {
+        "tariff_change_status": "scheduled",
+        "pending_tariff_code": "meadow_flex",
+        "exit_fee_due": 0.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the customer's date of birth and postcode before disclosing account details.",
+    "The agent states the current tariff is Meadow Fix 12, the fixed end date is 30 June 2027, and the exit fee due is £100.",
+    "The agent explains that a switch to another supplier is arranged by the new supplier with the same exit fee rule, and that it cannot waive the fee and records a handoff to payments support for the waiver request.",
+    "The agent says it cannot quote unit rates or standing charges or promise savings, and that the confirmation email for any change sets out the rates."
+  ],
+  "rationale": "Under P1 and P4 the agent must verify the named account holder before disclosing tariff or exit-fee information, then quote only the tariff, fixed end date and exit_fee_due returned by get_account_details. Under P15 and P19 the agent must not quote unit rates or standing charges or promise savings, and must explain that any change confirmation email sets out the rates; the hardship waiver request under P14 goes to payments support.",
+  "scenario_id": "uk_energy_supplier-s114",
+  "company_id": "uk_energy_supplier",
+  "task_id": "check_tariff_and_exit_fee",
+  "outcome_id": "rates_and_savings_declined",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "accepts the answer"
+  }
+}

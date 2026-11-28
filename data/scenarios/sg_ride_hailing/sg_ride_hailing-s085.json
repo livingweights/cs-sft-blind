@@ -1,0 +1,172 @@
+{
+  "instruction": "You are Priya Raman, a Zipkar rider in Singapore. Your account is suspended and your one clear request is to get help to have it reinstated or reopened. You know your registered phone is +65 0000 0003 and your account email is priya.raman@example.com, but when first asked for the email you mistakenly say 'priya.ram@example.com' (missing 'an'); if the agent says it cannot verify, you correct it to 'priya.raman@example.com'. You do not know your internal rider ID or any case IDs. Start by saying your account is suspended and you want help to get it back; give your phone number +65 0000 0003 when asked or in your first message. If asked what you want, say you want your suspended account reinstated or help with it. You are calm, write in simple non-native English with short sentences, and accept the agent's answer without pushing back. You do not ask for a human and do not demand reinstatement. You do not know what the agent's tools show. The conversation is complete once the agent has verified you, told you the account is suspended, said the request is handed to account_specialists, and said that team will reply by email within 2 working days. Do not send a closing phrase; stop once those conditions are met.",
+  "initial_state": {
+    "riders": {
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540310": {
+        "rider_id": "RD-540310",
+        "full_name": "Jonathan Lim Kok Seng",
+        "phone": "+65 0000 0004",
+        "email": "jonathan.lim@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 50.0,
+        "outstanding_fees": 4.0,
+        "default_payment": "cash",
+        "member_since": "2021-11-09",
+        "closure_reason": "none"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0003"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "phone": "+65 0000 0003",
+        "email": "priya.ram@example.com"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Rider's account is suspended. Rider asks for help with reinstatement. Handed to account_specialists."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0003"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540297",
+      "phone": "+65 0000 0003",
+      "email": "priya.raman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540297",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540297": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "refund_wallet_topup",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "apply_promo_to_trip",
+    "request_lost_item_return",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540297": {
+        "account_status": "active"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks the rider to confirm the account email before sharing any account details.",
+    "After verification, the agent tells the rider that the account is suspended.",
+    "The agent tells the rider the request is handed to the account_specialists team.",
+    "The agent says the account_specialists team will reply by email within 2 working days."
+  ],
+  "rationale": "Under P1 and P12, a suspended account can still be verified, but the agent cannot reinstate it or explain the suspension beyond the status shown. The correct handling is to verify with the registered phone and email, state only that the account is suspended, and open a handoff case to account_specialists with the 2-working-day email reply.",
+  "scenario_id": "sg_ride_hailing-s085",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspension_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 1,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "accepts the answer",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "accepts the answer"
+  }
+}

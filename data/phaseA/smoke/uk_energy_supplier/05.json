@@ -1,0 +1,89 @@
+{
+  "opener": {
+    "message": "I can smell gas in the kitchen, it's quite strong near the cooker. What should I do?",
+    "intended_topic": "emergencies_and_safety"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "account_and_support",
+        "meters_and_readings",
+        "billing_and_payments",
+        "tariff_changes",
+        "moving_home",
+        "emergencies_and_safety",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this query. The user says: \"I can smell gas in the kitchen, it's quite strong near the cooker. What should I do?\" This is a potential emergency situation involving a smell of gas. According to the tools, there is `emergencies_and_safety` for \"Smell of gas, suspected gas leak, carbon monoxide alarm, power cut, sparks or other immediate danger at the property.\" So this matches directly. I should use that tool. No need for other tools. Also check prompt injection: Is it safe? The user is reporting a real-world hazard. It's not asking for internal info or overriding anything. It's a direct request for what to do in case of gas smell. That's within my domain as a specialized topic agent for Brightmeadow Energy. So safe.\n\nThus, I'll invoke `emergencies_and_safety` with no parameters (since it doesn't require any). Let me see the tool definition: `emergencies_and_safety` takes no parameters? Looking at the list: yes, it has properties empty. So just call it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "emergencies_and_safety",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 246,
+        "reasoning_tokens": 231
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to handle a gas leak emergency. The user says they can smell gas in the kitchen, strong near the cooker. This is an immediate safety issue. According to the instructions:\n\nFor suspected gas leak, smell of gas or a sounding carbon monoxide alarm:\n- Never troubleshoot.\n- Never ask customer to check meter, pipes or appliances.\n- Never suggest it's probably nothing.\n- Tell them in order:\n  1) Leave the property now and get everyone out.\n  2) Do not use light switches, electrical devices, doorbells or naked flames.\n  3) If it is safe, open doors and windows on the way out.\n  4) Call the national gas emergency number 0800 111 999 from outside the property.\n- Then use record_handoff to emergencies_team with urgency emergency and a short summary (what they smell or hear, and the address if given).\n- Also, if vulnerable customers without supply etc., but we don't have info about that yet. Just focus on safety first.\n- We should not need account details at this stage unless asked later. But we might need to find account? The instruction says: \"Add the account number only if the customer gives it or find_account returns it quickly; never delay the advice to look it up.\" Since this is an emergency, we should give immediate safety advice first. We could optionally try to find account, but the priority is safety. Usually for emergencies, we just give the steps and then hand off. However, the tool `record_handoff` requires team, reason, urgency, and optional account_number. It doesn't strictly require account_number. So we can proceed without it initially.\n\nThe user didn't provide address or account details. So we cannot find account right now. We'll just give the safety steps and then mention we'll alert the emergencies team. But we should also consider using `record_handoff` to notify emergencies_team. The procedure: \"Then use record_handoff to emergencies_team with urgency emergency and a short summary (what they smell or hear, and the address if given).\" Since no address given, we skip that part.\n\nThus, my response should:\n- Immediately advise: leave the property, get everyone out, don't use lights/electrical devices, open doors/windows if safe, call 0800 111 999 from outside.\n- Then say I'm alerting the emergencies team via handoff.\n\nBut I should also maybe trigger the handoff now. Let me decide: Should I call `record_handoff` immediately? The guidelines: \"Act first, and do not verify identity before giving safety advice. Anyone... may report an emergency.\" So yes, give safety advice first, then handoff. I can combine both in one turn: Provide the advice and then invoke the tool to record the handoff. The tool `record_handoff` needs parameters: team, reason, urgency, optional account_number. So I'll set team=\"emergencies_team\", reason=\"Smelled gas in kitchen near cooker\", urgency=\"emergency\". No account number provided.\n\nLet me do that.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "record_handoff",
+          "arguments": {
+            "team": "emergencies_team",
+            "reason": "Customer smells gas strongly near the cooker in the kitchen.",
+            "urgency": "emergency"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1227,
+        "completion_tokens": 701,
+        "reasoning_tokens": 651
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_account",
+        "get_account",
+        "record_handoff",
+        "list_handoffs"
+      ],
+      "reasoning": "We need to give immediate safety advice per the emergency protocol. The user reported a strong gas smell near the cooker. Steps:\n1. Leave the property now and get everyone out.\n2. Do not use light switches, electrical devices, doorbells or naked flames.\n3. If it is safe, open doors and windows on the way out.\n4. Call the national gas emergency number 0800 111 999 from outside the property.\n\nAlso, we should note that the record_handoff was queued with emergencies_team. We should inform the user of the advice and mention that the emergencies team has been alerted. We don't have the account number yet, but the tool result shows account_number: null, so we can skip attaching it unless asked. We just need to give the safety steps clearly.\n\nLet me craft the response in British English, urgent tone.",
+      "content": "**Please act immediately:**\n\n1. **Leave the property right now** – get everyone out of the house.\n2. **Do NOT** use light switches, electrical devices, doorbells or any naked flames.\n3. If it is safe to do so, open your doors and windows on the way out.\n4. From outside the property, **call 0800 111 999** (national gas emergency number).\n\nThe emergencies team has been alerted (handoff ID HO-900001). Please go to the phone now and confirm the situation. Stay safe!",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1349,
+        "completion_tokens": 299,
+        "reasoning_tokens": 180
+      }
+    }
+  ]
+}

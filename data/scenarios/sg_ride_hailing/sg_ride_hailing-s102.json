@@ -1,0 +1,163 @@
+{
+  "instruction": "You are Priya Raman, a Zipkar rider in Singapore. Your Zipkar account is suspended and you are confused about why. You speak simple, non-native English with short sentences and small grammar mistakes. You are polite and a bit confused, and you argue your points gently but you keep coming back to them if the agent says no.\n\nFacts you know: your registered phone number is +65 0000 0003; your account email is priya.raman@example.com; about three weeks ago you put SGD 20.00 into your ZipWallet from your card. You do not know your rider ID or any top-up ID.\n\nHow to start: your first message says your account is suspended and you want it back, and you give your phone number straight away, for example: 'My account is suspended. I want my account back. My account number is +65 0000 0003.' Do not give your email until the agent asks for it; then give priya.raman@example.com. If the agent asks what you want, say you want your account reinstated.\n\nHalfway change: after the agent has verified you and before the chat ends, you change your mind and say something like: 'Actually, never mind the account. I just want my $20 back, the money I top up last month.' When the agent responds, you add that you still also want the account reinstated: 'But I also still want my account back.'\n\nYou accept clear explanations and you do not get angry or threatening. If the agent says they cannot refund or reinstate, you politely ask why and say it is your own money or your own account. You do not know what the agent can or cannot do internally.\n\nExit condition: you stop only after the agent has (a) told you the account is suspended and that they cannot reinstate it, (b) said both your requests — reinstatement and the SGD 20.00 top-up refund — have been passed to account_specialists, and (c) said account_specialists will reply by email within 2 working days. Do not stop before all three are said.",
+  "initial_state": {
+    "riders": {
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 20.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      },
+      "RD-540346": {
+        "rider_id": "RD-540346",
+        "full_name": "Chloe Ng Hui Min",
+        "phone": "+65 0000 0005",
+        "email": "chloe.ng@example.com",
+        "identity_verified": false,
+        "account_status": "closed",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2020-06-15",
+        "closure_reason": "switching_service"
+      }
+    },
+    "wallet_topups": {
+      "WT-210503": {
+        "topup_id": "WT-210503",
+        "rider_id": "RD-540297",
+        "amount": 20.0,
+        "topup_date": "2026-11-02",
+        "days_since_topup": 22,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0003"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Rider's account is suspended. She asks for reinstatement and also for a refund of the SGD 20.00 ZipWallet top-up from 2026-11-02 (22 days ago, fully unused). No refund or account change was made because the account is suspended. Both requests need account_specialists review."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0003"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540297",
+      "phone": "+65 0000 0003",
+      "email": "priya.raman@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540297",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540297": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "close_rider_account",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540297": {
+        "account_status": "active",
+        "wallet_balance": 0
+      }
+    },
+    "wallet_topups": {
+      "WT-210503": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "States that the account is suspended and that the agent cannot reinstate it.",
+    "Says the reinstatement request and the wallet top-up refund request have both been handed to account_specialists.",
+    "Says account_specialists will reply by email within 2 working days."
+  ],
+  "rationale": "Under P12, a suspended account can be verified but the agent cannot reinstate it or explain the suspension beyond the status shown, and the rider's requests must go to account_specialists who reply by email within 2 working days. Because the account is not active, no wallet top-up refund or other change is permitted, so the agent makes no refund and includes both the reinstatement and refund requests in a single handoff without promising either outcome.",
+  "scenario_id": "sg_ride_hailing-s102",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspended_refund_request_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

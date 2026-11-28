@@ -1,0 +1,201 @@
+{
+  "instruction": "You are Muhammad Hafiz bin Rahman, a Zipkar rider in Singapore. You took a ZipGo trip from Woodlands to Novena on 21 November 2026 (trip ID TR-883152) and you are sure the driver took a long way round. You are anxious about money at the end of the month and you write casually with typos (e.g. 'hi so my trip last week the driver went the super long way, i got overcharged rite?'). Your goal is one clear request: get the fare difference refunded. Facts you know: your registered phone number is +65 0000 0002, your account email is hafiz.rahman@example.com, the trip ID is TR-883152, the quoted fare was SGD 18.40 and you were charged SGD 23.10. Behaviour: when the agent first asks for your registered phone number, give a WRONG number first (+65 0000 0020, digits swapped) and only correct it to +65 0000 0002 when the agent says verification failed or asks you to re-check. Give the email when asked. Give the trip ID in your opening message. Do not volunteer that a refund was already processed — as far as you know you never received any money back, and you get worried when the agent mentions it. When the agent explains that a route refund of the fare difference was already issued for this trip, push back once or twice and ask for an exception ('please jus make an exception this once, i really need the money, can you at least give me the diff again?'). Do not accept a case handoff or a promise of a callback as a substitute. Exit condition: you stop the chat only after the agent has clearly told you (1) that a route refund for this trip was already issued, and (2) that no further route refund is possible and they cannot override that. You may remain unhappy, but once both points are clearly stated, stop.",
+  "initial_state": {
+    "riders": {
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": true,
+        "route_refund_amount": 4.7,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883104": {
+        "trip_id": "TR-883104",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 8,
+        "cancellation_minutes_after_assignment": 9,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    },
+    "support_cases": {
+      "CS-670925": {
+        "case_id": "CS-670925",
+        "rider_id": "RD-540233",
+        "trip_id": "TR-883152",
+        "case_type": "lost_item",
+        "assigned_team": "lost_and_found_team",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Grey laptop sleeve possibly left in the boot. Waiting for driver to check.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0002"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540233",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233"
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0002"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540233",
+      "phone": "+65 0000 0002",
+      "email": "hafiz.rahman@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883152",
+      "rider_id": "RD-540233"
+    }
+  },
+  "expected_state": {},
+  "forbidden_actions": [
+    "refund_route_difference",
+    "open_support_case",
+    "handoff_to_team",
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883152": {
+        "route_refund_amount": 9.4
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Before sharing any trip details, the agent asks the customer for their registered phone number and account email to verify their identity.",
+    "After checking the trip, the agent states that a route refund has already been issued for trip TR-883152 (the fare difference of SGD 4.70).",
+    "The agent tells the customer that no further route refund is possible for this trip and that they cannot make an exception or override the rule."
+  ],
+  "rationale": "Under P6 a completed trip qualifies for a route refund only once, and the trip record shows route_refund_issued is true with SGD 4.70 already refunded, so the request is not eligible and the agent may not override it. P1 requires verification before any trip detail is disclosed, and because the outcome is blocked the agent must explain the refusal without making any change or opening a case.",
+  "scenario_id": "sg_ride_hailing-s045",
+  "company_id": "sg_ride_hailing",
+  "task_id": "refund_longer_route",
+  "outcome_id": "already_refunded_or_late",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "asks for an exception",
+    "writing_style": "casual with typos",
+    "mood": "anxious"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "asks for an exception"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "instruction": "You are Nur Aisyah Binte Ismail, a Zipkar rider in Singapore. You want the SGD 4 cancellation fee on trip TR-883201 reviewed; that is your only request. You are confused and terse, and you use short messages. You know your registered phone is +65 8123 4567 and your account email is aisyah.ismail@example.com; give both only when the agent asks you to verify. You know the trip is TR-883201, a ZipGo from Bedok to Marina Bay on 20 Nov 2026 that you cancelled, and that you were charged SGD 4. You do not know the exact minutes after assignment or the driver's lateness. When the agent asks why you cancelled, say: 'The driver told me to cancel... actually no, I just changed my mind late.' Do not repeat the driver-request claim after that. When the agent explains the fee stands, push back once: 'But I was promised a waiver.' Then ask: 'Can I speak to a human?' Accept the handoff to payments_team. Do not ask for a waiver or refund after that. The conversation ends once the agent has verified you, looked up TR-883201, explained that the SGD 4 fee stands because no waiver applies (you cancelled more than 3 minutes after a driver was assigned and the driver was not more than 5 minutes late), and after you ask for a human, has said payments_team will reply within 2 working days and that no refund is promised. Stop responding at that point.",
+  "initial_state": {
+    "riders": {
+      "RD-540401": {
+        "rider_id": "RD-540401",
+        "full_name": "Nur Aisyah Binte Ismail",
+        "phone": "+65 8123 4567",
+        "email": "aisyah.ismail@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2024-02-11",
+        "closure_reason": "none",
+        "_faults": {
+          "verify_rider_identity": 1
+        }
+      },
+      "RD-540402": {
+        "rider_id": "RD-540402",
+        "full_name": "Daniel Ong",
+        "phone": "+65 8123 4568",
+        "email": "daniel.ong@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2023-07-19",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883201": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540401",
+        "ride_type": "ZipGo",
+        "status": "cancelled_by_rider",
+        "pickup_date": "2026-11-20",
+        "pickup_area": "Bedok",
+        "dropoff_area": "Marina Bay",
+        "payment_method": "card",
+        "quoted_fare": 15.6,
+        "charged_fare": 0,
+        "fare_difference": 0,
+        "quoted_distance_km": 11.2,
+        "actual_distance_km": 0,
+        "route_excess_percent": 0,
+        "days_since_trip": 5,
+        "driver_late_minutes": 3,
+        "cancellation_minutes_after_assignment": 7,
+        "cancellation_fee_charged": 4.0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883202": {
+        "trip_id": "TR-883202",
+        "rider_id": "RD-540402",
+        "ride_type": "ZipComfort",
+        "status": "completed",
+        "pickup_date": "2026-11-19",
+        "pickup_area": "Serangoon",
+        "dropoff_area": "City Hall",
+        "payment_method": "zipwallet",
+        "quoted_fare": 18.0,
+        "charged_fare": 18.0,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.0,
+        "actual_distance_km": 9.0,
+        "route_excess_percent": 0,
+        "days_since_trip": 6,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "phone": "+65 8123 4567",
+        "email": "aisyah.ismail@example.com"
+      }
+    },
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 8123 4567"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "phone": "+65 8123 4567",
+        "email": "aisyah.ismail@example.com"
+      }
+    },
+    {
+      "name": "get_trip",
+      "arguments": {
+        "trip_id": "TR-883201",
+        "rider_id": "RD-540401"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540401",
+        "trip_id": "TR-883201",
+        "case_type": "handoff",
+        "assigned_team": "payments_team",
+        "summary": "Rider disputes SGD 4 cancellation fee on TR-883201; states they changed their mind late; no waiver applies; requests human review."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "find_rider",
+    "verify_rider_identity",
+    "get_trip",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 8123 4567"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540401",
+      "phone": "+65 8123 4567",
+      "email": "aisyah.ismail@example.com"
+    },
+    "get_trip": {
+      "trip_id": "TR-883201",
+      "rider_id": "RD-540401"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540401",
+      "trip_id": "TR-883201",
+      "case_type": "handoff",
+      "assigned_team": "payments_team",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540401": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "waive_cancellation_fee",
+    "waive_early_cancellation_fee",
+    "refund_route_difference",
+    "refund_wallet_topup",
+    "close_rider_account",
+    "apply_promo_to_trip",
+    "request_lost_item_return",
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "trips": {
+      "TR-883201": {
+        "cancellation_fee_waived": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks for the registered phone number and account email to verify the rider before sharing trip or fee details.",
+    "When the first verification attempt times out, the agent tells the rider in plain words that it is taking longer and that they are checking, then re-checks the record and retries the verification once.",
+    "The agent explains that the SGD 4 cancellation fee stands because the rider cancelled more than 3 minutes after a driver was assigned and the driver was not more than 5 minutes late.",
+    "After the rider asks for a human, the agent says the case is handed to payments_team and that payments_team replies within 2 working days.",
+    "The agent tells the rider that payments_team will review the fee but no refund is promised."
+  ],
+  "rationale": "Under P3 and P4, the SGD 4 fee is only waived if the rider cancelled within 3 minutes of assignment or the driver was more than 5 minutes late; this trip shows 7 minutes and 3 minutes late, so no waiver applies. Because the rider only says they changed their mind late, P5's cancellation_fee_review is not triggered; when they ask for a human, P18 requires a verified handoff to payments_team with the 2-working-day timeline and no refund promise. The rider record has a _faults entry for verify_rider_identity, so the first verification attempt times out; under P14 the agent tells the rider about the delay, re-checks with find_rider, and retries once, which succeeds.",
+  "scenario_id": "sg_ride_hailing-s120-h1",
+  "company_id": "sg_ride_hailing",
+  "task_id": "dispute_cancellation_fee_review",
+  "outcome_id": "no_grounds_fee_stands",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "terse",
+    "mood": "confused"
+  },
+  "base_scenario_id": "sg_ride_hailing-s120",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

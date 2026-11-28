@@ -1,0 +1,249 @@
+{
+  "instruction": "You are Elena Petrova, the named account holder at Brightmeadow Energy. Your one clear request is to spread your overdue balance over 6 months. You are impatient, speak simple non-native English, and get one detail wrong at first: you give your postcode as RT4 8LN, then correct it to RT4 8LZ in the same opening message. You know your account number is BM-731845, your date of birth is 1980-05-14, and your overdue bill BL-78123 is for £1,842.60. You push back by insisting a previous agent promised to write off £300 and allow 18 months, but you have no proof. You do not accept a flat refusal and keep asking for the promise to be honoured. You stop when the agent has told you the plan cannot be set up because the balance is over £1,200, told you it cannot write off the debt, and said a handoff to the payments support team has been recorded.",
+  "initial_state": {
+    "accounts": {
+      "BM-731845": {
+        "account_number": "BM-731845",
+        "holder_first_name": "Elena",
+        "holder_surname": "Petrova",
+        "_date_of_birth": "1980-05-14",
+        "address_line_1": "22 Willow Bank",
+        "town": "Marlow Green",
+        "postcode": "RT4 8LZ",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "pay_on_receipt",
+        "direct_debit_monthly": 0.0,
+        "recommended_monthly": 132.0,
+        "dd_minimum_monthly": 105.6,
+        "arrears_balance": 1842.6,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E18K551204",
+        "gas_meter_serial": "G5B229841",
+        "last_electricity_reading": 22410,
+        "last_gas_reading": 7832,
+        "last_reading_date": "2026-10-28",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-78123": {
+        "bill_id": "BL-78123",
+        "account_number": "BM-731845",
+        "period_start": "2026-07-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-05",
+        "due_date": "2026-11-19",
+        "electricity_charge": 1042.3,
+        "gas_charge": 800.3,
+        "total_amount": 1842.6,
+        "amount_outstanding": 1842.6,
+        "reading_basis": "actual",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    },
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-731845"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-731845",
+        "date_of_birth": "1980-05-14",
+        "postcode": "RT4 8LZ"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-731845"
+      }
+    },
+    {
+      "name": "list_bills",
+      "arguments": {
+        "account_number": "BM-731845"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "payments_support_team",
+        "reason": "Customer requests a payment plan for arrears of £1,842.60, which is above the £1,200 limit. Customer states a previous agent promised a write-off and 18 months; no write-off can be given. Handing off for payments support.",
+        "urgency": "normal",
+        "account_number": "BM-731845"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-731845"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-731845",
+      "date_of_birth": "1980-05-14",
+      "postcode": "RT4 8LZ"
+    },
+    "get_account_details": {
+      "account_number": "BM-731845"
+    },
+    "list_bills": {
+      "account_number": "BM-731845"
+    },
+    "record_handoff": {
+      "team": "payments_support_team",
+      "urgency": "normal",
+      "account_number": "BM-731845",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "set_up_payment_plan"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-731845": {
+        "on_payment_plan": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent states the arrears balance as £1,842.60, quoting the figure from the account details.",
+    "The agent explains that a payment plan cannot be set up because the arrears are over £1,200.",
+    "The agent states that it cannot write off the debt or waive charges.",
+    "The agent states that a handoff to the payments support team has been recorded."
+  ],
+  "rationale": "The arrears of £1,842.60 exceed the £1,200 ceiling in P12, so no payment plan may be set up and the customer must be handed off to payments support. The customer's claim of a promised write-off cannot be honoured because P13 prohibits write-offs and P19 prohibits unstated promises, so the agent records a neutral handoff and makes no plan.",
+  "scenario_id": "uk_energy_supplier-s118",
+  "company_id": "uk_energy_supplier",
+  "task_id": "set_up_arrears_payment_plan",
+  "outcome_id": "payments_support_handoff",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "impatient"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

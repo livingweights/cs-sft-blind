@@ -1,0 +1,95 @@
+{
+  "opener": {
+    "message": "I bought an international roaming pack but my trip got cancelled. I'd like to cancel the pack and get a refund. Meera Udaharan, 0000000003.",
+    "intended_topic": "recharges_and_refunds"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "general_and_network",
+        "account_and_sim",
+        "recharges_and_refunds",
+        "billing_and_payments",
+        "plan_changes",
+        "porting_and_exit",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this user query. The user says: \"I bought an international roaming pack but my trip got cancelled. I'd like to cancel the pack and get a refund. Meera Udaharan, 0000000003.\" This involves cancelling a roaming pack and getting a refund. Likely we need to use the `recharges_and_refunds` tool or maybe `billing_and_payments`. Let's interpret.\n\nThe user mentions: \n- International roaming pack purchase.\n- Trip cancelled.\n- Wants to cancel the pack and get a refund.\n- Provides name: Meera Udaharan, phone/ID: 0000000003.\n\nWe need to find appropriate tool. There's a tool `recharges_and_refunds` described as: \"Prepaid recharges and data packs, wrong recharge reversals, refunds, recharges not credited, roaming or ISD pack cancellation.\" That seems directly relevant: roaming pack cancellation and refund. So we should use `recharges_and_refunds` with perhaps parameters? The tool definition doesn't show parameters explicitly, but likely we need to pass some info like pack ID or order? However, the tool signature is empty: `recharges_and_refunds = (_: {} ) => any`. So we just invoke it with no arguments? Possibly it might require context like account number. But we have user's name and ID. We may need to provide that via other tools? There's also `account_and_sim` for identity checks, lost/stolen SIMs etc. Might be needed to verify the account. But let's see.\n\nGiven the primary directive: \"You MUST use tools for every query that seeks *new* information. Do NOT use tools for simple conversational queries.\" This is a new query seeking cancellation and refund for a roaming pack. So we must use a tool. Which tool? `recharges_and_refunds` fits best. Also possibly `billing_and_payments` for refunds. But `recharges_and_refunds` specifically mentions \"roaming or ISD pack cancellation\". So that's perfect.\n\nThus, I'll invoke `recharges_and_refunds` with no parameters? Or maybe we need to include the user's details. Since the tool signature takes no parameters, we just call it. However, sometimes there might be hidden parameters. But given the definitions, we proceed.\n\nLet's do that.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "recharges_and_refunds",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1945,
+        "completion_tokens": 523,
+        "reasoning_tokens": 508
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "reverse_recharge",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "reasoning": "We need to handle the user's request about cancelling an international roaming pack and getting a refund. The user provided name \"Meera Udaharan\" and mobile number \"0000000003\". However, we need to find the subscriber ID first using `find_subscriber_by_mobile`. The mobile number seems incomplete (10 digits? \"0000000003\" is only 10 characters but starts with zeros; maybe it's a placeholder or partial). We should try to find the subscriber by mobile number. Let's proceed step by step.\n\nFirst, call `find_subscriber_by_mobile` with mobile_number \"0000000003\". But wait, typical Indian mobile numbers are 10 digits starting with 6,7,8... but maybe it's a test number. We'll just use as given.\n\nAfter finding the account ID, we need to verify identity using `verify_identity`, which requires date of birth and ID last four. However, the user hasn't provided those. According to the policy, we must pass the same date of birth and ID last four to every account tool. Since we don't have them yet, we might need to ask the user for them. But perhaps the `find_subscriber_by_mobile` might return some info? The tool description says it returns only the account ID; it does NOT give account details. So we need to get DOB and ID last4 from the user.\n\nBut let's see if there's any way to retrieve these from the mobile number lookup? No, the tool doesn't provide them. So we need to ask the user for their date of birth and the last four digits of their ID (like PAN or driver's license). However, we also need to know the latest recharge and its details to determine if it's an international roaming pack and if it's eligible for cancellation/refund.\n\nThe process for roaming pack cancellation:\n- Record a roaming_pack_cancellation handoff with `create_handoff` (team international_roaming) only if the latest recharge is international_roaming, its status is upcoming, and last_recharge_hours_ago is 720 or less. Otherwise explain it is not refundable in chat, or suggest a Tarang Store if the pack is not the latest recharge.\n- Also, we need to check if the customer wants to reverse the recharge? Actually, for roaming pack cancellation, it's likely a different flow: they want to cancel the pack and get a refund. The policy mentions \"Roaming: record a roaming_pack_cancellation handoff with create_handoff (team international_roaming) only if the latest recharge is international_roaming, its status is upcoming and last_recharge_hours_ago is 720 or less. Otherwise explain it is not refundable in chat, or suggest a Tarang Store if the pack is not the latest recharge. ISD packs are never refundable.\"\n\nSo steps:\n1. Find subscriber ID via mobile number.\n2. Verify identity (need DOB and id_last4). We don't have them. Must ask user.\n3. Get subscriber details (plan, status, latest recharge, etc.) via `get_subscriber`.\n4. Determine if the latest recharge is an international roaming pack, and its status, and how long ago it was (last_recharge_hours_ago). Also check if it's the latest recharge and if it's upcoming? Possibly \"upcoming\" means the recharge is scheduled? Not sure. We'll need to inspect `get_subscriber` output.\n5. If eligible, create a handoff to `international_roaming` team with reason `roaming_pack_cancellation` and summary. Also possibly reverse the recharge? The policy says \"Reversals: read get_subscriber. Only the latest recharge (last_recharge_id) can be reversed. If the customer means an earlier recharge, explain it cannot be reversed in chat. Check every condition before offering a reversal: made in the Tarang app or on the Tarang website; standard plan or data pack; status active; no more than 4 hours ago; no usage; reversals_this_year below 3; and days_since_last_reversal at least 30. Explain both refund methods (Tarang Wallet credit initiated at once and normally available within minutes, or the original payment method within 10 working days).\"\n\nBut for roaming pack cancellation, maybe it's handled differently: we may need to reverse the recharge? Or maybe the roaming pack is a type of recharge. The user says \"I bought an international roaming pack but my trip got cancelled. I'd like to cancel the pack and get a refund.\" So we need to cancel the pack and get a refund. That implies reversing the recharge associated with the pack. So we need to check eligibility for reversal.\n\nLet's start by finding the subscriber ID. Use `find_subscriber_by_mobile` with mobile_number \"0000000003\".",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "find_subscriber_by_mobile",
+          "arguments": {
+            "mobile_number": "0000000003"
+          }
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 2397,
+        "completion_tokens": 1060,
+        "reasoning_tokens": 1033
+      }
+    },
+    {
+      "step_idx": 2,
+      "kind": "node",
+      "n_messages": 4,
+      "last_msg_role": "tool",
+      "offered_tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "reverse_recharge",
+        "open_service_request",
+        "list_service_requests",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "reasoning": "We have found the subscriber ID for mobile number 0000000003: SUB-419014. Now I need to verify the identity using the date of birth and ID last four. However, the user provided \"Meera Udaharan, 0000000003\". The mobile number was used to find the subscriber. I don't have the date of birth or ID last four yet. Wait, the `find_subscriber_by_mobile` tool only returns the account ID. To proceed with `verify_identity`, I need `date_of_birth` and `id_last4`. These are not provided in the message. \n\nBut looking at the context, maybe I should check if there's any way to get them? The tools don't have a direct lookup by name. I might need to ask the user for their date of birth and the last four digits of their ID. However, let me double-check the previous steps. The user said \"Meera Udaharan, 0000000003.\" The \"0000000003\" looks like a mobile number (Indian mobile starts with 9, but here it's all zeros - maybe it's a placeholder or a specific format). The `find_subscriber_by_mobile` returned a result, so it worked.\n\nNow, to verify identity, I must pass `subscriber_id`, `date_of_birth`, and `id_last4`. Since I don't have these, I need to ask the user. But wait, perhaps the system expects me to have them from prior interactions? The prompt says \"Verify in this topic even if the customer verified earlier: call find_subscriber_by_mobile, then verify_identity. Pass the same date of birth and ID last four to every account tool.\" This implies I need those details. They haven't been provided yet.\n\nTherefore, I should ask the user for the date of birth and the last four digits of their ID. However, before that, let me see if there's any other tool that can retrieve these. None of the tools listed allow fetching DOB/ID last4 directly except `get_subscriber` which requires them as inputs. So I must ask.\n\nBut wait, maybe \"0000000003\" is the ID last four? No, that's 10 digits. It's likely the mobile number. The user gave \"Meera Udaharan, 0000000003.\" Possibly \"0000000003\" is the mobile number. Let me assume that.\n\nSo I need to request the date of birth and ID last four. I'll ask politely.\n\nHowever, before asking, let me consider if there's any chance the tool `find_subscriber_by_mobile` might return more info? The result given only had `subscriber_id`. So no.\n\nThus, I will respond asking for DOB and ID last four. But also, the user wants to cancel an international roaming pack and get a refund. According to the policy:\n\n- Roaming: record a roaming_pack_cancellation handoff with create_handoff (team international_roaming) only if the latest recharge is international_roaming, its status is upcoming and last_recharge_hours_ago is 720 or less. Otherwise explain it is not refundable in chat, or suggest a Tarang Store if the pack is not the latest recharge. ISD packs are never refundable.\n\nSo I need to get the subscriber details via `get_subscriber` after verifying identity. That requires DOB and ID last4.\n\nHence, next step: ask user for date of birth and last four digits of ID.\n\nBut wait, maybe I can infer something? The name \"Meera Udaharan\" might be associated with some known data? Not in the tools. So I must ask.\n\nLet me craft a response: \"I found your account (SUB-419014). To proceed with verifying your identity and checking your latest recharge (to handle the international roaming pack), please provide your date of birth (YYYY-MM-DD) and the last four digits of your ID document.\"\n\nI'll do that.",
+      "content": "I’ve located your account (Subscriber ID: SUB-419014). To move forward with verifying your identity and reviewing your latest recharge (needed to determine eligibility for cancelling the international roaming pack and issuing a refund), please provide:\n\n- Your **date of birth** (YYYY-MM-DD)\n- The **last four digits** of your ID document registered at KYC\n\nOnce you share these, I’ll complete the verification and check the details of your most recent recharge.",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2459,
+        "completion_tokens": 952,
+        "reasoning_tokens": 852
+      }
+    }
+  ]
+}

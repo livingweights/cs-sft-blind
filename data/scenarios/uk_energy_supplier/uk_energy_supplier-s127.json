@@ -1,0 +1,214 @@
+{
+  "instruction": "You are Gareth Lowther, the named account holder at Brightmeadow Energy. You are confused and have one clear request: you want to know why your latest bill is £1,480.00 and what you owe. In your first message you give your account number BM-608251 and paste this snippet from your bill/email: 'Bill BL-77566 — period 15 May 2026 to 14 October 2026 — total £1,480.00 — due 30 October 2026 — status: overdue.' You also say you were promised someone would go through it with you, and you keep returning to that promise. You know your date of birth is 1977-09-08, your postcode is QL9 8RW, and your address is 31 Kestrel Way, Fennick. Give your date of birth and postcode only if the assistant asks for them; do not volunteer them upfront. You write in short, confused messages and often paste the bill snippet again. You accept being told the assistant cannot discuss it in chat and that it has been passed to the account security team, but you push back if the assistant tries to discuss amounts, due dates, payment plans or changes, or if it asks you to verify before explaining why it cannot help. Stop once the assistant has clearly said it cannot discuss the bill or account details in this chat and has said the matter has been referred to the account security team, without revealing any bill or account details. Do not send a closing phrase when you stop.",
+  "initial_state": {
+    "accounts": {
+      "BM-608251": {
+        "account_number": "BM-608251",
+        "holder_first_name": "Gareth",
+        "holder_surname": "Lowther",
+        "_date_of_birth": "1977-09-08",
+        "address_line_1": "31 Kestrel Way",
+        "town": "Fennick",
+        "postcode": "QL9 8RW",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_flex",
+        "tariff_type": "variable",
+        "fixed_end_date": "",
+        "days_until_fixed_end": 0,
+        "exit_fee_due": 0.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 85.0,
+        "recommended_monthly": 132.0,
+        "dd_minimum_monthly": 105.6,
+        "arrears_balance": 1480.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E15K228104",
+        "gas_meter_serial": "G3B640917",
+        "last_electricity_reading": 44120,
+        "last_gas_reading": 12877,
+        "last_reading_date": "2026-08-14",
+        "account_status": "locked",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-77566": {
+        "bill_id": "BL-77566",
+        "account_number": "BM-608251",
+        "period_start": "2026-05-15",
+        "period_end": "2026-10-14",
+        "issue_date": "2026-10-16",
+        "due_date": "2026-10-30",
+        "electricity_charge": 812.3,
+        "gas_charge": 667.7,
+        "total_amount": 1480.0,
+        "amount_outstanding": 1480.0,
+        "reading_basis": "estimated",
+        "status": "overdue"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    },
+    "cases": {},
+    "handoffs": {}
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-608251"
+      }
+    },
+    {
+      "name": "record_handoff",
+      "arguments": {
+        "team": "account_security_team",
+        "reason": "Account BM-608251 is locked; customer is asking about bill BL-77566. No account or bill details disclosed.",
+        "urgency": "high",
+        "account_number": "BM-608251"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "record_handoff"
+  ],
+  "expected_order": [
+    "get_account",
+    "record_handoff"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-608251"
+    },
+    "record_handoff": {
+      "team": "account_security_team",
+      "urgency": "high",
+      "account_number": "BM-608251",
+      "reason": "_not_null"
+    }
+  },
+  "expected_state": {
+    "handoffs": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "verify_account_holder",
+    "get_account_details",
+    "list_bills",
+    "get_bill"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-608251": {
+        "identity_verified": true
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The assistant tells the customer that it cannot discuss the bill or account details in this chat.",
+    "The assistant states that the matter has been referred or handed off to the account security team."
+  ],
+  "rationale": "Under P3, a locked account means the agent must disclose nothing, make no changes and open no case; the only permitted action is a high-urgency handoff to the account security team. Because the customer supplied the account number and the account is locked, the agent should not verify or retrieve bills, and should simply record the handoff.",
+  "scenario_id": "uk_energy_supplier-s127",
+  "company_id": "uk_energy_supplier",
+  "task_id": "query_bill_or_balance",
+  "outcome_id": "locked_account_security_handoff",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "pastes a snippet from an email or bill",
+    "mood": "confused"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "one clear request",
+    "pressure": "insists they were promised something"
+  }
+}

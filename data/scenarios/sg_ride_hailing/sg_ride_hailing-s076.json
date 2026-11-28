@@ -1,0 +1,155 @@
+{
+  "instruction": "You are Chloe Ng Hui Min, a Zipkar rider in Singapore. You closed your account a few months ago because you switched to another ride-hailing app, but you have come back to Zipkar and now want your account reopened so you can use the app again. You are cheerful and keep your messages short and terse. You know your registered phone number is +65 0000 0005 and the email on the account is chloe.ng@example.com. Behaviour to follow: (1) In your opening message, state tersely that you want your closed Zipkar account reopened, but give the WRONG phone number first: say +65 0000 0006. Only when the agent says it cannot find an account with that number do you correct yourself and give +65 0000 0005. (2) Do NOT give your email address until the agent explicitly asks for it; then provide chloe.ng@example.com. (3) You argue politely for reinstatement: say things like 'surely you can just switch it back on for me?' but you are friendly, not hostile. (4) You must not invent or reveal any account details beyond your phone and email, and you do not know the account status, balances or any internal records. (5) You accept the handoff once it is explained. Exit condition: stop the chat only after the agent has (a) clearly said it cannot reopen the closed account, (b) told you the request is being handed to the account specialists team, and (c) told you that team replies by email within 2 working days. If the agent promises reinstatement or a definite reopening, keep pushing back politely.",
+  "initial_state": {
+    "riders": {
+      "RD-540346": {
+        "rider_id": "RD-540346",
+        "full_name": "Chloe Ng Hui Min",
+        "phone": "+65 0000 0005",
+        "email": "chloe.ng@example.com",
+        "identity_verified": false,
+        "account_status": "closed",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2020-06-15",
+        "closure_reason": "switching_service"
+      },
+      "RD-540297": {
+        "rider_id": "RD-540297",
+        "full_name": "Priya Raman",
+        "phone": "+65 0000 0003",
+        "email": "priya.raman@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 12.0,
+        "outstanding_fees": 0,
+        "default_payment": "zipwallet",
+        "member_since": "2024-01-20",
+        "closure_reason": "none"
+      }
+    },
+    "support_cases": {
+      "CS-670938": {
+        "case_id": "CS-670938",
+        "rider_id": "RD-540297",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider disputes account suspension and asks for it to be reviewed.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0005"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540346",
+        "phone": "+65 0000 0005",
+        "email": "chloe.ng@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540346",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Verified rider with a closed account requests the account be reopened. Closed accounts cannot be reopened by the agent; handing over to account_specialists."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0005"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540346",
+      "phone": "+65 0000 0005",
+      "email": "chloe.ng@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540346",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540346": {
+        "identity_verified": true,
+        "account_status": "closed"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "close_rider_account",
+    "handoff_to_team",
+    "refund_wallet_topup",
+    "find_rider_topups"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "The agent asks the rider for the email on the account before verification, since the rider did not provide it.",
+    "The agent clearly states that it cannot reopen the closed account.",
+    "The agent states that the request is handed to the account specialists team and that the team replies by email within 2 working days."
+  ],
+  "rationale": "Under P12 the agent cannot reopen a closed account but must verify the rider as usual and hand the request to account_specialists, who reply by email within 2 working days. P1 requires both the registered phone and the account email to match before any disclosure or handoff, so the agent must ask for the missing email and only then verify and open the handoff case.",
+  "scenario_id": "sg_ride_hailing-s076",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "closed_reopen_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gets a detail wrong at first, then corrects it",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gets a detail wrong at first, then corrects it",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

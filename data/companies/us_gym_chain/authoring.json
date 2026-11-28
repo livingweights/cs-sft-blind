@@ -1,0 +1,71 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/us_gym/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "IronFern Fitness",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "open_billing_case only checks identity and disputed_amount_usd > 0. Extend its params/checks so it enforces P15: the charge must belong to the member, be within 60 days, not already disputed or in an open billing case, and disputed_amount_usd must be no more than the charge amount; mark the charge disputed so a second case cannot be opened.",
+        "freeze_membership does not update freezes_last_12_months, does not extend contract_end_date for annual members, and does not record the USD 10-per-month freeze fee. Add the required state updates and fee recording so P4/P6 are enforced.",
+        "Class and guest-pass limits are not fully enforced from stored records: book_class trusts the agent-supplied same_day_bookings count, and issue_guest_pass checks guest_passes_used_this_month but never increments it. Make book_class check the actual booked/attended count for that member/date and make issue_guest_pass update the stored monthly count on success.",
+        "request_cancellation checks notice_days but does not check that effective_date is actually at least 30 days from today. Add a check that effective_date is >= today+30 and consistent with notice_days.",
+        "P2's verification safeguards are incomplete: no persisted failed-attempt count exists for the two-failed-attempts rule, and only account_and_verification says identity claims from documents, signatures or third parties are never accepted. Add a persisted counter/tool check and restate the no-document-identity rule in every node that verifies members.",
+        "change_home_club uses a boolean home_club_changed_within_30_days that never resets, so after one change the member can never change again. Replace it with a last-change date field and check that more than 30 days have passed.",
+        "The P19 timeout rule for verify_member_identity is missing from billing_and_payments, freezes_and_cancellations, classes_and_guest_passes and general_help. Add the plain-language delay/re-check/retry-once rule for identity verification in those nodes.",
+        "No sample member has account_locked true, so the locked-account workflow in P2 cannot be exercised. Add a locked sample record with otherwise valid data.",
+        "Suspended-account wording is incomplete: billing_and_payments omits that suspended members cannot cancel, and account_and_verification omits the full P16 effects (no freezes/cancellations/bookings/guest passes/home-club changes; access returns within 1 business day). Add the missing P16 wording to those nodes.",
+        "Several applicable P18/P20 rules are missing from node instructions: freezes_and_cancellations lacks the full never-promise list, and billing_and_payments, freezes_and_cancellations, classes_and_guest_passes and general_help are missing some escalation routes (for example safety_and_incidents urgent, club_operations complaints, billing_resolution hardship/billing escalation, membership_records legal/human). Add the missing plain-language rules where those requests can arrive."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "IronFern Fitness",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add search_member_charges to the account_and_verification node's tools (or remove the claim that it can state which charges failed and route suspended-account billing questions to billing_and_payments); its instructions currently promise failed-charge details but the node has no charge lookup tool.",
+        "Add the missing Core home-club-only access rule to classes_and_guest_passes instructions: Core members may book classes only at their home club, while Plus and Premium may book at any IronFern club; book_class currently has no check for this.",
+        "Change the verification policy's 'After two failed verification attempts in one conversation' to 'After two failed verification attempts recorded on the account' (or otherwise reset the stored count per conversation, which the pack cannot track) so the policy matches verify_member_identity/record_failed_verification and the node instructions.",
+        "If the intent is no second case for any already-disputed charge, add closed and resolved to the blocked dispute_case_status values in open_billing_case; sample CH-730402 currently would be reopened because only open and in_review are blocked."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "IronFern Fitness",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Add identity_verified checks to cancel_class_booking, late_cancel_class_booking, and open_billing_case; these mutation tools can currently change bookings or charges before verification, contrary to the verify-before-change rule.",
+        "Make open_billing_case create a billing_dispute record in the cases collection (team billing_resolution, charge_id, disputed_amount_usd, summary, status open) and return case_id; currently it only updates the charge, so no Billing Resolution case exists.",
+        "Make issue_guest_pass create a guest_passes record (pass_id, member_id, guest_name, visit_date, club, status issued) in addition to updating the member's monthly count; currently no pass record is created.",
+        "Change the increment checks in record_failed_verification, freeze_membership, freeze_annual_membership, and issue_guest_pass from `gt` to an exact current+1 check; currently an agent can jump from 0 to 2 failed attempts, freezes, or guest passes.",
+        "Add a check in book_class that Core members can book only at their home_club; Plus and Premium may use any club. The tool description states this, but the checks do not enforce it.",
+        "Make book_class enforce the 2-per-day limit from actual booked/attended class_bookings for that class_date instead of trusting the agent-supplied same_day_bookings and a single class_dates_at_daily_limit string that is not updated on booking or cancellation.",
+        "In freeze_annual_membership, enforce that new_contract_end_date is exactly the current contract_end_date moved later by freeze_months, not merely any later date; the current `gt` check allows an arbitrary later date.",
+        "In request_cancellation, tie notice_days to the actual number of days from today to effective_date (or remove the free-form notice_days param) instead of only checking >=30; the current check allows a mismatched notice value.",
+        "Add checks to create_handoff mapping reasons to required teams and priority: medical/relocation exit waivers to member_care_exceptions, locked_account/unconfirmed_change/customer_requested_human to membership_records, billing_escalation/fee_waiver_request to billing_resolution, complaint to club_operations, and safety_incident to safety_and_incidents with urgent priority.",
+        "The classes_and_guest_passes node instructions exceed the 3,200-character hard limit; trim them below 3,200 while preserving the required policy restatements."
+      ]
+    },
+    {
+      "round": 3,
+      "name": "IronFern Fitness",
+      "format_errors": 7,
+      "review_verdict": "skip",
+      "issues": [
+        "Format: tool issue_guest_pass: set field 'guest_passes_used_this_month' not in collection",
+        "Format: tool issue_guest_pass: set field 'last_guest_pass_name' not in collection",
+        "Format: tool issue_guest_pass: set field 'last_guest_pass_visit_date' not in collection",
+        "Format: tool issue_guest_pass: set field 'last_guest_pass_club' not in collection",
+        "Format: tool open_billing_case: set field 'dispute_reason' not in collection",
+        "Format: tool open_billing_case: set field 'dispute_summary' not in collection",
+        "Format: tool open_billing_case: set field 'dispute_case_status' not in collection"
+      ]
+    }
+  ],
+  "final_format_errors": []
+}

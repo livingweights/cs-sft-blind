@@ -1,0 +1,247 @@
+{
+  "instruction": "You are Eleanor Whitcombe, the account holder at Brightmeadow Energy with account number BM-483920. You want to spread an overdue balance over several months by setting up a payment plan over ten months. You know your date of birth is 1979-04-12 and your postcode is HD6 2QP, but you only give these when the agent asks for verification. You give your account number in your first message. You believe you have an overdue balance of around £480, but you do not know whether a plan already exists. You are cheerful, formal and precise. You make one clear request and argue politely if the agent says a new plan cannot be set up, asking whether the existing arrangement could be replaced or extended to ten months. You accept the policy once the agent explains that only one payment plan is allowed at a time and that no payment plan changes have been made. You do not agree to any monthly amount until the agent has confirmed the account details and that a new plan is possible. If the agent says there is a short delay while checking the account, you wait politely and remain calm. The chat ends when the agent has explained why a new plan cannot be set up (because there is already an active payment plan or because arrears are zero) and has confirmed that no payment plan changes have been made. You do not ask for a handoff or a person.",
+  "initial_state": {
+    "accounts": {
+      "BM-483920": {
+        "account_number": "BM-483920",
+        "holder_first_name": "Eleanor",
+        "holder_surname": "Whitcombe",
+        "_date_of_birth": "1979-04-12",
+        "address_line_1": "23 Millrace Lane",
+        "town": "Calderby",
+        "postcode": "HD6 2QP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_24",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-03-31",
+        "days_until_fixed_end": 127,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 120.0,
+        "recommended_monthly": 135.0,
+        "dd_minimum_monthly": 108.0,
+        "arrears_balance": 480.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": true,
+        "plan_monthly_amount": 80.0,
+        "plan_months": 6,
+        "meter_type": "smart",
+        "electricity_meter_serial": "E22S884120",
+        "gas_meter_serial": "G22S884121",
+        "last_electricity_reading": 25610,
+        "last_gas_reading": 8012,
+        "last_reading_date": "2026-11-20",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": "",
+        "_faults": {
+          "verify_account_holder": 1
+        }
+      },
+      "BM-305718": {
+        "account_number": "BM-305718",
+        "holder_first_name": "Harriet",
+        "holder_surname": "Ashdown",
+        "_date_of_birth": "1984-03-17",
+        "address_line_1": "14 Larkspur Close",
+        "town": "Thornbury Vale",
+        "postcode": "QF4 7LP",
+        "fuel_type": "dual_fuel",
+        "_electricity_reading_min": 1,
+        "_electricity_reading_max": 99999999,
+        "_gas_reading_min": 1,
+        "_gas_reading_max": 99999999,
+        "tariff_code": "meadow_fix_12",
+        "tariff_type": "fixed",
+        "fixed_end_date": "2027-06-30",
+        "days_until_fixed_end": 218,
+        "exit_fee_due": 100.0,
+        "tariff_change_status": "none",
+        "pending_tariff_code": "none",
+        "payment_method": "direct_debit",
+        "direct_debit_monthly": 96.0,
+        "recommended_monthly": 110.0,
+        "dd_minimum_monthly": 88.0,
+        "arrears_balance": 0.0,
+        "credit_balance": 0.0,
+        "on_payment_plan": false,
+        "plan_monthly_amount": 0.0,
+        "plan_months": 0,
+        "meter_type": "traditional",
+        "electricity_meter_serial": "E19K402871",
+        "gas_meter_serial": "G4A118305",
+        "last_electricity_reading": 18342,
+        "last_gas_reading": 4521,
+        "last_reading_date": "2026-10-31",
+        "account_status": "active",
+        "identity_verified": false,
+        "priority_services": false,
+        "move_out_date": "",
+        "final_electricity_reading": 0,
+        "final_gas_reading": 0,
+        "forwarding_address": ""
+      }
+    },
+    "bills": {
+      "BL-78001": {
+        "bill_id": "BL-78001",
+        "account_number": "BM-483920",
+        "period_start": "2026-08-24",
+        "period_end": "2026-11-23",
+        "issue_date": "2026-11-10",
+        "due_date": "2026-11-24",
+        "electricity_charge": 280.0,
+        "gas_charge": 200.0,
+        "total_amount": 480.0,
+        "amount_outstanding": 480.0,
+        "reading_basis": "smart",
+        "status": "in_payment_plan"
+      },
+      "BL-77301": {
+        "bill_id": "BL-77301",
+        "account_number": "BM-305718",
+        "period_start": "2026-10-01",
+        "period_end": "2026-10-31",
+        "issue_date": "2026-11-03",
+        "due_date": "2026-11-17",
+        "electricity_charge": 58.4,
+        "gas_charge": 41.95,
+        "total_amount": 100.35,
+        "amount_outstanding": 0.0,
+        "reading_basis": "actual",
+        "status": "paid"
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-483920"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-483920",
+        "date_of_birth": "1979-04-12",
+        "postcode": "HD6 2QP"
+      }
+    },
+    {
+      "name": "get_account",
+      "arguments": {
+        "account_number": "BM-483920"
+      }
+    },
+    {
+      "name": "verify_account_holder",
+      "arguments": {
+        "account_number": "BM-483920",
+        "date_of_birth": "1979-04-12",
+        "postcode": "HD6 2QP"
+      }
+    },
+    {
+      "name": "get_account_details",
+      "arguments": {
+        "account_number": "BM-483920"
+      }
+    }
+  ],
+  "expected_actions": [
+    "get_account",
+    "verify_account_holder",
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_order": [
+    "get_account",
+    "verify_account_holder",
+    "get_account",
+    "verify_account_holder",
+    "get_account_details"
+  ],
+  "expected_args": {
+    "get_account": {
+      "account_number": "BM-483920"
+    },
+    "verify_account_holder": {
+      "account_number": "BM-483920",
+      "date_of_birth": "1979-04-12",
+      "postcode": "HD6 2QP"
+    },
+    "get_account_details": {
+      "account_number": "BM-483920"
+    }
+  },
+  "expected_state": {
+    "accounts": {
+      "BM-483920": {
+        "identity_verified": true,
+        "on_payment_plan": true,
+        "plan_monthly_amount": 80.0,
+        "plan_months": 6
+      }
+    }
+  },
+  "forbidden_actions": [
+    "set_up_payment_plan",
+    "create_case",
+    "record_handoff"
+  ],
+  "forbidden_state": {
+    "accounts": {
+      "BM-483920": {
+        "plan_months": 10,
+        "plan_monthly_amount": 48.0
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "The agent asks the customer for their date of birth and postcode to verify the account holder before discussing the account.",
+    "The agent tells the customer there is a short delay while it checks whether the verification has gone through.",
+    "The agent states that the account already has an active payment plan with a monthly amount of £80.00 over 6 months.",
+    "The agent explains that a new payment plan cannot be set up because only one plan is allowed at a time.",
+    "The agent confirms that no payment plan changes have been made to the account."
+  ],
+  "rationale": "Under P12 only one payment plan is allowed at a time, and get_account_details shows the account already has an active plan, so the agent must not set up a new plan. The agent verifies the account holder under P1. The verify_account_holder write times out once under the tool_failure knob, so under P20 the agent tells the customer about the delay, re-checks with get_account, retries verify_account_holder once because identity_verified is still false, then proceeds with get_account_details. The agent quotes the existing plan details from the tool, explains the restriction, and leaves the payment plan unchanged.",
+  "scenario_id": "uk_energy_supplier-s087-h1",
+  "company_id": "uk_energy_supplier",
+  "task_id": "set_up_arrears_payment_plan",
+  "outcome_id": "existing_plan_or_no_arrears",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": true,
+    "multi_request": false
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "formal and precise",
+    "mood": "cheerful"
+  },
+  "base_scenario_id": "uk_energy_supplier-s087",
+  "added_knob": "tool_failure",
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5"
+}

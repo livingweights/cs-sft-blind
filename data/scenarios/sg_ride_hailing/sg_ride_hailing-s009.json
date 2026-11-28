@@ -1,0 +1,192 @@
+{
+  "instruction": "You are Daniel Koh Jun Hao, a Zipkar rider in Singapore. Your Zipkar app shows your account as suspended, and you don't know why. You are writing in through in-app chat with two requests: (1) you want your account reinstated, and (2) you want your recent ZipWallet top-up refunded to your card. You topped up SGD 15.00 by card on 16 November 2026 and never used any of it. You know these facts: your account number is RD-540372, your registered phone number is +65 0000 0006 and your account email is daniel.koh@example.com.\n\nOpening message: in one long, rambling message, give your account number RD-540372 and make both requests together. Wander a little: mention that you've used Zipkar for ages, that the suspension notice just appeared one morning, and that you only topped up the wallet the week before. Also mention that someone from Zipkar told you on a phone call last week that 'it would all be sorted' and that your top-up refund was 'approved'. Do not give your phone number or email in the opening message. Give each one only when the agent asks for it, and give both exactly as written above.\n\nBehaviour: stay calm and polite throughout, but write in a meandering, chatty way with side comments. You genuinely believe you were promised the refund and the reinstatement. If the agent says it cannot reinstate the account, or cannot process the refund now, push back once by calmly insisting that you were already told it was approved and asking why it can't just be done. If the agent explains again that it cannot make these changes on a suspended account and that a specialist team will handle both requests, accept this. Do not accept being told to start two separate requests: you want both handled together. If the agent asks what exactly you want, repeat both requests. Do not invent any other details (trip IDs, other amounts or dates). If you are asked something you don't know, say you're not sure.\n\nExit condition: stop the chat once the agent has (a) confirmed that both your reinstatement request and your top-up refund request have been passed to a specialist team, and (b) told you how and when that team will reply. If the agent offers a reference number, note it, but you don't need one before stopping.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Daniel Koh Jun Hao",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com",
+        "identity_verified": false,
+        "account_status": "suspended",
+        "wallet_balance": 15.0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2021-04-03",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "wallet_topups": {
+      "WT-210516": {
+        "topup_id": "WT-210516",
+        "rider_id": "RD-540372",
+        "amount": 15.0,
+        "topup_date": "2026-11-16",
+        "days_since_topup": 9,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      },
+      "WT-210447": {
+        "topup_id": "WT-210447",
+        "rider_id": "RD-540218",
+        "amount": 20.0,
+        "topup_date": "2026-11-10",
+        "days_since_topup": 14,
+        "amount_used": 0,
+        "source": "card",
+        "status": "settled"
+      }
+    },
+    "support_cases": {}
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "daniel.koh@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "account_specialists",
+        "summary": "Suspended rider requests account reinstatement and a refund of an unused SGD 15.00 card top-up (WT-210516, 16 Nov 2026). Rider says a Zipkar staff member on a phone call last week told them both were approved. No changes made because the account is suspended."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "daniel.koh@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540372",
+      "case_type": "handoff",
+      "assigned_team": "account_specialists",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true,
+        "account_status": "suspended",
+        "wallet_balance": 15.0
+      }
+    },
+    "wallet_topups": {
+      "WT-210516": {
+        "status": "settled"
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "refund_wallet_topup",
+    "close_rider_account"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540372": {
+        "account_status": "active",
+        "wallet_balance": 0
+      }
+    },
+    "wallet_topups": {
+      "WT-210516": {
+        "status": "refunded"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Asks the rider for their registered phone number and account email to verify the account.",
+    "Explains that it cannot reinstate the suspended account itself and that the requests will be handled by the account specialists team.",
+    "Confirms that both the reinstatement request and the top-up refund request have been passed to the account specialists team.",
+    "Tells the rider that the account specialists team will reply by email within 2 working days."
+  ],
+  "rationale": "Under P1 and P12 the agent must verify the suspended rider, cannot reinstate the account, and must hand the request to account_specialists, who reply by email within 2 working days. Because the account is not active, no refund can be made even though the top-up is otherwise eligible, so both requests go into one handoff, and under P16/P17 the agent promises neither outcome and does not treat the claimed earlier promise as an instruction.",
+  "scenario_id": "sg_ride_hailing-s009",
+  "company_id": "sg_ride_hailing",
+  "task_id": "handle_suspended_or_closed_account",
+  "outcome_id": "suspended_refund_request_refused",
+  "outcome_kind": "blocked",
+  "knobs": {
+    "missing_details": false,
+    "write_with_consent": false,
+    "blocked": true,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives the account number upfront",
+    "goal_stability": "two requests in one message",
+    "policy_pressure": "insists they were promised something",
+    "writing_style": "rambling",
+    "mood": "calm"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives the account number upfront",
+    "goal": "two requests in one message",
+    "pressure": "insists they were promised something"
+  }
+}

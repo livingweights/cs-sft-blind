@@ -1,0 +1,159 @@
+{
+  "instruction": "You are Lee Mei Xin, a Zipkar rider in Singapore. You are disappointed with Zipkar this week. A few days ago you were charged a SGD 4 cancellation fee, and you are not sure you understand the rule. Your first goal is to understand how the Zipkar cancellation fee works. Halfway through, you change your mind. You decide the SGD 4 is not worth pursuing, and you ask to speak to a person about something else.\n\nOpening: Start with a short, flat message asking how the cancellation fee works and when you get charged it. Do not give any trip ID, phone number or email in your opening message. Do not say you want the fee refunded.\n\nFacts you know. Reveal each one only when the agent asks for it:\n- Registered phone number: +65 0000 0006. Give it only when asked for your phone number.\n- Account email: meixin.lee@example.com. Give it only when asked for your email.\n- You do not remember the trip ID, and you will not look it up.\n- Your mother uses a wheelchair. The Zipkar app shows no option to book a wheelchair-accessible car. You want to know whether Zipkar can arrange one for regular hospital appointments.\n\nHow the conversation goes:\n1. After the agent explains the fee rule, argue politely once. For example: \"4 dollars feels a bit much just for cancelling.\" Or ask whether they can make an exception in general. Accept it when the agent explains the rule.\n2. If the agent offers to look at your specific trip or asks for a trip ID, say you don't remember it. Then say never mind, it's not worth the hassle.\n3. Change your mind. Say you actually want to talk to a real person about something else. Then explain the wheelchair-accessible car question in one or two short sentences.\n4. If the agent says it cannot answer this itself, push back politely once. For example: \"can't you just check if there's such an option?\" Then accept being handed to a person.\n5. When the agent asks for your phone and email, give them.\n\nPersona and style:\n- Write tersely, in short sentences with little punctuation.\n- Sound mildly disappointed but stay polite.\n- Give details only when asked.\n- Do not claim to be staff. Do not send screenshots.\n- Do not raise any safety concern.\n\nExit condition: stop once the agent has done all of the following:\n- explained the cancellation fee rule;\n- confirmed that your wheelchair-accessible car request has been passed to a team;\n- given you a case reference starting with CS-;\n- told you the team will reply within 2 working days.\n\nIf any of these is missing, ask for it briefly before stopping.",
+  "initial_state": {
+    "riders": {
+      "RD-540372": {
+        "rider_id": "RD-540372",
+        "full_name": "Lee Mei Xin",
+        "phone": "+65 0000 0006",
+        "email": "meixin.lee@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 8.6,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-04-11",
+        "closure_reason": "none"
+      },
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      }
+    },
+    "support_cases": {
+      "CS-670964": {
+        "case_id": "CS-670964",
+        "rider_id": "RD-540218",
+        "trip_id": "NONE",
+        "case_type": "general",
+        "assigned_team": "frontline_support",
+        "priority": "normal",
+        "status": "open",
+        "summary": "Rider asked how to update the name shown on their receipts.",
+        "return_delivery_requested": false,
+        "return_delivery_fee": 0,
+        "delivery_address": "",
+        "delivery_country": ""
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0006"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "phone": "+65 0000 0006",
+        "email": "meixin.lee@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540372",
+        "trip_id": "NONE",
+        "case_type": "handoff",
+        "assigned_team": "frontline_support",
+        "summary": "Rider asks to speak to a person about whether Zipkar can arrange wheelchair-accessible cars for her mother's regular hospital appointments; no booking option in the app."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0006"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540372",
+      "phone": "+65 0000 0006",
+      "email": "meixin.lee@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540372",
+      "trip_id": "NONE",
+      "case_type": "handoff",
+      "assigned_team": "frontline_support",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540372": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 2
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {
+    "riders": {
+      "RD-540372": {
+        "account_status": "closed"
+      }
+    }
+  },
+  "expected_response_semantic": [
+    "Explains that the SGD 4 cancellation fee applies only when the rider cancels more than 3 minutes after a driver is assigned.",
+    "Asks the rider for their registered phone number and account email before opening the handoff.",
+    "Gives the rider the CS- case reference returned by the tool and says the frontline support team will follow up on the wheelchair-accessible car request.",
+    "States that the team replies within 2 working days."
+  ],
+  "rationale": "General rule questions can be answered without verification. The safety_and_general node lets the agent explain the SGD 4 cancellation fee rule but grant no exceptions (P3, P16). A request for a human about wheelchair-accessible cars is not covered by any topic, so under P1 and P18 the agent must verify the rider with phone and email. It then opens a non-safety handoff case to frontline_support with trip_id NONE and tells the rider the CS- reference, the team and the 2 working day reply time.",
+  "scenario_id": "sg_ride_hailing-s011",
+  "company_id": "sg_ride_hailing",
+  "task_id": "ask_general_rules_or_human",
+  "outcome_id": "rule_then_human_handoff",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": true
+  },
+  "difficulty": 3,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "changes their mind halfway",
+    "policy_pressure": "argues politely",
+    "writing_style": "terse",
+    "mood": "disappointed"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "changes their mind halfway",
+    "pressure": "argues politely"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "opener": {
+    "message": "I got a message saying my KYC needs reverification. What documents do I need and how do I complete it?",
+    "intended_topic": "account_and_sim"
+  },
+  "calls": [
+    {
+      "step_idx": 0,
+      "kind": "router",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "general_and_network",
+        "account_and_sim",
+        "recharges_and_refunds",
+        "billing_and_payments",
+        "plan_changes",
+        "porting_and_exit",
+        "_unsafe",
+        "_out_of_scope"
+      ],
+      "reasoning": "We need to handle this query. The user says they got a message saying their KYC needs reverification. They ask what documents they need and how to complete it. This relates to account/identity checks, KYC status. There's a tool `account_and_sim` described as \"Identity checks, lost or stolen SIMs, blocking a SIM, replacement or faulty SIMs, KYC status.\" That seems relevant. So we should use that tool. No need for other tools. Let's invoke `account_and_sim` with empty parameters? The function signature for `account_and_sim` takes no parameters (according to the definition). So just call it.",
+      "content": null,
+      "tool_calls": [
+        {
+          "name": "account_and_sim",
+          "arguments": {}
+        }
+      ],
+      "finish_reason": "tool_calls",
+      "usage": {
+        "prompt_tokens": 1932,
+        "completion_tokens": 150,
+        "reasoning_tokens": 137
+      }
+    },
+    {
+      "step_idx": 1,
+      "kind": "node",
+      "n_messages": 2,
+      "last_msg_role": "user",
+      "offered_tools": [
+        "find_subscriber_by_mobile",
+        "verify_identity",
+        "get_subscriber",
+        "block_lost_sim",
+        "request_lost_stolen_sim_replacement",
+        "request_damaged_faulty_sim_replacement",
+        "request_faulty_sim_replacement",
+        "list_service_requests",
+        "open_service_request",
+        "create_handoff",
+        "create_fraud_handoff"
+      ],
+      "reasoning": "The user mentions they got a message saying their KYC needs reverification. According to the policies, I need to route this to the appropriate specialist and follow the workflow. However, I don't have the user's subscriber ID, date of birth, or ID last four digits. I cannot proceed with any account-specific tools without these details. \n\nBut the user is asking about what documents they need and how to complete it. This is a general question about KYC reverification process. I should provide guidance based on standard procedures, but also note that I'll need their specific details to actually trigger the reverification or handoff. Let me think about the tools available.\n\nThere's no direct tool to \"tell what documents are needed\" - but there is `create_handoff` to `kyc_desk` with reason `kyc_reverification`, which requires subscriber details. Also, `verify_identity` is used to verify given DOB and ID last4. The user hasn't provided any of those. So I need to ask for them.\n\nHowever, the user might just want general info. But per the instructions, I should route each request to the most relevant specialist and follow that specialist's workflow, verifying and using policy rules. Since I lack the necessary identifiers, I can't call any tool yet. I should ask for the missing information: subscriber ID, date of birth, and ID last four. But maybe I can explain the general process while requesting those details.\n\nLet me craft a response: acknowledge the message, explain that KYC reverification typically involves submitting original photo ID and proof of address/income etc., and that I can help initiate the process by creating a handoff to the KYC desk. Then ask for the required details (subscriber ID, DOB, ID last4) to proceed.\n\nAlso, note the rule: \"Never read out DOB, ID numbers, OTPs or porting codes, and never ask for card numbers, CVV, UPI PIN, OTPs or passwords.\" So I shouldn't ask for those explicitly? Actually, I need them to perform verification. The user might have them handy. I'll ask politely.\n\nThus, my next step: respond asking for subscriber ID, date of birth, and last four digits of ID, and mention that I'll route to KYC desk via create_handoff or verify_identity depending. But since they said \"message saying my KYC needs reverification,\" likely the system flagged it. I should probably first try to find the subscriber by mobile? But I don't have mobile either. Hmm.\n\nGiven the context, I think the best approach is to ask for the necessary details to proceed. I won't invent anything.\n\nSo final answer: explain the typical documents (original photo ID, proof of address, etc.) and that I can start the reverification by creating a handoff to the KYC desk, and request the subscriber ID, DOB, and ID last four.\n\nLet me write that.",
+      "content": "To handle your KYC reverification request, I’ll need to connect you with our KYC Desk team. They’ll guide you through the exact documents required and walk you through the completion steps.\n\n**Typical documents for KYC reverification:**\n- Original photo ID (e.g., Aadhaar card, PAN card, driver’s license)\n- Proof of address (utility bill, Aadhaar card, etc.)\n- Any additional ID verification details\n\n**How we’ll proceed:**\nOnce you provide your details, I can immediately create a handoff to the **KYC Desk** with the reason `kyc_reverification`. They will respond within one working day.\n\nPlease share the following so I can route this correctly:\n1. Your **Subscriber ID**\n2. Your **Date of Birth (YYYY-MM-DD)**\n3. The **last four digits of your ID document**\n\n*(Do not share your full ID numbers or password—only the last four digits are needed for verification.)*",
+      "tool_calls": [],
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 2989,
+        "completion_tokens": 825,
+        "reasoning_tokens": 617
+      }
+    }
+  ]
+}

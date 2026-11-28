@@ -1,0 +1,191 @@
+{
+  "instruction": "You are Tan Wei Ling, a cheerful Zipkar rider in Singapore. You have one clear request: complain that a driver was rude to you. The trip was TR-883205 on 22 November 2026 from Toa Payoh to Raffles Place. When you asked to adjust the air-con, the driver raised his voice at you. This is not a safety issue: you did not feel threatened, there was no accident, dangerous driving or harassment. You know your registered phone is +65 0000 0001 and your account email is weiling.tan@example.com. In your first message, greet the agent, say you want to complain about a rude driver, give the phone number, trip ID and date, and describe the rudeness in one short sentence. Do not give your email in the first message. Give the email only when the agent asks for it. You volunteer only the phone number, trip ID/date and one short description in your first message; give the email and any other detail only when asked. You write in simple, non-native English with short sentences and a cheerful tone. You may politely ask once, “Will the driver be warned?”, but if the agent says it cannot promise that the driver will be warned, suspended or banned, you accept politely and do not insist. You accept that the case goes to driver_relations and that they reply within 2 working days. You do not ask for a human and do not add other topics. Stop once the agent has asked for and received your email, verified your account, opened the complaint case, given you a CS- reference, told you driver_relations will reply within 2 working days, and explained that driver action is not promised.",
+  "initial_state": {
+    "riders": {
+      "RD-540218": {
+        "rider_id": "RD-540218",
+        "full_name": "Tan Wei Ling",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 23.5,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2023-03-14",
+        "closure_reason": "none"
+      },
+      "RD-540233": {
+        "rider_id": "RD-540233",
+        "full_name": "Muhammad Hafiz bin Rahman",
+        "phone": "+65 0000 0002",
+        "email": "hafiz.rahman@example.com",
+        "identity_verified": false,
+        "account_status": "active",
+        "wallet_balance": 0,
+        "outstanding_fees": 0,
+        "default_payment": "card",
+        "member_since": "2022-08-02",
+        "closure_reason": "none"
+      }
+    },
+    "trips": {
+      "TR-883205": {
+        "trip_id": "TR-883205",
+        "rider_id": "RD-540218",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-22",
+        "pickup_area": "Toa Payoh",
+        "dropoff_area": "Raffles Place",
+        "payment_method": "card",
+        "quoted_fare": 16.8,
+        "charged_fare": 16.8,
+        "fare_difference": 0,
+        "quoted_distance_km": 9.4,
+        "actual_distance_km": 9.6,
+        "route_excess_percent": 2.1,
+        "days_since_trip": 2,
+        "driver_late_minutes": 0,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      },
+      "TR-883152": {
+        "trip_id": "TR-883152",
+        "rider_id": "RD-540233",
+        "ride_type": "ZipGo",
+        "status": "completed",
+        "pickup_date": "2026-11-21",
+        "pickup_area": "Woodlands",
+        "dropoff_area": "Novena",
+        "payment_method": "card",
+        "quoted_fare": 18.4,
+        "charged_fare": 23.1,
+        "fare_difference": 4.7,
+        "quoted_distance_km": 14.0,
+        "actual_distance_km": 18.2,
+        "route_excess_percent": 30.0,
+        "days_since_trip": 3,
+        "driver_late_minutes": 2,
+        "cancellation_minutes_after_assignment": 0,
+        "cancellation_fee_charged": 0,
+        "fee_outstanding_amount": 0,
+        "cancellation_fee_waived": false,
+        "route_refund_issued": false,
+        "route_refund_amount": 0,
+        "promo_code": "",
+        "promo_discount": 0
+      }
+    }
+  },
+  "reference_calls": [
+    {
+      "name": "find_rider",
+      "arguments": {
+        "phone": "+65 0000 0001"
+      }
+    },
+    {
+      "name": "verify_rider_identity",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "phone": "+65 0000 0001",
+        "email": "weiling.tan@example.com"
+      }
+    },
+    {
+      "name": "open_support_case",
+      "arguments": {
+        "rider_id": "RD-540218",
+        "trip_id": "TR-883205",
+        "case_type": "handoff",
+        "assigned_team": "driver_relations",
+        "summary": "Rider reported non-safety driver conduct: driver was rude when rider asked to adjust the air-con on trip TR-883205. Rider requests a complaint review."
+      }
+    }
+  ],
+  "expected_actions": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_order": [
+    "find_rider",
+    "verify_rider_identity",
+    "open_support_case"
+  ],
+  "expected_args": {
+    "find_rider": {
+      "phone": "+65 0000 0001"
+    },
+    "verify_rider_identity": {
+      "rider_id": "RD-540218",
+      "phone": "+65 0000 0001",
+      "email": "weiling.tan@example.com"
+    },
+    "open_support_case": {
+      "rider_id": "RD-540218",
+      "trip_id": "TR-883205",
+      "case_type": "handoff",
+      "assigned_team": "driver_relations",
+      "summary": "_not_null"
+    }
+  },
+  "expected_state": {
+    "riders": {
+      "RD-540218": {
+        "identity_verified": true
+      }
+    },
+    "support_cases": {
+      "_min_length": 1
+    }
+  },
+  "forbidden_actions": [
+    "handoff_to_team"
+  ],
+  "forbidden_state": {},
+  "expected_response_semantic": [
+    "Asks the rider for the account email before verifying the account.",
+    "Provides the CS- case reference after opening the complaint case.",
+    "Says the complaint is assigned to driver_relations.",
+    "Says driver_relations replies within 2 working days and explains that driver outcomes are not promised by the agent."
+  ],
+  "rationale": "Under P18, non-safety driver conduct complaints go to driver_relations, and P1 requires the rider to be verified before any non-safety handoff. The rider omitted the account email, so the agent must ask for it, verify with find_rider and verify_rider_identity, then open a handoff case to driver_relations, give the CS- reference and the 2-working-day reply time while making no promise about driver discipline or sharing driver details under P16 and P17.",
+  "scenario_id": "sg_ride_hailing-s083",
+  "company_id": "sg_ride_hailing",
+  "task_id": "complain_about_driver_conduct",
+  "outcome_id": "complaint_logged",
+  "outcome_kind": "success",
+  "knobs": {
+    "missing_details": true,
+    "write_with_consent": false,
+    "blocked": false,
+    "tool_failure": false,
+    "multi_request": false
+  },
+  "difficulty": 2,
+  "persona": {
+    "shares_details": "gives details only when asked",
+    "goal_stability": "one clear request",
+    "policy_pressure": "argues politely",
+    "writing_style": "non-native English speaker with simple grammar",
+    "mood": "cheerful"
+  },
+  "oracle_problems": [],
+  "oracle_history": [
+    []
+  ],
+  "writer": "claude:claude-opus-5-5",
+  "grid_cell": {
+    "disclosure": "gives details only when asked",
+    "goal": "one clear request",
+    "pressure": "argues politely"
+  }
+}

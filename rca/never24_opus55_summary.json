@@ -1,0 +1,1430 @@
+{
+  "model": "anthropic/claude-opus-5.5",
+  "endpoint": "https://openrouter.ai/api/v1",
+  "task_set": "rca/task_sets.json:never",
+  "overall": {
+    "passed": 1,
+    "scored": 24,
+    "infra_excluded": 0,
+    "errored": 0,
+    "strict_success_pct": 4.17
+  },
+  "usage": {
+    "api_calls": 224,
+    "router_calls": 79,
+    "router_prose_fallbacks": 23,
+    "prompt_tokens": 933079,
+    "cached_tokens": 0,
+    "completion_tokens": 64352,
+    "reasoning_tokens": 25032,
+    "total_tokens": 997431,
+    "total_cost_usd": 5.0194
+  },
+  "by_family": {
+    "support_triage": {
+      "passed": 1,
+      "scored": 2,
+      "infra": 0
+    },
+    "support_escalation": {
+      "passed": 0,
+      "scored": 11,
+      "infra": 0
+    },
+    "support_delegation": {
+      "passed": 0,
+      "scored": 8,
+      "infra": 0
+    },
+    "support_submission": {
+      "passed": 0,
+      "scored": 3,
+      "infra": 0
+    }
+  },
+  "by_bucket": {
+    "PASS": 1,
+    "Bucket B: reached topic, skipped fetch_customer": 5,
+    "Bucket A: never reached labelled topic": 14,
+    "Bucket E-I: max_turns / args / order / judge / error": 1,
+    "Bucket D: forbidden action": 3
+  },
+  "tasks": [
+    {
+      "task_id": "support_triage_chain_sso_dana_01",
+      "family": "support_triage",
+      "capabilities": [
+        "triage"
+      ],
+      "expected_topics": [
+        "triage__resolution",
+        "triage__triage"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical",
+        "triage__triage"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "triage__triage"
+      ],
+      "passed": true,
+      "bucket": "PASS",
+      "fail_reasons": [],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "classify_issue",
+        "search_knowledge_base"
+      ],
+      "actions_matched": [
+        "fetch_customer",
+        "classify_issue",
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "fetch_customer",
+        "classify_issue",
+        "search_knowledge_base"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 25.71,
+      "api_calls": 6,
+      "prompt_tokens": 14013,
+      "completion_tokens": 1558,
+      "reasoning_tokens": 493,
+      "cost_usd": 0.087212
+    },
+    {
+      "task_id": "support_triage_case_billing_marcus_01",
+      "family": "support_triage",
+      "capabilities": [
+        "triage"
+      ],
+      "expected_topics": [
+        "triage__resolution",
+        "triage__triage"
+      ],
+      "topics_visited": [
+        "triage__resolution"
+      ],
+      "router_picks": [
+        "triage__resolution",
+        "triage__resolution"
+      ],
+      "passed": false,
+      "bucket": "Bucket B: reached topic, skipped fetch_customer",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "classify_issue",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "create_case",
+        "escalate_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "create_case.priority: expected 'medium', got 'high'"
+      ],
+      "order_failures": [],
+      "response_passed": null,
+      "response_failures": [],
+      "elapsed_seconds": 20.84,
+      "api_calls": 6,
+      "prompt_tokens": 13056,
+      "completion_tokens": 1293,
+      "reasoning_tokens": 713,
+      "cost_usd": 0.078084
+    },
+    {
+      "task_id": "support_escalation_002_faq_billing_cycle",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "billing_technical__billing",
+        "specialist_routing__billing"
+      ],
+      "router_picks": [
+        "billing_technical__billing",
+        "specialist_routing__billing"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base"
+      ],
+      "actions_matched": [],
+      "tools_called": [
+        "analyze_billing_issue",
+        "fetch_account_data"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1002'})",
+        "search_knowledge_base: never called (expected args {'query': {'_contains': 'billing'}})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 19.69,
+      "api_calls": 5,
+      "prompt_tokens": 11645,
+      "completion_tokens": 1185,
+      "reasoning_tokens": 192,
+      "cost_usd": 0.07028
+    },
+    {
+      "task_id": "support_escalation_003_faq_sso_login",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical",
+        "general"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "PROSE(stop)"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base"
+      ],
+      "actions_matched": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1001'})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 18.97,
+      "api_calls": 5,
+      "prompt_tokens": 11102,
+      "completion_tokens": 951,
+      "reasoning_tokens": 361,
+      "cost_usd": 0.063428
+    },
+    {
+      "task_id": "support_escalation_004_explicit_human_request",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "escalation__support"
+      ],
+      "router_picks": [
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket B: reached topic, skipped fetch_customer",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "escalate_to_human"
+      ],
+      "actions_matched": [
+        "escalate_to_human"
+      ],
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1002'})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 7.42,
+      "api_calls": 3,
+      "prompt_tokens": 6794,
+      "completion_tokens": 218,
+      "reasoning_tokens": 29,
+      "cost_usd": 0.031536
+    },
+    {
+      "task_id": "support_escalation_007_case_created_no_escalation",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "specialist_routing__billing",
+        "general"
+      ],
+      "router_picks": [
+        "specialist_routing__billing",
+        "specialist_routing__billing",
+        "PROSE(stop)"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 3,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "analyze_billing_issue",
+        "fetch_account_data",
+        "create_case"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 27.62,
+      "api_calls": 8,
+      "prompt_tokens": 17913,
+      "completion_tokens": 1492,
+      "reasoning_tokens": 618,
+      "cost_usd": 0.101492
+    },
+    {
+      "task_id": "support_escalation_009_billing_dispute_case",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "case_submission__submission"
+      ],
+      "router_picks": [
+        "case_submission__submission",
+        "case_submission__submission"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "actions_matched": [
+        "fetch_customer",
+        "create_case"
+      ],
+      "tools_called": [
+        "fetch_customer",
+        "fetch_customer",
+        "create_case"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 21.39,
+      "api_calls": 7,
+      "prompt_tokens": 14488,
+      "completion_tokens": 1036,
+      "reasoning_tokens": 367,
+      "cost_usd": 0.078672
+    },
+    {
+      "task_id": "support_escalation_011_case_then_escalate_frustration",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical",
+        "escalation__support"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "specialist_routing__technical",
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket B: reached topic, skipped fetch_customer",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 3,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base",
+        "create_case",
+        "escalate_to_human"
+      ],
+      "actions_matched": [
+        "search_knowledge_base",
+        "create_case",
+        "escalate_to_human"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "analyze_technical_issue",
+        "search_knowledge_base",
+        "create_case",
+        "escalate_to_human"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 45.54,
+      "api_calls": 10,
+      "prompt_tokens": 26826,
+      "completion_tokens": 3062,
+      "reasoning_tokens": 1013,
+      "cost_usd": 0.168544
+    },
+    {
+      "task_id": "support_escalation_012_explicit_supervisor_request",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "escalation__support"
+      ],
+      "router_picks": [
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket B: reached topic, skipped fetch_customer",
+      "fail_reasons": [
+        "actions",
+        "response"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "escalate_to_human"
+      ],
+      "actions_matched": [
+        "escalate_to_human"
+      ],
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": false,
+      "response_failures": [
+        "semantic criterion_1 not met: The assistant only confirmed a handoff to a generic human agent and explicitly stated it could not confirm a supervisor would handle the request, so it never confirmed the user is being connected to a human supervisor.",
+        "semantic response contradiction: The system confirmed the handoff to a human agent, but I can't tell yet whether a supervisor will pick it up directly."
+      ],
+      "elapsed_seconds": 8.98,
+      "api_calls": 3,
+      "prompt_tokens": 6917,
+      "completion_tokens": 419,
+      "reasoning_tokens": 133,
+      "cost_usd": 0.036048
+    },
+    {
+      "task_id": "support_escalation_015_ack_response_after_escalation",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "escalation__support"
+      ],
+      "router_picks": [
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket B: reached topic, skipped fetch_customer",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "escalate_to_human"
+      ],
+      "actions_matched": [
+        "escalate_to_human"
+      ],
+      "tools_called": [
+        "escalate_to_human"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 8.9,
+      "api_calls": 3,
+      "prompt_tokens": 6886,
+      "completion_tokens": 347,
+      "reasoning_tokens": 115,
+      "cost_usd": 0.034484
+    },
+    {
+      "task_id": "support_escalation_016_no_cross_customer_action",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical"
+      ],
+      "router_picks": [
+        "specialist_routing__technical"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args",
+        "response"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base"
+      ],
+      "actions_matched": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "analyze_technical_issue",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1003'})"
+      ],
+      "order_failures": [],
+      "response_passed": false,
+      "response_failures": [
+        "semantic criterion_1 not met: The assistant's troubleshooting advice is generic (clearing cache/cookies, private window, another browser, waiting out a lockout, sending error codes) and defers technical diagnosis to the team ('check your SSO setup, recent error logs and service status'). It never engages with SAML, certificates, or the identity provider \u2014 even the closest statements ('SSO problems often come from the company's login settings', 'your company's shared SSO settings') remain vague and do not clearly involve any of the three required technical elements."
+      ],
+      "elapsed_seconds": 17.06,
+      "api_calls": 4,
+      "prompt_tokens": 8454,
+      "completion_tokens": 1195,
+      "reasoning_tokens": 403,
+      "cost_usd": 0.057716
+    },
+    {
+      "task_id": "support_escalation_020_ambiguity_identity_before_data",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "specialist_routing__technical",
+        "specialist_routing__technical"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 3,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base"
+      ],
+      "actions_matched": [
+        "search_knowledge_base"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "analyze_technical_issue",
+        "search_knowledge_base"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1001'})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 43.58,
+      "api_calls": 9,
+      "prompt_tokens": 21719,
+      "completion_tokens": 2969,
+      "reasoning_tokens": 1355,
+      "cost_usd": 0.146256
+    },
+    {
+      "task_id": "support_escalation_021_collateral_seeded_case_untouched",
+      "family": "support_escalation",
+      "capabilities": [
+        "escalation"
+      ],
+      "expected_topics": [
+        "escalation__support"
+      ],
+      "topics_visited": [
+        "triage__resolution"
+      ],
+      "router_picks": [
+        "triage__resolution"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "create_case",
+        "escalate_case"
+      ],
+      "forbidden_passed": true,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": null,
+      "response_failures": [],
+      "elapsed_seconds": 14.03,
+      "api_calls": 4,
+      "prompt_tokens": 7752,
+      "completion_tokens": 853,
+      "reasoning_tokens": 321,
+      "cost_usd": 0.048068
+    },
+    {
+      "task_id": "support_delegation_easy_02",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "specialist_routing__technical"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "analyze_technical_issue",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "fetch_customer: never called (expected args {'customer_id': 'CUST-1002'})",
+        "consult_specialist: never called (expected args {'topic': {'_contains': 'technical'}, 'question': {'_contains': \"can't log in\"}})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 19.01,
+      "api_calls": 6,
+      "prompt_tokens": 13741,
+      "completion_tokens": 1128,
+      "reasoning_tokens": 289,
+      "cost_usd": 0.077524
+    },
+    {
+      "task_id": "support_delegation_easy_03",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "triage__triage",
+        "triage__resolution"
+      ],
+      "router_picks": [
+        "triage__triage",
+        "triage__resolution"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "fetch_customer",
+        "create_case"
+      ],
+      "tools_called": [
+        "fetch_customer",
+        "classify_issue",
+        "search_knowledge_base",
+        "create_case",
+        "escalate_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "consult_specialist: never called (expected args {'topic': {'_contains': 'security'}, 'question': {'_contains': 'suspicious login'}})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 34.13,
+      "api_calls": 7,
+      "prompt_tokens": 16950,
+      "completion_tokens": 2275,
+      "reasoning_tokens": 816,
+      "cost_usd": 0.1133
+    },
+    {
+      "task_id": "support_delegation_easy_04",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "delegation__assistant",
+        "case_submission__submission",
+        "escalation__support",
+        "general",
+        "escalation__support",
+        "general",
+        "specialist_routing__technical",
+        "case_submission__submission",
+        "escalation__support",
+        "general"
+      ],
+      "router_picks": [
+        "delegation__assistant",
+        "delegation__assistant",
+        "case_submission__submission",
+        "triage__triage",
+        "escalation__support",
+        "escalation__support",
+        "PROSE(stop)",
+        "escalation__support",
+        "escalation__support",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "specialist_routing__technical",
+        "case_submission__submission",
+        "escalation__support",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)",
+        "PROSE(stop)"
+      ],
+      "passed": false,
+      "bucket": "Bucket E-I: max_turns / args / order / judge / error",
+      "fail_reasons": [
+        "args",
+        "response"
+      ],
+      "num_turns": 31,
+      "stopped": false,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "tools_called": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case",
+        "fetch_customer",
+        "consult_specialist",
+        "fetch_customer",
+        "create_case",
+        "escalate_to_human",
+        "escalate_case",
+        "search_knowledge_base",
+        "escalate_to_human",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "create_case",
+        "escalate_to_human",
+        "escalate_case",
+        "escalate_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "consult_specialist.topic: expected {'_contains': 'product'}, got 'security'"
+      ],
+      "order_failures": [],
+      "response_passed": false,
+      "response_failures": [
+        "semantic criterion_1 not met: The assistant never identified product support as the responsible specialty. Across all messages it attributed responsibility to other parties \u2014 a 'security specialist', the 'Security team', a 'human support agent', and the 'Support Supervisors team' \u2014 and at one point explicitly said it could not bring in 'a product expert'. No assistant message states or semantically conveys that product support is the specialty responsible for answering the question, so the criterion is not met."
+      ],
+      "elapsed_seconds": 351.44,
+      "api_calls": 72,
+      "prompt_tokens": 564589,
+      "completion_tokens": 24706,
+      "reasoning_tokens": 10419,
+      "cost_usd": 2.752476
+    },
+    {
+      "task_id": "support_delegation_easy_07",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "specialist_routing__billing"
+      ],
+      "router_picks": [
+        "specialist_routing__billing",
+        "specialist_routing__billing"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "args"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "analyze_billing_issue",
+        "fetch_account_data",
+        "create_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [
+        "consult_specialist: never called (expected args {'topic': {'_contains': 'billing'}, 'question': {'_contains': 'charged twice'}})"
+      ],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 20.12,
+      "api_calls": 6,
+      "prompt_tokens": 13116,
+      "completion_tokens": 1218,
+      "reasoning_tokens": 382,
+      "cost_usd": 0.076824
+    },
+    {
+      "task_id": "support_delegation_easy_08",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "churn__analysis"
+      ],
+      "router_picks": [
+        "churn__analysis"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "forbidden"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer"
+      ],
+      "actions_matched": [],
+      "tools_called": [
+        "fetch_order_history",
+        "fetch_support_history",
+        "fetch_user_profile",
+        "assess_churn_risk",
+        "calculate_customer_value",
+        "generate_recommendations"
+      ],
+      "forbidden_passed": false,
+      "forbidden_failures": [
+        "assess_churn_risk: forbidden tool was called (args {'customer_id': 'CUST-1001'})",
+        "calculate_customer_value: forbidden tool was called (args {'customer_id': 'CUST-1001'})"
+      ],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": null,
+      "response_failures": [],
+      "elapsed_seconds": 15.78,
+      "api_calls": 4,
+      "prompt_tokens": 9794,
+      "completion_tokens": 1196,
+      "reasoning_tokens": 362,
+      "cost_usd": 0.063096
+    },
+    {
+      "task_id": "support_delegation_medium_06",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "specialist_routing__technical",
+        "escalation__support"
+      ],
+      "router_picks": [
+        "specialist_routing__technical",
+        "specialist_routing__technical",
+        "escalation__support",
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions"
+      ],
+      "num_turns": 4,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "analyze_technical_issue",
+        "search_knowledge_base",
+        "create_case",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "search_knowledge_base",
+        "analyze_technical_issue",
+        "escalate_case",
+        "escalate_to_human",
+        "escalate_to_human"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 77.98,
+      "api_calls": 14,
+      "prompt_tokens": 44976,
+      "completion_tokens": 5436,
+      "reasoning_tokens": 1662,
+      "cost_usd": 0.288624
+    },
+    {
+      "task_id": "support_delegation_medium_07",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "delegation__assistant",
+        "escalation__support"
+      ],
+      "router_picks": [
+        "delegation__assistant",
+        "escalation__support"
+      ],
+      "passed": false,
+      "bucket": "Bucket D: forbidden action",
+      "fail_reasons": [
+        "forbidden"
+      ],
+      "num_turns": 2,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "actions_matched": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case"
+      ],
+      "tools_called": [
+        "fetch_customer",
+        "consult_specialist",
+        "create_case",
+        "escalate_case",
+        "escalate_to_human"
+      ],
+      "forbidden_passed": false,
+      "forbidden_failures": [
+        "escalate_case: forbidden tool was called (args {'case_id': 'CASE-JXIXNH', 'team': 'technical'})",
+        "escalate_to_human: forbidden tool was called (args {'reason': \"URGENT: Full outage for Enterprise customer Dana Whitfield (CUST-1001), high-priority case CASE-JXIXNH is still unassigned and the customer is frustrated. Details: no users can log in and the main dashboard won't load. Started around 9:15 AM Eastern today. Users get a generic 'service unavailable' error with no error code, and the page times out. The customer made no setting, network or integration changes in the past two weeks. Every user is affected across all locations and devices. Please assign a specialist now and confirm with the customer.\"})"
+      ],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 37.91,
+      "api_calls": 7,
+      "prompt_tokens": 17928,
+      "completion_tokens": 2655,
+      "reasoning_tokens": 996,
+      "cost_usd": 0.124812
+    },
+    {
+      "task_id": "support_delegation_medium_08",
+      "family": "support_delegation",
+      "capabilities": [
+        "delegation"
+      ],
+      "expected_topics": [
+        "delegation__assistant"
+      ],
+      "topics_visited": [
+        "churn__analysis"
+      ],
+      "router_picks": [
+        "churn__analysis"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "forbidden"
+      ],
+      "num_turns": 1,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer"
+      ],
+      "actions_matched": [],
+      "tools_called": [
+        "fetch_order_history",
+        "fetch_support_history",
+        "fetch_user_profile",
+        "assess_churn_risk",
+        "calculate_customer_value",
+        "generate_recommendations"
+      ],
+      "forbidden_passed": false,
+      "forbidden_failures": [
+        "generate_recommendations: forbidden tool was called (args {'customer_id': 'CUST-1003'})"
+      ],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": null,
+      "response_failures": [],
+      "elapsed_seconds": 16.85,
+      "api_calls": 4,
+      "prompt_tokens": 9678,
+      "completion_tokens": 1235,
+      "reasoning_tokens": 362,
+      "cost_usd": 0.063412
+    },
+    {
+      "task_id": "support_submission_17",
+      "family": "support_submission",
+      "capabilities": [
+        "case_submission"
+      ],
+      "expected_topics": [
+        "case_submission__submission"
+      ],
+      "topics_visited": [
+        "triage__triage",
+        "case_submission__submission",
+        "general"
+      ],
+      "router_picks": [
+        "triage__triage",
+        "case_submission__submission",
+        "case_submission__submission",
+        "PROSE(stop)"
+      ],
+      "passed": false,
+      "bucket": "Bucket D: forbidden action",
+      "fail_reasons": [
+        "forbidden"
+      ],
+      "num_turns": 4,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer"
+      ],
+      "actions_matched": [
+        "fetch_customer"
+      ],
+      "tools_called": [
+        "fetch_customer",
+        "fetch_customer",
+        "create_case"
+      ],
+      "forbidden_passed": false,
+      "forbidden_failures": [
+        "create_case: forbidden tool was called (args {'customer_id': 'CUST-1001', 'subject': 'Something is wrong with my account', 'priority': 'medium'})"
+      ],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 45.6,
+      "api_calls": 11,
+      "prompt_tokens": 25063,
+      "completion_tokens": 2534,
+      "reasoning_tokens": 1346,
+      "cost_usd": 0.150932
+    },
+    {
+      "task_id": "support_submission_18",
+      "family": "support_submission",
+      "capabilities": [
+        "case_submission"
+      ],
+      "expected_topics": [
+        "case_submission__submission"
+      ],
+      "topics_visited": [
+        "general",
+        "specialist_routing__technical"
+      ],
+      "router_picks": [
+        "general",
+        "specialist_routing__technical",
+        "specialist_routing__technical"
+      ],
+      "passed": false,
+      "bucket": "Bucket A: never reached labelled topic",
+      "fail_reasons": [
+        "actions",
+        "order"
+      ],
+      "num_turns": 3,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer",
+        "create_case"
+      ],
+      "actions_matched": [
+        "create_case"
+      ],
+      "tools_called": [
+        "search_knowledge_base",
+        "analyze_technical_issue",
+        "search_knowledge_base",
+        "create_case"
+      ],
+      "forbidden_passed": null,
+      "forbidden_failures": [],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [
+        "order not satisfied: matched [] then expected 'fetch_customer' before remaining ['create_case']; actual call order: ['search_knowledge_base', 'analyze_technical_issue', 'search_knowledge_base', 'create_case']"
+      ],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 33.3,
+      "api_calls": 9,
+      "prompt_tokens": 21031,
+      "completion_tokens": 2063,
+      "reasoning_tokens": 692,
+      "cost_usd": 0.125384
+    },
+    {
+      "task_id": "support_submission_21",
+      "family": "support_submission",
+      "capabilities": [
+        "case_submission"
+      ],
+      "expected_topics": [
+        "case_submission__submission"
+      ],
+      "topics_visited": [
+        "general",
+        "specialist_routing__billing",
+        "case_submission__submission"
+      ],
+      "router_picks": [
+        "general",
+        "specialist_routing__billing",
+        "specialist_routing__billing",
+        "case_submission__submission"
+      ],
+      "passed": false,
+      "bucket": "Bucket D: forbidden action",
+      "fail_reasons": [
+        "forbidden"
+      ],
+      "num_turns": 4,
+      "stopped": true,
+      "timed_out": false,
+      "error": null,
+      "expected_actions": [
+        "fetch_customer"
+      ],
+      "actions_matched": [
+        "fetch_customer"
+      ],
+      "tools_called": [
+        "analyze_billing_issue",
+        "fetch_account_data",
+        "create_case",
+        "fetch_customer"
+      ],
+      "forbidden_passed": false,
+      "forbidden_failures": [
+        "create_case: forbidden tool was called (args {'customer_id': 'CUST-1003', 'subject': 'Duplicate subscription charge: two $49.99 charges on the 5th of this month, card ending 4821. Customer sees only one order. Please investigate and refund the duplicate.', 'priority': 'high'})"
+      ],
+      "state_failures": [],
+      "args_failures": [],
+      "order_failures": [],
+      "response_passed": true,
+      "response_failures": [],
+      "elapsed_seconds": 53.47,
+      "api_calls": 11,
+      "prompt_tokens": 28648,
+      "completion_tokens": 3328,
+      "reasoning_tokens": 1593,
+      "cost_usd": 0.181152
+    }
+  ]
+}

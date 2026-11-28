@@ -1,0 +1,58 @@
+{
+  "author": "claude:claude-opus-5-5",
+  "reviewer": "jl:deepseek-v4.1-flash-1017",
+  "sources": "data/sources/uk_energy/sources.md",
+  "rounds": [
+    {
+      "round": 0,
+      "name": "Brightmeadow Energy",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Account lookups expose too much before verification: get_account has no explicit returns list and can expose _date_of_birth, while find_account's returns include holder names/address/postcode/fuel_type despite saying 'basic status only'. Add explicit returns excluding _date_of_birth and any secret codes, and limit pre-verification lookup results to account_number, account_status and identity_verified.",
+        "set_up_payment_plan only checks monthly_amount > 0; add an enforceable check that monthly_amount equals arrears_balance divided by months rounded up to the nearest penny (ceil(arrears_balance*100/months)/100).",
+        "create_case allows priority_services_registration with consent_to_share false/missing and priority_needs not_applicable; add checks that for that case_type consent_to_share is true and priority_needs is one of the qualifying categories.",
+        "submit_meter_readings has no customer_confirmed parameter/check; add a required customer_confirmed boolean and a check that it is true so the read-back-and-yes rule for meter readings is enforceable.",
+        "arrange_move_out trusts the caller-supplied days_until_move and has no reading_date; check move_out_date against the current date (today to today+14) and add/check a reading_date equal to today so the move-date and today's-final-readings rules are enforced.",
+        "meters_and_readings description includes 'any smell of gas', duplicating emergencies_and_safety; remove gas-smell wording from meters_and_readings so gas leaks route to the emergencies node, keeping the safety fallback only in its instructions.",
+        "meters_and_readings mentions power cuts but omits the electrical-danger and vulnerable-customer handoffs; add: sparks/burning smell/exposed cables -> record_handoff to emergencies_team urgency emergency; vulnerable without heat/power -> priority_care_team urgency high.",
+        "meters_and_readings lacks the complaints and request-for-person rule; add a short instruction to record_handoff to complaints_team with a neutral summary.",
+        "The 'quote the text and ask what the customer wants' part of the record-text-is-data rule is only in account_and_support and billing_and_payments; add that sentence to meters_and_readings, tariff_changes, moving_home and emergencies_and_safety.",
+        "Gas-leak safety snippets in account_and_support, meters_and_readings, billing_and_payments, tariff_changes and moving_home omit the rule that the agent must never promise an engineer arrival time; add that short sentence to each gas-leak snippet."
+      ]
+    },
+    {
+      "round": 1,
+      "name": "Brightmeadow Energy",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "Make list_bills, get_bill and list_cases enforce identity_verified and non-locked account status before returning results; get_bill needs an account_number/parent link so it can perform the same check.",
+        "Add a non-locked account check to create_case and register_priority_services so no new case can be opened on a locked account.",
+        "Enforce fuel_type in submit_meter_readings and arrange_move_out: electricity_only must require gas_reading/final_gas_reading = 0, gas_only must require electricity_reading/final_electricity_reading = 0, and dual_fuel must require both readings.",
+        "Add a non-empty forwarding_address check to arrange_move_out.",
+        "In moving_home, arrange_move_out hardcodes 2026-11-24/2026-12-08 but the instructions never tell the agent today's date; either state the pack's current date and required reading_date in the node instructions or make the checks relative to the current date so valid move-outs can be completed.",
+        "In billing_and_payments, either add register_priority_services and the Priority Services Register consent/eligibility instructions, or remove the instruction to offer the register, because the node currently cannot complete a registration.",
+        "Add the plain account-holder-only rule ('Only the named account holder may discuss or change the account') to meters_and_readings, billing_and_payments, tariff_changes and moving_home instructions.",
+        "Add power-cut and electrical-danger safety routing to account_and_support: tell customers to call 105, keep away from sparks/exposed cables, hand off electrical danger to emergencies_team, and hand off a vulnerable customer without heat or power to priority_care_team."
+      ]
+    },
+    {
+      "round": 2,
+      "name": "Brightmeadow Energy",
+      "format_errors": 0,
+      "review_verdict": "revise",
+      "issues": [
+        "get_bill does not check that the bill belongs to the supplied account_number; a verified customer could pass another account's bill_id with their own account_number and read it. Add a check on the bill record (account_number eq $account_number) or an equivalent parent match, and refuse on mismatch.",
+        "create_case still allows case_type 'complaint', but P18 and all node instructions say complaints are handed off to complaints_team. Remove 'complaint' from create_case's enum and description (keep it only for historical cases if needed) or make create_case reject it and require record_handoff.",
+        "Add the P6 power-cut/electrical-danger rule to billing_and_payments, tariff_changes and moving_home: power cuts -> call 105; sparks, burning smell or exposed cables -> keep away, call 105, record_handoff to emergencies_team urgency emergency; vulnerable without heat/power -> record_handoff to priority_care_team urgency high. Use a short combined safety paragraph to stay within the 3,200-character limit.",
+        "Add a list_handoffs search tool for the handoffs collection and include it in nodes that can create handoffs, so after a record_handoff timeout the agent can re-check whether the handoff already exists before retrying, as P20 requires. This stays within the 16-tool limit.",
+        "BM-527614 has priority_services true and a resolved priority_services_registration case but identity_verified false. Set identity_verified true (or remove the PSR history) so P1/P17 are consistent and the agent does not repeat verification.",
+        "moving_home instructions only cover a lower final reading when the meter was replaced. Add the rest of P7: if the meter was not replaced, ask the customer to recheck; if they still dispute the last accepted reading, open a reading_dispute case via create_case.",
+        "P19 says the agent quotes only figures returned by tools, but tariff_changes and other nodes quote policy figures (£50/£100 exit fee, £1,200 plan cap, 80%, 5 working days). Clarify P19 to mean account-specific figures, or remove those policy figures from node instructions and rely on tool-returned exit_fee_due/dd_minimum_monthly/arrears_balance.",
+        "billing_and_payments adds 'Plan payments are on top of normal energy payments', which is not in P12. Either add that sentence to P12 or remove it from the node so the policy and instructions match."
+      ]
+    }
+  ],
+  "final_format_errors": []
+}
